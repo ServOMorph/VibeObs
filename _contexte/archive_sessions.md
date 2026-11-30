@@ -1994,3 +1994,23 @@ Traiter la diffusion `/update` v8.1 (sessions ouvertes) ; phase 6 (template mane
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-11-25
+
+## Décisions prises
+- Projet `Entretien_Ordis` créé (objectif : réaliser des entretiens de PC) : Git local uniquement, sans template, `AGENTS.md`, `GEMINI.md` ni agent.
+
+## Livrables produits ou modifiés
+- `D:\ServOMorph\Entretien_Ordis` : dépôt initialisé, protocole v8.3 (commits `5aec7c2`, `9597a31`), `CLAUDE.md` écrit après les trois validations.
+- `DEPLOYMENTS.md` : ligne `Entretien_Ordis` ajoutée (fichier ignoré par Git).
+
+## Hypothèses validées / invalidées
+- VALIDE : depuis la v8.1, seul l'en-tête de version de `Protocole_start_close_context.md` a changé dans les fichiers comparés (`templates/`, `.claude/commands/`, `.claude/CLAUDE.md`, protocole) ; diffuser la v8.3 revient au contenu de la v8.1.
+
+## Prochaine étape exacte
+Reproposer `/update` (v8.3) aux projets restants à session ouverte ; archiver `roadmap_roberto_commande_pc.md` sur accord ; retirer la règle « Lots Roberto » de `.claude/memory.md` par `/create_memory`.
+
+## Question bloquante pour la session suivante
+Aucune

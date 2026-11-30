@@ -117,7 +117,7 @@ if ($Statut) {
 }
 
 if ((Test-Path -LiteralPath $blocage) -and -not $DryRun) {
-    [Console]::Error.WriteLine("Delegation a Codex bloquee par l'utilisateur ($blocage). Ne pas contourner : router vers Ollama, OpenCode ou un sous-agent Claude.")
+    [Console]::Error.WriteLine("Delegation a Codex bloquee par l'utilisateur ($blocage). Ne pas contourner : router vers Ollama ou un sous-agent Claude.")
     exit 3
 }
 
@@ -141,7 +141,7 @@ try {
         if ($code -eq 0) {
             $etat = Test-QuotaCodex
             if (-not $etat.ok) {
-                [Console]::Error.WriteLine("Delegation a Codex bloquee par la politique ($politiqueFile) : $($etat.message). Releve du $($etat.releve). Ne pas contourner : router vers Ollama, OpenCode ou un sous-agent Claude.")
+                [Console]::Error.WriteLine("Delegation a Codex bloquee par la politique ($politiqueFile) : $($etat.message). Releve du $($etat.releve). Ne pas contourner : router vers Ollama ou un sous-agent Claude.")
                 $code = 5
             }
         }

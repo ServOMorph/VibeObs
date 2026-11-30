@@ -41,6 +41,10 @@
   - fait quand: guide créé et ligne d'INDEX ajoutée, ou décision explicite de ne pas documenter.
   - réf: .claude/commands/insert_template.md, DOCUMENTATION/20_guides/maintenance_du_kit.md
 
+- [P2|ouvert|source=kit] Décider si le pilotage des sessions mérite un document et une ligne d'`INDEX.md` (rôles VibeObs et Atlas, « le quota prime », seuils d'arrêt) ; écriture reportée par l'utilisateur le 2026-11-30 ; relire aussi la ligne d'`INDEX.md` et le frontmatter ajoutés pour `40_specs/delegation_ia_gratuites.md`
+  - fait quand: document créé et ligne d'INDEX ajoutée, ou décision explicite de ne pas documenter.
+  - réf: `roadmap_gestion_limites.md` ; `pilotage.md`
+
 ## Dernière session (2026-11-22)
 <!-- Écrasé intégralement par /close. Synthèse < 25 lignes. -->
 # Session du 2026-11-22

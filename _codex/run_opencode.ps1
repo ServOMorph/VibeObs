@@ -7,6 +7,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$blocage = Join-Path $env:USERPROFILE '.codex\opencode_bloque.flag'
+if ((Test-Path -LiteralPath $blocage) -and -not $DryRun) {
+    [Console]::Error.WriteLine("Delegation a OpenCode bloquee par l'utilisateur ($blocage). Ne pas contourner : router vers Ollama ou un sous-agent Claude.")
+    exit 3
+}
 function Get-OpenCodeFinalMessage {
     param([string]$LogText)
 

@@ -3,6 +3,17 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.4 — 2026-11-30
+
+### Ajouté
+- `scripts/veille_limite.py` et `scripts/test_veille_limite.py` : veille des quotas Claude selon la politique centrale (ralentir, arrêter, réserve, arrêt total, budget hebdomadaire par jour).
+- `roadmap_gestion_limites.md`, `roadmap_maintenance_securite.md`, `pilotage.md` : pilotage des sessions selon l'abonnement, maintenance et sécurité (non démarrées), suivi des demandes.
+- `DOCUMENTATION/40_specs/delegation_ia_gratuites.md` : étude des IA à quota gratuit (rien testé).
+
+### Modifié
+- `_codex/run_opencode.ps1` : blocage par `~/.codex/opencode_bloque.flag` (code 3) ; `_codex/run_codex.ps1` et `.claude/commands/delegation.md` : OpenCode retiré des replis tant qu'il est bloqué.
+- `tests_manuels.md` : contrôle du tableau de bord.
+
 ## v8.3 — 2026-11-25
 
 ### Ajouté

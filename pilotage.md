@@ -1,0 +1,44 @@
+# Pilotage — VibeObs
+
+Créé le 2026-11-29 à la demande de l'utilisateur, sur le modèle essayé avec VertIA_v3.
+La session principale est l'orchestrateur : elle seule questionne l'utilisateur et relaie.
+
+## Règles
+
+1. Toute demande reçoit une ligne ci-dessous avant tout lancement.
+2. Planning : la rattacher à une phase d'une `roadmap_*.md` ; grande demande nouvelle, sa propre roadmap après une courte passe de conception sans sous-agent.
+3. Délégation : Codex d'abord (`_codex/run_codex.ps1`) ; OpenCode arrêté ; agent Claude seulement sur demande de l'utilisateur, limites fixées avant lancement.
+4. Brief, bloc obligatoire : quotas et plafonds en place, moteurs déjà installés, conditions d'usage, interdits, format et taille du retour.
+5. Un fichier = un exécutant. Pas de nouveau producteur quand 2 livraisons attendent d'être branchées.
+6. « Livré » = relu, programme redémarré, test complet sans échec écarté ; sinon « livré non vérifié ».
+7. Avant une question à l'utilisateur, désigner la tâche indépendante qui avance pendant l'attente.
+8. Heure lue par commande à chaque ligne. Quotas et consigne en cours non recopiés ici : `python scripts/veille_limite.py --une-fois`.
+9. Coût de chaque agent en tokens noté à son retour.
+10. `/compact` après un bloc relu, avant un gros bloc, près d'un seuil ; `/close` après livraison validée.
+
+## Demandes
+
+| N° | Demande | État | Suite | Fichiers pris | Roadmap |
+|---|---|---|---|---|---|
+| 1 | Maîtriser la consommation des sessions, VertIA_v3 en continu, puis modèle réutilisable | en cours | mesures, modèle | | limites, ph. 5 |
+| 2 | Organisation orchestrateur et agents, échanges avec VertIA_v3 | en cours | essai, retours à VertIA_v3 | `pilotage.md` | limites, ph. 5 |
+| 3 | Tableau de bord complet, lisible, mis à jour régulièrement | livré non vérifié (version 25, 30/11 13:34) | onglet Sessions encore noté sur les réponses du 28/11 ; rythme de mise à jour | artefact Dashboard | limites, ph. 4 |
+| 4 | Seuils validés et mode réserve (notes sur Haiku) | seuils en service | mode réserve appliqué à la main | `scripts/veille_limite.py` | limites, ph. 5 |
+| 5 | Suivi et audit des agents, page commune avec VertIA_v3 | relecture partielle envoyée le 30/11 (6 remarques) | retour de VertIA_v3 ; reste de la page à relire | page tenue par VertIA_v3 | limites, ph. 6 |
+| 6 | OpenCode arrêté, surveillance de son quota | bloqué dans les scripts de VibeObs (flag), testé | lire son quota ; copies des autres projets et modèle du kit inchangés | `_codex/`, `delegation.md` | limites, ph. 2 |
+| 7 | Agent collecteur Atlas, toutes les sessions (nouveau projet) | projet créé, session ouverte le 30/11, agent à concevoir | session Atlas (`atlas-82`) : conception et roadmap ; déclarer Atlas à `vram_lock.py` | | à créer dans le projet |
+| 8 | Déléguer à Antigravity | écarté selon l'étude (FAQ Google, offres grand public) | information à l'utilisateur | | limites, ph. 7 |
+| 9 | Recherche d'IA gratuites pour déléguer | rapport rendu, rien testé (agent : 70 407 tokens) | choix d'un service par l'utilisateur | `DOCUMENTATION/40_specs/delegation_ia_gratuites.md` | limites, ph. 7 |
+| 10 | Un artefact par session reprenant ses artefacts (28/11) | plus tard | | | |
+| 11 | Maintenance permanente et agent de sécurité récurrent, dirigés par VibeObs selon l'avancement, les urgences et les tokens | roadmap créée, audit seul | accord pour la phase 1 | | `roadmap_maintenance_securite.md` |
+| 12 | Répartition (30/11) : Atlas pilote organisation et timing des sessions ; VibeObs l'architecture, les fonctions établies, la veille des quotas et les consignes de rythme | décidé, règle « le quota prime » | attendre l'ordre de priorité d'Atlas ; sort du tableau de bord à trancher | | |
+| 13 | Modifier les responsabilités selon la recommandation : Atlas seul interlocuteur des sessions ; VibeObs architecture, script de quota et règles (30/11) | notée, pas appliquée | bascule quand Atlas répond juste à « où en est VertIA_v3 » | | limites, ph. 8 |
+
+## Points de reprise
+
+- Agent recherche (demande 9) : `aa2e0a086322a9c1c`, rapport `recherche_delegation_gratuite.md` dans le scratchpad de la session.
+- Quotas lus à la demande depuis le 30/11 au soir (veille en tâche de fond coupée par manque de mémoire).
+
+## Livré en attente de contrôle
+
+- Tableau de bord : affichage sur téléphone (`tests_manuels.md`).

@@ -101,3 +101,10 @@ Au prochain `/maintenance` (essai du 2026-11-21 : étapes 0, 9, 10 et 11 avec «
 ## /create_projet — numérotation de la liste des templates
 
 Au prochain `/create_projet` réel (exécuté le 2026-10-12 : 8 templates listés, rendu côté utilisateur non confirmé) : vérifier que la liste s'affiche `0. Aucun template` suivi de `1.` à `8.`, sans décalage de numérotation. Réf : `.claude/commands/create_projet.md` étape [TEMPLATES] 17. Transmettre toute divergence au kit.
+
+## Tableau de bord VibeObs — haut de page (2026-11-29)
+
+Sur le téléphone, ouvrir https://claude.ai/artifact/JNBjuSEghCPNTho2VsvrqG et vérifier :
+- les tuiles colorées (rythme, sessions en attente, cinq quotas) sont lisibles en thème clair et sombre ;
+- le bouton « Ouvrir le suivi des agents » ouvre la page de VertIA_v3 ;
+- les limites, sessions et journal affichent le relevé du 30/11 13:34 (version 25).

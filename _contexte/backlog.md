@@ -18,3 +18,12 @@
 - [finding] `garde_vram.py` bloque les commandes Bash dont le simple texte contient un nom de modèle ou d'outil GPU (messages envoyés au téléphone, notes de journal), même sans lancer de GPU ; contourné trois fois le 2026-11-19 en reformulant.
   - fait quand: le hook ne bloque plus une commande qui ne fait que citer un nom, ou la règle est actée comme suffisante.
   - réf: `scripts/garde_vram.py`.
+- [telephone] Retours de format du 29 et 30/11 : réponses encore plus synthétiques ; question à choix compréhensible sans jargon (l'utilisateur a répondu « Explique ») ; un texte d'explication ne doit pas être masqué par la fenêtre de choix.
+  - fait quand: `telephone.md` est modifié avec l'accord de l'utilisateur, ou la commande est jugée suffisante.
+  - réf: `.claude/commands/telephone.md`.
+- [amélioration] Le blocage d'OpenCode (drapeau `opencode_bloque.flag`) n'est pas porté dans le modèle `delegation` du kit ni dans les copies des autres projets.
+  - fait quand: modèle et copies prennent le drapeau, ou la diffusion est écartée.
+  - réf: `templates/delegation` ; `_codex/run_opencode.ps1`.
+- [piste] Un artefact par session, reprenant tous ses artefacts avec un tableau de bord (demande du 28/11, « plus tard »).
+  - fait quand: la demande est planifiée ou écartée.
+  - réf: `pilotage.md`.

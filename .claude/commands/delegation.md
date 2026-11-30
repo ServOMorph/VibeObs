@@ -29,8 +29,8 @@ il rédige le brief, lit le rapport (15 lignes), relit le diff, décide et commi
 | Tâche | Exécutant | Pourquoi |
 |---|---|---|
 | Texte fourni en entrée : résumé, digest de logs, message de commit, reformulation, classement | Ollama (`python ollama_call.py`, `OLLAMA_MODEL=qwen2.5:7b`, ou `gemma4:12b-32k` pour un texte long) | Local, gratuit, aucune donnée sortante ; pas d'outils |
-| Lecture ou recherche dans le dépôt, audit de cohérence, petite édition délimitée | OpenCode gratuit (`_codex/run_opencode.ps1`) | Gratuit ; ni web, ni bash hors liste, ni accès hors dépôt |
-| Correctif multi-fichiers, revue de code, analyse lourde | Codex (`_codex/run_codex.ps1`, `-Sandbox read-only` pour une revue) — **SUSPENDU tant que `~/.codex/delegation_bloquee.flag` existe** : router vers OpenCode ou un sous-agent Claude | Quota ChatGPT (formule Plus, quota à ménager), pas Claude ; sandbox |
+| Lecture ou recherche dans le dépôt, audit de cohérence, petite édition délimitée | OpenCode gratuit (`_codex/run_opencode.ps1`) — **SUSPENDU tant que `~/.codex/opencode_bloque.flag` existe** : router vers un sous-agent Claude | Gratuit ; ni web, ni bash hors liste, ni accès hors dépôt |
+| Correctif multi-fichiers, revue de code, analyse lourde | Codex (`_codex/run_codex.ps1`, `-Sandbox read-only` pour une revue) — **SUSPENDU tant que `~/.codex/delegation_bloquee.flag` existe** : router vers un sous-agent Claude | Quota ChatGPT (formule Plus, quota à ménager), pas Claude ; sandbox |
 | Web, documentation Claude Code, navigateur, contexte de la conversation | Sous-agent Claude, modèle `haiku` sauf besoin | Seul à avoir ces outils |
 | Décision, arbitrage, échange avec l'utilisateur, commit | Claude principal | Responsabilité |
 
@@ -43,13 +43,14 @@ Règles :
 - Jamais deux exécutants sur les mêmes fichiers. Une tâche qui écrit dans le kit tourne dans un
   worktree Git (`git worktree add`), jamais dans l'arbre principal.
 - Aucun secret ni donnée sensible dans un brief envoyé à Codex ou OpenCode.
+- Blocage OpenCode (décision de l'utilisateur du 2026-11-29, quota épuisé) : tant que le fichier `~/.codex/opencode_bloque.flag` existe, aucune délégation à OpenCode, y compris par appel direct de `opencode` ; `run_opencode.ps1` sort en code 3. Ne lever le blocage (supprimer le fichier) que sur demande de l'utilisateur.
 - Blocage Codex (décision de l'utilisateur du 2026-11-19) : tant que le fichier `~/.codex/delegation_bloquee.flag` existe, aucune délégation à Codex, y compris par appel direct de `codex exec` ; `run_codex.ps1` sort en code 3. Ne lever le blocage (supprimer le fichier) que sur demande de l'utilisateur.
 - Politique Codex (décision de l'utilisateur du 2026-11-19) : `run_codex.ps1` lit `~/.codex/politique_delegation.json` (modèle, binaire, `seuil_5h` 50 %, `seuil_7j` 60 %, `attente_verrou_s`, `quota_inconnu`). Il lit le quota dans les `rollout-*.jsonl` de `~/.codex/sessions` (relevé du dernier événement de Codex, donc en retard) et sort en code 5 si un seuil est atteint ; un verrou exclusif `~/.codex/delegation.lock` sérialise tous les appels (code 4 si l'attente dépasse le délai). `run_codex.ps1 -Statut` affiche modèle, seuils et quota sans lancer Codex. Le modèle passé à `-m` vient de ce fichier, jamais d'un `AGENTS.md`. Pour un script shell qui appelait `codex` directement (prompt par tube, `--search`), utiliser `_codex/garde_codex.sh <arguments codex>` : même contrôle, `-m` éventuellement fourni retiré et remplacé par le modèle de la politique, entrée standard transmise.
 - Modèle Codex : `gpt-6.2-sol` uniquement (décision de l'utilisateur du 2026-11-19, validé par essais réels le 2026-11-19 et le 2026-11-20), jamais `astra`. Une session qui utilise Codex vérifie le modèle affiché en tête de `log.txt` (ligne `model:`) ; le modèle vient de la politique centrale, jamais d'un choix de session (`gpt-6.1-astra` refusé par le compte ChatGPT, essai du 2026-11-18). `run_codex.ps1 -Statut` se termine par un verdict explicite (BLOQUEE par le flag, AUTORISEE ou REFUSEE par seuil) : le flag prime sur le quota. `-DryRun` affiche la commande réelle et sort en code 0.
 - Lire seulement `rapport.md` ; ouvrir `log.txt` uniquement en cas d'échec. Un code de sortie nul ne
   prouve rien : contrôler STATUT, OUVERT et le diff.
 - Échec d'un exécutant : une seule relance avec brief corrigé, puis bascule vers l'exécutant suivant
-  (Ollama → OpenCode → Codex → sous-agent Claude), tracée au journal.
+  (Ollama → OpenCode → Codex → sous-agent Claude, en sautant un exécutant bloqué), tracée au journal.
 
 ## 3. Sollicitations de l'utilisateur
 
