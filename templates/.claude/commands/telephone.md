@@ -22,6 +22,7 @@ session. Trois modes :
   4 options, la proposition en premier avec « (Recommandé) » dans son libellé, une raison en une
   ligne dans sa description. Le texte qui précède la question tient en une ligne d'état.
 - Repli si l'outil est indisponible : choix numérotés en texte, proposition en premier et en gras.
+- Commande ou prompt que l'utilisateur doit taper : le donner seul dans un bloc de code, tel quel, hors du plafond de 6 lignes, un bloc par réponse. Ne pas compter sur le presse-papiers du PC : sans synchronisation vérifiée, il n'atteint pas le téléphone.
 - Le détail n'est donné que sur demande (« détail », « pourquoi »).
 - Lancer une session ou un CLI (Claude, Codex, etc.) : toujours dans une nouvelle fenêtre PowerShell
   (`Start-Process powershell -ArgumentList '-NoExit', '-Command', "Set-Location '<dossier>'; <commande>"`),

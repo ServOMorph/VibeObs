@@ -3,6 +3,15 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.5 — 2026-11-30
+
+### Modifié
+- `scripts/veille_limite.py` et son test : clé `semaine_ignoree`, seule la fenêtre 5 h change alors le niveau.
+- `.claude/commands/telephone.md` et son modèle : commande ou prompt à taper donné seul dans un bloc de code.
+- `.claude/commands/close.md` : étape 15bis propre au kit, proposition de commandes à créer après la clôture.
+- `scripts/check_kit.py` : les commandes de `.claude/commands/` exclues de Git ne sont plus contrôlées (documentation et fichiers cités).
+- `pilotage.md`, `roadmap_gestion_limites.md` : demandes et décisions du 2026-11-30 au soir.
+
 ## v8.4 — 2026-11-30
 
 ### Ajouté

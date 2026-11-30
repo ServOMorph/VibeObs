@@ -48,6 +48,18 @@ MIRROR_PAIRS = [
 KIT_ONLY_COMMANDS = {"cherche_meilleure_action.md", "create_agent.md", "create_com_agents.md", "create_parallel_team.md", "doc_sync.md", "init_discord_mode.md", "create_projet.md"}
 
 
+def ignored_commands():
+    """Noms des commandes de .claude/commands/ exclues de Git : privées, ni documentées ni contrôlées."""
+    result = subprocess.run(
+        ["git", "-C", str(KIT_ROOT), "ls-files", "-z", "--others", "--ignored", "--exclude-standard",
+         "--", ".claude/commands"],
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        return set()
+    return {Path(raw.decode("utf-8")).stem for raw in result.stdout.split(b"\0") if raw}
+
+
 def get_version_from_changelog():
     """Extrait la version en tête de CHANGELOG.md (ex: v3.18)."""
     if not CHANGELOG_PATH.exists():
@@ -251,10 +263,11 @@ def check_commands_in_llms():
     commands_dir = CLAUDE_DIR / "commands"
     if not commands_dir.exists():
         return []
+    private = ignored_commands()
     return [
         f"Commande absente de llms.txt : /{f.stem}"
         for f in sorted(commands_dir.iterdir())
-        if f.is_file() and f.suffix == ".md" and f.stem not in cited
+        if f.is_file() and f.suffix == ".md" and f.stem not in cited and f.stem not in private
     ]
 
 
@@ -308,7 +321,7 @@ def check_commands_in_readme():
     
     # Vérifier que chaque fichier réel est listé dans README (sauf kit-only)
     all_listed_commands = readme_commands.copy()
-    for cmd in kit_commands | template_commands:
+    for cmd in (kit_commands - ignored_commands()) | template_commands:
         if cmd not in all_listed_commands and cmd not in KIT_ONLY_COMMANDS:
             errors.append(f"Commande présente dans .claude/commands/ ou templates/ mais non listée dans README.md : {cmd}")
     
@@ -460,7 +473,10 @@ def check_referenced_files_exist():
         "maintenance_retours.md",
     }
     
+    private = ignored_commands()
     for cmd_file in commands_dir.glob("*.md"):
+        if cmd_file.stem in private:
+            continue
         with open(cmd_file, "r", encoding="utf-8") as f:
             content = f.read()
         

@@ -2014,3 +2014,31 @@ Reproposer `/update` (v8.3) aux projets restants à session ouverte ; archiver `
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-11-30
+
+## Décisions prises
+- VibeObs ne relaie plus les demandes des sessions : arrêts, reprises et rythme selon l'abonnement ; seuils 5 h (80 / 90 / 95 %) et semaine (9 points par jour ou 80, 88, 92, 98 %).
+- OpenCode bloqué (quota épuisé) ; délégation Codex laissée en l'état ; agents seulement sur demande.
+- Projet Atlas créé ; répartition : Atlas organisation et timing, VibeObs architecture et quotas, « le quota prime » ; cible notée en phase 8, pas appliquée.
+- Maintenance et sécurité permanentes : audit seul, non démarré.
+- 30/11 au soir : quotas lus à la demande ; quatre travaux à 00:05 le 01/12 ; IA gratuite à choisir sur le PC.
+
+## Livrables produits ou modifiés
+- `scripts/veille_limite.py` et son test (9 tests réussis), règles centrales hors dépôt : en service à la demande.
+- `_codex/run_opencode.ps1`, `_codex/run_codex.ps1`, `delegation.md` : blocage d'OpenCode (essai : code 3).
+- `roadmap_gestion_limites.md`, `roadmap_maintenance_securite.md`, `pilotage.md`, étude `delegation_ia_gratuites.md` : créés.
+- Tableau de bord version 25 (affichage non contrôlé) ; relecture partielle de la page de suivi de VertIA_v3.
+
+## Hypothèses validées / invalidées
+- VALIDE : quota Claude lisible en direct sans coût depuis PowerShell.
+- INVALIDE : une veille en tâche de fond suffit -> coupée par manque de mémoire, lecture à la demande.
+- EN ATTENTE : bascule vers Atlas, service d'IA gratuite, contrôle du tableau de bord.
+
+## Prochaine étape exacte
+Au réveil du 01/12 : lire les quotas, envoyer la reprise si le niveau redescend, lancer les travaux 1 et 2 (arrêt à 3/9, sans commit).
+
+## Question bloquante pour la session suivante
+Aucune

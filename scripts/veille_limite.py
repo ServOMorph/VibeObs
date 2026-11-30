@@ -5,6 +5,7 @@ Usage :
 Seuils et blocage : clé "claude" de ~/.codex/politique_delegation.json, relue à chaque mesure.
 Niveaux : 5 h ralentir, arrêter, réserve ; semaine les mêmes puis arrêt total.
 Budget semaine : RALENTIR au-delà de seuil_7j_budget_jour points depuis la première mesure du jour.
+"semaine_ignoree": true : la semaine (seuils et budget) ne change plus le niveau, seule la fenêtre 5 h compte.
 Règles absentes ou illisibles : sortie immédiate avec une alerte ARRETER.
 Arrêt : "veille_bloquee": true, fichier STOP_VEILLE à côté du script, ou arrêt du processus.
 """
@@ -50,6 +51,7 @@ def charger_regles(chemin: Path = REGLES) -> tuple[dict, int, bool]:
         seuils = {f: tuple(regles[c] for c in cles) for f, cles in CLES.items()}
         budget = regles["seuil_7j_budget_jour"]
         bloquee = regles["veille_bloquee"]
+        sans_semaine = regles.get("semaine_ignoree", False)
     except (OSError, ValueError, KeyError, TypeError) as erreur:
         raise ReglesInvalides(f"{type(erreur).__name__} {erreur}") from erreur
     for fenetre, valeurs in seuils.items():
@@ -61,6 +63,11 @@ def charger_regles(chemin: Path = REGLES) -> tuple[dict, int, bool]:
         raise ReglesInvalides(f"budget du jour incohérent : {budget}")
     if type(bloquee) is not bool:
         raise ReglesInvalides("veille_bloquee doit valoir true ou false")
+    if type(sans_semaine) is not bool:
+        raise ReglesInvalides("semaine_ignoree doit valoir true ou false")
+    if sans_semaine:
+        del seuils["semaine"]
+        budget = 100
     return seuils, budget, bloquee
 
 
@@ -92,12 +99,13 @@ def consommation_du_jour(valeur: int, jour: str, chemin: Path = ETAT) -> int:
 
 
 def niveau(mesures: dict, seuils: dict, budget: int = 100, du_jour: int = 0) -> int:
-    atteint = max(sum(valeur >= seuil for seuil in seuils[fenetre]) for fenetre, (valeur, _) in mesures.items())
+    atteint = max((sum(valeur >= seuil for seuil in seuils[fenetre])
+                   for fenetre, (valeur, _) in mesures.items() if fenetre in seuils), default=0)
     return max(atteint, int(du_jour > budget))
 
 
 def intervalle(mesures: dict, seuils: dict) -> int:
-    proche = any(valeur >= seuils[f][0] - MARGE_PROCHE for f, (valeur, _) in mesures.items())
+    proche = any(valeur >= seuils[f][0] - MARGE_PROCHE for f, (valeur, _) in mesures.items() if f in seuils)
     return INTERVALLE_PROCHE if proche else INTERVALLE
 
 
@@ -124,7 +132,8 @@ def main() -> None:
                 du_jour = consommation_du_jour(mesures["semaine"][0], date.today().isoformat())
             nouveau = niveau(mesures, seuils, budget, du_jour)
             attente = intervalle(mesures, seuils)
-            detail = f"{resume(mesures)} | semaine consommée ce jour {du_jour}/{budget}"
+            suite = f"{du_jour}/{budget}" if "semaine" in seuils else f"{du_jour} (semaine sans limite)"
+            detail = f"{resume(mesures)} | semaine consommée ce jour {suite}"
             if une_fois:
                 print(f"{NIVEAUX[nouveau]} : {detail}", flush=True)
                 return

@@ -67,6 +67,18 @@ class Regles(unittest.TestCase):
         etat.write_text("{", encoding="utf-8")
         self.assertEqual(veille.consommation_du_jour(50, "j2", etat), 0)
 
+    def test_semaine_ignoree(self):
+        self.ecrire({**VALIDES, "semaine_ignoree": True})
+        seuils, budget, _ = veille.charger_regles(self.chemin)
+        self.assertEqual((seuils, budget), ({"5h": (80, 90, 95)}, 100))
+        for a, attendu in ((79, 0), (80, 1), (90, 2), (95, 3)):
+            mesures = {"5h": (a, ""), "semaine": (100, "")}
+            self.assertEqual(veille.niveau(mesures, seuils, budget, 60), attendu, a)
+        self.assertEqual(veille.intervalle({"5h": (0, ""), "semaine": (99, "")}, seuils), veille.INTERVALLE)
+        self.ecrire({**VALIDES, "semaine_ignoree": "oui"})
+        with self.assertRaises(veille.ReglesInvalides):
+            veille.charger_regles(self.chemin)
+
     def test_intervalle(self):
         for a, attendu in ((69, veille.INTERVALLE), (70, veille.INTERVALLE_PROCHE)):
             self.assertEqual(veille.intervalle({"5h": (a, "")}, SEUILS), attendu)

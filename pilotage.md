@@ -22,7 +22,7 @@ La session principale est l'orchestrateur : elle seule questionne l'utilisateur 
 |---|---|---|---|---|---|
 | 1 | Maîtriser la consommation des sessions, VertIA_v3 en continu, puis modèle réutilisable | en cours | mesures, modèle | | limites, ph. 5 |
 | 2 | Organisation orchestrateur et agents, échanges avec VertIA_v3 | en cours | essai, retours à VertIA_v3 | `pilotage.md` | limites, ph. 5 |
-| 3 | Tableau de bord complet, lisible, mis à jour régulièrement | livré non vérifié (version 25, 30/11 13:34) | onglet Sessions encore noté sur les réponses du 28/11 ; rythme de mise à jour | artefact Dashboard | limites, ph. 4 |
+| 3 | Tableau de bord complet, lisible, mis à jour régulièrement | livré non vérifié (version 28, 30/11 : travaux classés par urgence en tête d'accueil) | onglet Sessions encore noté sur les réponses du 28/11 ; rythme de mise à jour | artefact Dashboard | limites, ph. 4 |
 | 4 | Seuils validés et mode réserve (notes sur Haiku) | seuils en service | mode réserve appliqué à la main | `scripts/veille_limite.py` | limites, ph. 5 |
 | 5 | Suivi et audit des agents, page commune avec VertIA_v3 | relecture partielle envoyée le 30/11 (6 remarques) | retour de VertIA_v3 ; reste de la page à relire | page tenue par VertIA_v3 | limites, ph. 6 |
 | 6 | OpenCode arrêté, surveillance de son quota | bloqué dans les scripts de VibeObs (flag), testé | lire son quota ; copies des autres projets et modèle du kit inchangés | `_codex/`, `delegation.md` | limites, ph. 2 |
@@ -33,6 +33,11 @@ La session principale est l'orchestrateur : elle seule questionne l'utilisateur 
 | 11 | Maintenance permanente et agent de sécurité récurrent, dirigés par VibeObs selon l'avancement, les urgences et les tokens | roadmap créée, audit seul | accord pour la phase 1 | | `roadmap_maintenance_securite.md` |
 | 12 | Répartition (30/11) : Atlas pilote organisation et timing des sessions ; VibeObs l'architecture, les fonctions établies, la veille des quotas et les consignes de rythme | décidé, règle « le quota prime » | attendre l'ordre de priorité d'Atlas ; sort du tableau de bord à trancher | | |
 | 13 | Modifier les responsabilités selon la recommandation : Atlas seul interlocuteur des sessions ; VibeObs architecture, script de quota et règles (30/11) | notée, pas appliquée | bascule quand Atlas répond juste à « où en est VertIA_v3 » | | limites, ph. 8 |
+| 14 | /close de VibeObs : proposer, une fois la clôture faite, des commandes à créer dans `.claude/commands/` (30/11) | ajouté (étape 15bis), exercé au `/close` du 30/11 au soir | accord sur les commandes proposées ; diffusion aux projets non demandée | `.claude/commands/close.md` | |
+| 15 | Sprint jusqu'au 01/12 12 h (rapporté par Atlas) : six questions sur téléphone, répartition, quotas, délégation, nuit, mot de passe ; copie des commandes au téléphone | réponse envoyée à Atlas le 30/11 ; rien modifié | décidé : travaux 1 et 2 seuls (3/9), réveil probablement perdu ; `telephone.md` modifié avec accord | | à définir |
+| 16 | Relancer de nuit les sessions qui en ont besoin (30/11 22:24) | sans réponse (session fermée) | décision de l'utilisateur | | à définir |
+| 17 | Libérer la VRAM et faire attendre VertIA_v3 (30/11) | fait ; feu vert non donné | feu vert sur ordre | | |
+| 18 | Atlas : relevé de quota et actions ouvertes jusqu'au 02/12 (30/11) | rien envoyé | accord de l'utilisateur | | |
 
 ## Points de reprise
 

@@ -300,4 +300,10 @@ documentation du kit avant le commit.
       ```
     - Le fichier sera uploadé vers `vibeobs_drive:BackUps/VibeObs/` avec horodatage.
     - Si le kit n'est pas fermé, ou si rclone échoue : afficher l'erreur telle quelle, ne pas bloquer la clôture.
+
+Étape 15bis (entre l'étape 15 et l'étape 16, une fois la clôture faite) : analyse des commandes à créer pour faciliter la prochaine session :
+    - À partir de la session close (synthèse de l'étape 3 et conversation), repérer ce qui a été répété ou refait à la main : suites de commandes, scripts temporaires, procédures réexpliquées, consignes redonnées.
+    - Lister les fichiers de `.claude/commands/` pour écarter ce qu'une commande existante couvre déjà ; préférer alors proposer son complément.
+    - Proposer au plus 3 commandes, une ligne chacune : nom, effet, répétition constatée dans la session. Aucune candidate : le dire en une ligne.
+    - Aucune création ni modification de commande sans accord explicite de l'utilisateur ; une commande acceptée est écrite après la clôture, son commit se fait sur demande.
 <!-- SPECIFICITES PROJET : FIN -->

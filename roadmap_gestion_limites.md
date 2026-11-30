@@ -11,6 +11,9 @@ Créée le 2026-11-29. Validée par l'utilisateur au téléphone.
 - Validé le 2026-11-29 (remplace les seuils Claude ci-dessus, en service dans la veille depuis le 29/11) :
   - 5 h : ralentir 80 %, arrêt demandé 90 %, toutes arrêtées à 95 % ; ensuite VibeObs seule, sur Haiku, en prise de notes.
   - Semaine : ralentir au-delà de 9 points par jour ou à 80 %, arrêt demandé 88 %, toutes arrêtées à 92 % ; ensuite VibeObs seule en prise de notes sur Haiku, arrêt à 98 %.
+- Décision du 2026-11-30 21:30 (remplace les seuils Claude hebdomadaires) : la semaine ne freine ni n'arrête
+  plus les sessions (limite atteinte : abonnement supérieur, décision possible à partir du 01/12 14 h) ; la
+  fenêtre 5 h doit rester en zone stable (80 / 90 / 95 %). Clé `semaine_ignoree` de la politique centrale.
 - Seuils Codex en place (`~/.codex/politique_delegation.json`) : 5 h 50 %, semaine 60 %.
 - Chaque phase attend l'accord de l'utilisateur avant de commencer.
 
@@ -76,6 +79,8 @@ Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmati
 
 Demande de l'utilisateur du 2026-11-29 : améliorer au fur et à mesure le contrôle de la
 consommation de tokens ; VertIA_v3 doit tourner en permanence pour ne pas perdre de quota.
+
+Au 2026-11-30 soir : arrêt de VertIA_v3 sur consigne de quota exercé et validé par l'utilisateur.
 
 - VibeObs donne à VertIA_v3 les consignes de rythme (accélérer, ralentir, arrêter), relevés datés.
 - Les seuils validés, les validations de l'utilisateur et les permissions restent entiers.
