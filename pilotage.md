@@ -37,7 +37,11 @@ La session principale est l'orchestrateur : elle seule questionne l'utilisateur 
 | 15 | Sprint jusqu'au 01/12 12 h (rapporté par Atlas) : six questions sur téléphone, répartition, quotas, délégation, nuit, mot de passe ; copie des commandes au téléphone | réponse envoyée à Atlas le 30/11 ; rien modifié | décidé : travaux 1 et 2 seuls (3/9), réveil probablement perdu ; `telephone.md` modifié avec accord | | à définir |
 | 16 | Relancer de nuit les sessions qui en ont besoin (30/11 22:24) | sans réponse (session fermée) | décision de l'utilisateur | | à définir |
 | 17 | Libérer la VRAM et faire attendre VertIA_v3 (30/11) | fait ; feu vert non donné | feu vert sur ordre | | |
-| 18 | Atlas : relevé de quota et actions ouvertes jusqu'au 02/12 (30/11) | rien envoyé | accord de l'utilisateur | | |
+| 18 | Atlas : relevé de quota et actions ouvertes jusqu'au 02/12 (30/11) | envoyé le 30/11 23:51 avec accord | lecture non confirmée | | |
+| 19 | Accompagner et guider Atlas sur sa tâche autonome jusqu'au 01/12 08:00, contrôle économe en tokens (30/11) | accord d'Atlas demandé | réponse d'Atlas, points de contrôle | | limites, ph. 5 |
+| 20 | Accompagner VertIA_v3 jusqu'au 01/12 08:00 ; économiser les tokens, priorité à VibeObs puis à la formation du 02/12 (30/11) | nuit terminée le 01/12 08:00 ; à discuter (inactivité 01:12-06:00) | messages de consigne, relevés de quota | | limites, ph. 5 |
+| 21 | Bilan vérifiable de la nuit, prêt à partir du 01/12 08:00, à discuter avec l'utilisateur (01/12) | produit le 01/12 08:00 ; à vérifier avec l'utilisateur | fichier de bilan, journal, relevés de quota | | limites, ph. 5 |
+| 22 | OpenCode Go : interdit aux sessions pour le moment ; suivre son quota comme Codex (01/12) | relevé et veille faits (scripts/veille_opencode.py, accord du 01/12) ; sessions toujours sans appel, usage manuel par l'utilisateur | page officielle lue (relevé par l'API avec la clé de l'abonnement), base locale lue | | limites, ph. 2 |
 
 ## Points de reprise
 
