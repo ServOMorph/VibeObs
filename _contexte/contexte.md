@@ -17,10 +17,10 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-11-30 : kit v8.5. VibeObs gère arrêts, reprises et rythme des sessions selon l'abonnement ; semaine Claude ignorée, paliers 5 h conservés ; surveillance durable des quotas à choisir.
-- Atlas : répartition actée le 30/11, ajustement rapporté par Atlas à confirmer, bascule (phase 8) non appliquée.
-- OpenCode bloqué ; Codex sous seuils au dernier relevé ; IA gratuites étudiées, non testées ; maintenance et sécurité permanentes non démarrées.
-- En attente : relances de sessions, travaux 1 et 2, feu vert GPU à VertIA_v3, contrôle du tableau de bord, `/update` des projets à session ouverte, `.gitattributes` de `creation_llm`, règle « Lots Roberto » à retirer.
+- 2026-12-01 : kit v8.6. Quota OpenCode Go lu et surveillé (`scripts/veille_opencode.py`) ; sessions interdites d'appel, usage manuel par l'utilisateur.
+- VertIA_v3 accompagnée la nuit puis en autonomie le 01/12, arrêtée à 17:57 ; formation du 02/12 traitée par l'utilisateur avec Atlas ; répartition à confirmer (phase 8 non appliquée).
+- Semaine Claude ignorée par la veille, paliers 5 h conservés ; surveillance durable des quotas à choisir.
+- En attente : travaux 2 à 4, tableau de bord, `/update` des projets à session ouverte, `.gitattributes` de `creation_llm`, règle « Lots Roberto » ; IA gratuites non testées, maintenance non démarrée.
 - Non poussés (relevé du 2026-11-24/25) : Rayonne_Toi, challenge_magic, Shorts, Moulin du Sud, Nettoyage_PC ; apprentissage v0 en cours.
 
 ## Décisions structurantes
@@ -36,3 +36,4 @@ _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisi
 - 2026-11-29 : VibeObs ne relaie plus les demandes des sessions ; il gère leurs arrêts, reprises et rythme selon l'abonnement, avec des seuils validés (5 h et semaine) ; les règles ne changent que sur ordre de l'utilisateur ; OpenCode bloqué.
 - 2026-11-30 : Atlas gère organisation et timing des sessions, VibeObs leur architecture et les quotas ; « le quota prime » sur tout planning ; cible : Atlas seul interlocuteur, après réponse juste à « où en est VertIA_v3 » (phase 8 non appliquée).
 - 2026-11-30 (soir) : la limite hebdomadaire Claude ne freine ni n'arrête plus les sessions (limite atteinte : abonnement supérieur) ; la fenêtre 5 h reste tenue à 80 / 90 / 95 %.
+- 2026-12-01 : abonnement OpenCode Go réservé à l'usage manuel de l'utilisateur, aucune session ne l'appelle ; VibeObs en suit le quota comme celui de Codex.

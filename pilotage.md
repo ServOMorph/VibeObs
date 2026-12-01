@@ -35,18 +35,21 @@ La session principale est l'orchestrateur : elle seule questionne l'utilisateur 
 | 13 | Modifier les responsabilités selon la recommandation : Atlas seul interlocuteur des sessions ; VibeObs architecture, script de quota et règles (30/11) | notée, pas appliquée | bascule quand Atlas répond juste à « où en est VertIA_v3 » | | limites, ph. 8 |
 | 14 | /close de VibeObs : proposer, une fois la clôture faite, des commandes à créer dans `.claude/commands/` (30/11) | ajouté (étape 15bis), exercé au `/close` du 30/11 au soir | accord sur les commandes proposées ; diffusion aux projets non demandée | `.claude/commands/close.md` | |
 | 15 | Sprint jusqu'au 01/12 12 h (rapporté par Atlas) : six questions sur téléphone, répartition, quotas, délégation, nuit, mot de passe ; copie des commandes au téléphone | réponse envoyée à Atlas le 30/11 ; rien modifié | décidé : travaux 1 et 2 seuls (3/9), réveil probablement perdu ; `telephone.md` modifié avec accord | | à définir |
-| 16 | Relancer de nuit les sessions qui en ont besoin (30/11 22:24) | sans réponse (session fermée) | décision de l'utilisateur | | à définir |
-| 17 | Libérer la VRAM et faire attendre VertIA_v3 (30/11) | fait ; feu vert non donné | feu vert sur ordre | | |
+| 16 | Relancer de nuit les sessions qui en ont besoin (30/11 22:24) | partiel : VertIA_v3 et Atlas accompagnées (demandes 19, 20, 23) | autres sessions sans décision |  | à définir |
+| 17 | Libérer la VRAM et faire attendre VertIA_v3 (30/11) | fait ; feu vert donné le 30/11 23:50 |  |  |  |
 | 18 | Atlas : relevé de quota et actions ouvertes jusqu'au 02/12 (30/11) | envoyé le 30/11 23:51 avec accord | lecture non confirmée | | |
-| 19 | Accompagner et guider Atlas sur sa tâche autonome jusqu'au 01/12 08:00, contrôle économe en tokens (30/11) | accord d'Atlas demandé | réponse d'Atlas, points de contrôle | | limites, ph. 5 |
-| 20 | Accompagner VertIA_v3 jusqu'au 01/12 08:00 ; économiser les tokens, priorité à VibeObs puis à la formation du 02/12 (30/11) | nuit terminée le 01/12 08:00 ; à discuter (inactivité 01:12-06:00) | messages de consigne, relevés de quota | | limites, ph. 5 |
-| 21 | Bilan vérifiable de la nuit, prêt à partir du 01/12 08:00, à discuter avec l'utilisateur (01/12) | produit le 01/12 08:00 ; à vérifier avec l'utilisateur | fichier de bilan, journal, relevés de quota | | limites, ph. 5 |
+| 19 | Accompagner et guider Atlas sur sa tâche autonome jusqu'au 01/12 08:00, contrôle économe en tokens (30/11) | terminé le 01/12 08:00 ; suite traitée par l'utilisateur avec Atlas (01/12) |  |  | limites, ph. 5 |
+| 20 | Accompagner VertIA_v3 jusqu'au 01/12 08:00 ; économiser les tokens, priorité à VibeObs puis à la formation du 02/12 (30/11) | terminé ; discuté le 01/12 (inactivité 01:12-06:00 non vue) |  | messages de consigne, relevés de quota | limites, ph. 5 |
+| 21 | Bilan vérifiable de la nuit, prêt à partir du 01/12 08:00, à discuter avec l'utilisateur (01/12) | fait ; discuté le 01/12 |  | fichier de bilan, journal, relevés de quota | limites, ph. 5 |
 | 22 | OpenCode Go : interdit aux sessions pour le moment ; suivre son quota comme Codex (01/12) | relevé et veille faits (scripts/veille_opencode.py, accord du 01/12) ; sessions toujours sans appel, usage manuel par l'utilisateur | page officielle lue (relevé par l'API avec la clé de l'abonnement), base locale lue | | limites, ph. 2 |
+| 23 | Suivre VertIA_v3 en autonomie jusqu'au 01/12 18:00 et répondre à ses demandes (01/12) | terminé à 17:57 ; plafond 5 h dépassé une fois (70 % pour 65 %) après une demande urgente de l'utilisateur | `/close` de VertIA_v3 dans sa session | messages, relevés de quota, notification d'inactivité | limites, ph. 5 |
+| 24 | Vérifier que les arrêts et reprises ne parasitent pas le pré-entraînement de creation_llm (01/12) | fait : pas de parasite mesurable (code et journal de validation) ; un arrêt brutal peut coûter jusqu'à 15 min | | lecture seule | |
+| 25 | Surveiller les quotas Claude et OpenCode, alerte à 90 % de la semaine Claude (01/12) | en service, lié à la session ouverte | surveillance durable à choisir | `scripts/veille_limite.py`, `scripts/veille_opencode.py` | limites, ph. 3 |
 
 ## Points de reprise
 
 - Agent recherche (demande 9) : `aa2e0a086322a9c1c`, rapport `recherche_delegation_gratuite.md` dans le scratchpad de la session.
-- Quotas lus à la demande depuis le 30/11 au soir (veille en tâche de fond coupée par manque de mémoire).
+- 01/12 : veilles de quota en tâche de fond, liées à la session ouverte ; à relancer dans une nouvelle session.
 
 ## Livré en attente de contrôle
 

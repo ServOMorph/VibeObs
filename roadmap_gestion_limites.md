@@ -39,7 +39,9 @@ Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmati
 
 ## Phase 2 — Quota Codex en direct et journal des demandes [TODO]
 
-Au 2026-11-30 : OpenCode bloqué par drapeau dans les scripts de VibeObs ; son quota n'est pas lu.
+Au 2026-11-30 : OpenCode bloqué par drapeau dans les scripts de VibeObs.
+Au 2026-12-01 : quota OpenCode Go lu et surveillé (`scripts/veille_opencode.py`, 7 tests) ; sessions toujours
+sans appel. Reste : Codex en direct et journal des demandes.
 
 - Le script applique les seuils sur la lecture en direct, avec repli sur les journaux.
 - Chaque demande (autorisée, refusée, en attente) est journalisée.
@@ -81,6 +83,9 @@ Demande de l'utilisateur du 2026-11-29 : améliorer au fur et à mesure le contr
 consommation de tokens ; VertIA_v3 doit tourner en permanence pour ne pas perdre de quota.
 
 Au 2026-11-30 soir : arrêt de VertIA_v3 sur consigne de quota exercé et validé par l'utilisateur.
+Au 2026-12-01 : VertIA_v3 accompagnée la nuit puis jusqu'à 17:57 avec plafonds 5 h et semaine. Écarts :
+inactivité de 01:12 à 06:00 non vue ; plafond 5 h dépassé (70 % pour 65 %) après une demande urgente de
+l'utilisateur. Environ 8 points de fenêtre 5 h pour 1 point de semaine.
 
 - VibeObs donne à VertIA_v3 les consignes de rythme (accélérer, ralentir, arrêter), relevés datés.
 - Les seuils validés, les validations de l'utilisateur et les permissions restent entiers.

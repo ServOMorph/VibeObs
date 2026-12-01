@@ -1,17 +1,17 @@
-# Signals — VibeObs (MAJ 2026-11-30)
+# Signals — VibeObs (MAJ 2026-12-01)
 
 ## Actions ouvertes — pilotage
 
 ### P1 — à traiter avant le backlog
-- Redemander l'accord pour les travaux n°1 (lire le quota OpenCode sans lever le blocage) et n°2 (modèle d'organisation réutilisable), prévus le 01/12 à 00:05, 3 points de quota hebdomadaire au plus sur 9, sans commit : le réveil était programmé dans une session fermée sans `/close` (probablement perdu, non vérifié) ; n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) reportés.
-  - fait quand: les travaux 1 et 2 sont rendus à l'utilisateur ou écartés, et les travaux 3 et 4 faits ou écartés.
+- Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
+  - fait quand: les travaux 2, 3 et 4 sont faits ou écartés.
   - réf: `pilotage.md` ; `roadmap_gestion_limites.md` phases 2, 4, 5 et 6.
-- Choisir une surveillance durable des quotas : veille en tâche de fond coupée trois fois le 30/11 par Claude Code (mémoire basse) ; alerte relancée le soir sur accord, liée à une session fermée depuis ; processus absent au contrôle de 23:43.
+- Choisir une surveillance durable des quotas : veille en tâche de fond coupée trois fois le 30/11 (mémoire basse) ; le 01/12, veilles Claude et OpenCode en tâche de fond, toujours liées à une session ouverte.
   - fait quand: un mode de surveillance est choisi par l'utilisateur et exercé, ou la lecture à la demande est actée comme suffisante.
   - réf: `roadmap_gestion_limites.md` phase 3 ; `scripts/veille_limite.py`.
-- Répondre à la demande du 30/11 22:24 (restée sans réponse, session fermée) : relancer de nuit, en mode automatique, les sessions qui en ont besoin (Atlas, VertIA_v3 et celles liées à la formation préparée par Atlas) ; donner ou non à VertIA_v3 le feu vert GPU : VRAM libérée à 22:43 sur demande de l’utilisateur, portail et moteur d’images arrêtés par VertIA_v3 avec son accord, galerie restée en ligne et capable de relancer le portail (selon VertIA_v3), aucun blocage technique posé.
-  - fait quand: les relances sont faites ou écartées, et le feu vert envoyé à VertIA_v3 sur ordre de l’utilisateur.
-  - réf: `pilotage.md` demandes 16 et 17 ; `D:\ServOMorph\VertIA_v3\_orchestration\vram_lock.py`.
+- Demande du 30/11 22:24 (relancer de nuit les sessions qui en ont besoin) : feu vert GPU donné à VertIA_v3 le 30/11 23:50 ; VertIA_v3 et Atlas accompagnées jusqu'au 01/12 ; aucune décision pour les autres sessions liées à la formation. Retrait proposé à l'utilisateur.
+  - fait quand: les relances restantes sont faites ou écartées, ou le retrait est accepté.
+  - réf: `pilotage.md` demandes 16 à 23.
 - Valider en conditions réelles les nouveaux `/start` (étape 4c) et `/close` (étapes 3-bis, 13, 15) déployés dans `SérénIATech_dev` par `/update` le 2026-10-14. Scénario 1 (`/start` racine) : sortie reçue, aucun bloc 4c affiché, `roadmap_actions_ouvertes_luna.md` laissée à la racine sur décision de l'utilisateur ; scénarios 2 à 6 non rejoués. 2026-10-27 : scénarios 1 et 2 validés en v5.23 (correctif 4c, commit `03b5a54`) ; scénarios 3 à 6 restants (dont le `/close` racine après travail dans SHORTS). 2026-10-27 : `/close` racine sans travail dans SHORTS observé (commit `ca0b2c0` de SérénIATech_dev), deux divergences à trancher consignées dans `tests_manuels.md`. 2026-10-27 : `close.md` de `SérénIATech_dev` mis à jour en v5.22 ; le test « /close v5.22 » peut se jouer dans la même session. 2026-10-29 : `close.md` en v5.25 et `start.md` en v5.23 dans `SérénIATech_dev` (`/update`, permission `menage_zone.py` conservée à la main) ; scénarios 3 à 6 toujours non rejoués.
   - fait quand: les 6 scénarios de `tests_manuels.md` (section « /start et /close — attribution par zone ») sont rejoués et leurs divergences transmises au kit, traitées ou écartées.
   - réf: `tests_manuels.md` ; `.claude/commands/close.md` étapes 3-bis et 13 ; `.claude/commands/start.md` étape 4c ; `SérénIATech_dev` commit « update: protocole vibecoding — zone racine — kit v5.20 ».
@@ -43,8 +43,8 @@
   - fait quand: `python scripts/check_kit.py` sort en code 0, après conversion en LF décidée par la zone `maintenance`.
   - réf: `MAINTENANCE/_contexte/signals.md` ; `MAINTENANCE/_contexte/contexte.md` ; `scripts/check_kit.py`.
 ### P2 — suite identifiée
-- Atlas (session `atlas-b0` au 30/11 au soir) : répartition rapportée par Atlas (VibeObs garde quotas et journal du tableau, Atlas reprend le classement des sessions), à confirmer par l'utilisateur ; demande d'Atlas du 30/11 (relevé de quota et actions ouvertes jusqu'au 02/12) non traitée, rien envoyé ; bascule de la phase 8 à décider.
-  - fait quand: la répartition est confirmée ou écartée, la demande traitée, et la phase 8 appliquée ou écartée.
+- Atlas : répartition rapportée par Atlas (VibeObs garde quotas et journal du tableau, Atlas reprend le classement des sessions), à confirmer par l'utilisateur ; relevé et actions envoyés le 30/11 23:51 ; bascule de la phase 8 à décider.
+  - fait quand: la répartition est confirmée ou écartée, et la phase 8 appliquée ou écartée.
   - réf: `roadmap_gestion_limites.md` phase 8 ; `pilotage.md` demandes 7, 12, 13 et 18.
 - Tableau de bord (version 28) : affichage à contrôler sur le téléphone ; onglet Sessions encore noté sur les réponses du 28/11 ; idées saisies par l'utilisateur à lire sur demande.
   - fait quand: le contrôle de `tests_manuels.md` est validé et l'onglet Sessions est à jour.
@@ -64,7 +64,7 @@
 - Dépôt GitHub public (constaté le 30/11) : des fichiers déjà publiés (`tests_manuels.md`, signaux) citent des adresses ou comptes personnels.
   - fait quand: l'utilisateur décide de les retirer ou de les laisser.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
-Backlog : 9 entrées (finding 1, amélioration 5, piste 2, telephone 1) — `_contexte/backlog.md`
+Backlog : 10 entrées (finding 1, amélioration 6, piste 2, telephone 1) — `_contexte/backlog.md`
 
 ### Backlog P2
 Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validations secondaires, décisions de conception, maintenance et contexte historique.
@@ -72,37 +72,38 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 ## Garde-fous permanents
 - Secrets Discord uniquement dans `.env` gitignoré ; vérifier `git check-ignore` et `git status` avant un commit qui touche `discord_com/`.
 - Écriture dans `control_pc.sqlite` via Python `sqlite3` paramétré, jamais par `INSERT` shell.
+- Atlas : ne jamais lire, lister ni écrire dans `D:\ServOMorph\Atlas\data` ; l'exclure de toute recherche ou script parcourant `D:\ServOMorph` et signaler tout passage ; aucune écriture de VibeObs dans le dossier d'Atlas.
+- OpenCode Go : aucune session n'appelle l'abonnement ; la clé n'est lue que par `scripts/veille_opencode.py`, pour le relevé, sans affichage.
 - rclone : un remote = un projet, compte Google dédié par projet. Partage entre projets seulement s'il est déclaré explicitement à l'insertion du template et tracé `partagé: A + B` dans `DEPLOYMENTS.md` § Remotes rclone. Remotes actifs : `vibeobs_drive` (servomorph14), `sereniatech_drive` (sereniatech33), `rayonne_toi_drive` (rayonnetoi — partagé Rayonne_Toi + Appli_TSA_SDI_TDAH).
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- Claude, semaine : ne freine plus les sessions depuis le 30/11 21:34 (`semaine_ignoree`) ; paliers 5 h conservés. Dernier relevé du journal : 30/11 22:21, 5 h 94 % (remise à zéro 23:29), semaine 61 %.
-- Demande du 30/11 : VibeObs et TableauDeBord sur le portable pour le 02/12 (rapportée par Atlas, réponse en lecture seule) ; TableauDeBord avait 9 changements non commités au relevé du 30/11 21:10.
-- Lecture Codex par un script temporaire (`codex_limite.py`, dossier scratchpad d'une session), pas encore dans le dépôt.
+- Quotas au 01/12 18:12 : Claude 5 h 47 % (remise à zéro 21:20), semaine 84 % (70 % à 12:33, remise à zéro 05/12 17:00) ; OpenCode 5 h 1 %, semaine 0 % ; Codex semaine 59/60 % (relevé 00:14, remise à zéro 03/12 17:23).
+- Constat du 01/12 : environ 8 points de fenêtre 5 h pour 1 point de semaine.
+- Formation mercredi 02/12, préparée par l'utilisateur avec Atlas.
 
 ## Dernière session
 
-# Session du 2026-11-30
+# Session du 2026-12-01
 
 ## Décisions prises
-- Quota hebdomadaire ignoré, paliers 5 h conservés (80 / 90 / 95 %) ; abonnement supérieur envisagé à partir du 01/12 14 h.
-- Travaux du 01/12 réduits aux n°1 et 2 ; arrêt de session sur consigne de quota validé par l'utilisateur.
-- `/telephone` : commande à taper donnée en bloc de code ; `/close` du kit : étape 15bis (commandes à proposer).
-- Une session tierce ne lit pas les notes ouvertes de l'utilisateur : il colle lui-même la note.
-- VRAM libérée ; VertIA_v3 attend le feu vert de VibeObs avant toute charge GPU.
+- Nuit jusqu'au 01/12 08:00 : Atlas et VertIA_v3 accompagnées ; VertIA_v3 ensuite en autonomie jusqu'à 18:00, ses réponses de VibeObs ne valant ni validation ni permission.
+- Abonnement OpenCode Go : sessions interdites d'appel, usage manuel par l'utilisateur ; clé lue pour le seul relevé.
+- Plafonds de VertIA_v3 le 01/12 après-midi : fenêtre 5 h 40 %, semaine 82 % ; alerte à 90 % de la semaine Claude.
+- Formation du 02/12 traitée par l'utilisateur directement avec Atlas.
 
 ## Livrables produits ou modifiés
-- `scripts/veille_limite.py` et son test : option `semaine_ignoree`.
-- `.claude/commands/close.md`, `telephone.md` (kit et modèle) : modifiés.
-- `pilotage.md`, `roadmap_gestion_limites.md` : à jour ; tableau de bord version 28 (affichage non contrôlé).
+- `scripts/veille_opencode.py` et son test (7 tests) : commités et poussés (`7899a34`).
+- `pilotage.md` : demandes 16 à 25 à jour ; bilan de nuit dans `_archives/local/` (non versionné).
 
 ## Hypothèses validées / invalidées
-- VALIDE : consigne d'arrêt sur quota suivie par VertIA_v3.
-- INVALIDE : session fermée avant `/close` -> clôture refaite depuis le journal et la transcription, sans la rouvrir.
-- EN ATTENTE : répartition avec Atlas, diffusion de `telephone.md`.
+- VALIDE : reprises du pré-entraînement de creation_llm sans parasite mesurable (code et journal de validation lus).
+- INVALIDE : accompagnement de nuit sans trou -> VertIA_v3 en attente de 01:12 à 06:00, non vue ; notification d'inactivité demandée ensuite.
+- INVALIDE : benchmark LFM3 décalé à 06:00 contre l'avis de VertIA_v3 -> non mesuré.
+- EN ATTENTE : travaux 2 à 4, surveillance durable des quotas.
 
 ## Prochaine étape exacte
-Décider les relances de sessions et les travaux 1 et 2 ; donner ou non le feu vert GPU à VertIA_v3.
+Après la formation : décider des travaux 2 à 4 et d'une surveillance durable des quotas ; `/close` de VertIA_v3 dans sa session.
 
 ## Question bloquante pour la session suivante
 Aucune

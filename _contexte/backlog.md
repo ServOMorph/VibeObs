@@ -27,3 +27,6 @@
 - [piste] Un artefact par session, reprenant tous ses artefacts avec un tableau de bord (demande du 28/11, « plus tard »).
   - fait quand: la demande est planifiée ou écartée.
   - réf: `pilotage.md`.
+- [amélioration] Veille des quotas : plafonds propres à une session, heure de fin et seuil de semaine portés le 01/12 par des scripts temporaires réécrits en session.
+  - fait quand: `veille_limite.py` porte ces options avec tests, ou le besoin est écarté.
+  - réf: `scripts/veille_limite.py`.

@@ -2042,3 +2042,30 @@ Au réveil du 01/12 : lire les quotas, envoyer la reprise si le niveau redescend
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-11-30
+
+## Décisions prises
+- Quota hebdomadaire ignoré, paliers 5 h conservés (80 / 90 / 95 %) ; abonnement supérieur envisagé à partir du 01/12 14 h.
+- Travaux du 01/12 réduits aux n°1 et 2 ; arrêt de session sur consigne de quota validé par l'utilisateur.
+- `/telephone` : commande à taper donnée en bloc de code ; `/close` du kit : étape 15bis (commandes à proposer).
+- Une session tierce ne lit pas les notes ouvertes de l'utilisateur : il colle lui-même la note.
+- VRAM libérée ; VertIA_v3 attend le feu vert de VibeObs avant toute charge GPU.
+
+## Livrables produits ou modifiés
+- `scripts/veille_limite.py` et son test : option `semaine_ignoree`.
+- `.claude/commands/close.md`, `telephone.md` (kit et modèle) : modifiés.
+- `pilotage.md`, `roadmap_gestion_limites.md` : à jour ; tableau de bord version 28 (affichage non contrôlé).
+
+## Hypothèses validées / invalidées
+- VALIDE : consigne d'arrêt sur quota suivie par VertIA_v3.
+- INVALIDE : session fermée avant `/close` -> clôture refaite depuis le journal et la transcription, sans la rouvrir.
+- EN ATTENTE : répartition avec Atlas, diffusion de `telephone.md`.
+
+## Prochaine étape exacte
+Décider les relances de sessions et les travaux 1 et 2 ; donner ou non le feu vert GPU à VertIA_v3.
+
+## Question bloquante pour la session suivante
+Aucune

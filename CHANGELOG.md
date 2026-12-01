@@ -3,6 +3,14 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.6 — 2026-12-01
+
+### Ajouté
+- `scripts/veille_opencode.py` et `scripts/test_veille_opencode.py` : relevé et veille du quota de l'abonnement OpenCode Go (fenêtres 5 h, semaine, mois).
+
+### Modifié
+- `pilotage.md`, `roadmap_gestion_limites.md` : demandes et constats du 2026-12-01.
+
 ## v8.5 — 2026-11-30
 
 ### Modifié

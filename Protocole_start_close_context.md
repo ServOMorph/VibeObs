@@ -1,5 +1,5 @@
 # Protocole de vibecoding — Documentation générique
-> **v8.5** — Révision du 2026-11-30. Voir [`CHANGELOG.md`](CHANGELOG.md) pour l'historique complet des versions.
+> **v8.6** — Révision du 2026-12-01. Voir [`CHANGELOG.md`](CHANGELOG.md) pour l'historique complet des versions.
 
 ## Pourquoi ce fichier
 
