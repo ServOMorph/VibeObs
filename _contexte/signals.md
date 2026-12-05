@@ -61,13 +61,10 @@
 - Registre des prises de contrôle : les titres des six cas ne portent pas sur le pilotage des quotas (consignes, arrêts et reprises, lancement de sessions) ; trancher aussi la lecture, le 28/11, des historiques de trois sessions sans nouvel accord.
   - fait quand: un cas est ajouté ou refusé par l'utilisateur et la lecture des historiques est tranchée.
   - réf: `DOCUMENTATION/30_decisions/prises_de_controle.md`.
-- Port de la galerie VertIA : `run_galerie.py` passé de 5000 à 5001 le 01/12 20:54:44 (VertIA_v3 dit que ce n'est pas elle ; l'utilisateur dit que c'est Roberto, non vérifié par VibeObs). Consigne de l'utilisateur envoyée à Roberto [60562e] le 01/12 21:08 : laisser VertIA sur 5000, l'utilisateur dira quand basculer ; accusé de réception non constaté ; un redémarrage sans `--port` la déplacerait sur 5001.
-  - fait quand: l'utilisateur ordonne la bascule vers 5001 (et elle est faite par VertIA_v3 ou Roberto) ou l'écarte.
-  - réf: [à préciser] (chemin de `run_galerie.py` non localisé) ; `ListAgents` Roberto [60562e] et VertIA_v3 [9011bd].
 - Dépôt GitHub public (constaté le 30/11) : des fichiers déjà publiés (`tests_manuels.md`, signaux) citent des adresses ou comptes personnels.
   - fait quand: l'utilisateur décide de les retirer ou de les laisser.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
-Backlog : 10 entrées (finding 1, amélioration 6, piste 2, telephone 1) — `_contexte/backlog.md`
+Backlog : 11 entrées (finding 1, amélioration 6, piste 3, telephone 1) — `_contexte/backlog.md`
 
 ### Backlog P2
 Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validations secondaires, décisions de conception, maintenance et contexte historique.
@@ -102,7 +99,7 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - EN ATTENTE : origine de la modification de `run_galerie.py` (dite de Roberto, non vérifiée) ; accusé de réception de Roberto ; travaux 2 à 4 ; surveillance durable des quotas.
 
 ## Prochaine étape exacte
-Décider des travaux 2 à 4 et d'une surveillance durable des quotas (la formation du 02/12 est passée) ; `/close` de VertIA_v3 dans sa session ; bascule du port 5001 seulement sur ordre de l'utilisateur.
+Décider des travaux 2 à 4 et d'une surveillance durable des quotas (la formation du 02/12 est passée) ; `/close` de VertIA_v3 dans sa session ; bascule du port 5001 seulement sur ordre de l'utilisateur (suivi au backlog).
 
 ## Question bloquante pour la session suivante
 Aucune

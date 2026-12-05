@@ -30,3 +30,6 @@
 - [amélioration] Veille des quotas : plafonds propres à une session, heure de fin et seuil de semaine portés le 01/12 par des scripts temporaires réécrits en session.
   - fait quand: `veille_limite.py` porte ces options avec tests, ou le besoin est écarté.
   - réf: `scripts/veille_limite.py`.
+- [piste] Port de la galerie VertIA : `run_galerie.py` passé de 5000 à 5001 le 01/12 20:54:44 (VertIA_v3 dit que ce n'est pas elle ; l'utilisateur dit que c'est Roberto, non vérifié). Consigne de l'utilisateur envoyée à Roberto [60562e] le 01/12 21:08 : laisser VertIA sur 5000, l'utilisateur dira quand basculer ; accusé de réception non constaté ; un redémarrage sans `--port` la déplacerait sur 5001.
+  - fait quand: l'utilisateur ordonne la bascule vers 5001 (faite par VertIA_v3 ou Roberto) ou l'écarte.
+  - réf: `D:\ServOMorph\VertIA_v3\run_galerie.py`.
