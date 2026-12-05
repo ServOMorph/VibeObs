@@ -2069,3 +2069,29 @@ Décider les relances de sessions et les travaux 1 et 2 ; donner ou non le feu v
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-12-01
+
+## Décisions prises
+- Nuit jusqu'au 01/12 08:00 : Atlas et VertIA_v3 accompagnées ; VertIA_v3 ensuite en autonomie jusqu'à 18:00, ses réponses de VibeObs ne valant ni validation ni permission.
+- Abonnement OpenCode Go : sessions interdites d'appel, usage manuel par l'utilisateur ; clé lue pour le seul relevé.
+- Plafonds de VertIA_v3 le 01/12 après-midi : fenêtre 5 h 40 %, semaine 82 % ; alerte à 90 % de la semaine Claude.
+- Formation du 02/12 traitée par l'utilisateur directement avec Atlas.
+
+## Livrables produits ou modifiés
+- `scripts/veille_opencode.py` et son test (7 tests) : commités et poussés (`7899a34`).
+- `pilotage.md` : demandes 16 à 25 à jour ; bilan de nuit dans `_archives/local/` (non versionné).
+
+## Hypothèses validées / invalidées
+- VALIDE : reprises du pré-entraînement de creation_llm sans parasite mesurable (code et journal de validation lus).
+- INVALIDE : accompagnement de nuit sans trou -> VertIA_v3 en attente de 01:12 à 06:00, non vue ; notification d'inactivité demandée ensuite.
+- INVALIDE : benchmark LFM3 décalé à 06:00 contre l'avis de VertIA_v3 -> non mesuré.
+- EN ATTENTE : travaux 2 à 4, surveillance durable des quotas.
+
+## Prochaine étape exacte
+Après la formation : décider des travaux 2 à 4 et d'une surveillance durable des quotas ; `/close` de VertIA_v3 dans sa session.
+
+## Question bloquante pour la session suivante
+Aucune

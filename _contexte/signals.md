@@ -1,4 +1,4 @@
-# Signals — VibeObs (MAJ 2026-12-01)
+# Signals — VibeObs (MAJ 2026-12-05)
 
 ## Actions ouvertes — pilotage
 
@@ -6,7 +6,7 @@
 - Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
   - fait quand: les travaux 2, 3 et 4 sont faits ou écartés.
   - réf: `pilotage.md` ; `roadmap_gestion_limites.md` phases 2, 4, 5 et 6.
-- Choisir une surveillance durable des quotas : veille en tâche de fond coupée trois fois le 30/11 (mémoire basse) ; le 01/12, veilles Claude et OpenCode en tâche de fond, toujours liées à une session ouverte.
+- Choisir une surveillance durable des quotas : veille en tâche de fond coupée trois fois le 30/11 (mémoire basse) ; le 01/12, veilles Claude et OpenCode en tâche de fond, toujours liées à une session ouverte. 2026-12-02 04:31 : tâche programmée en session (session-only), veille Claude relancée en tâche de fond et relevé OpenCode faits à 04:33 ; alerte « semaine 90 % » reçue le 02/12 (semaine ignorée, aucune action) ; Codex non mesuré par ces scripts.
   - fait quand: un mode de surveillance est choisi par l'utilisateur et exercé, ou la lecture à la demande est actée comme suffisante.
   - réf: `roadmap_gestion_limites.md` phase 3 ; `scripts/veille_limite.py`.
 - Demande du 30/11 22:24 (relancer de nuit les sessions qui en ont besoin) : feu vert GPU donné à VertIA_v3 le 30/11 23:50 ; VertIA_v3 et Atlas accompagnées jusqu'au 01/12 ; aucune décision pour les autres sessions liées à la formation. Retrait proposé à l'utilisateur.
@@ -61,6 +61,9 @@
 - Registre des prises de contrôle : les titres des six cas ne portent pas sur le pilotage des quotas (consignes, arrêts et reprises, lancement de sessions) ; trancher aussi la lecture, le 28/11, des historiques de trois sessions sans nouvel accord.
   - fait quand: un cas est ajouté ou refusé par l'utilisateur et la lecture des historiques est tranchée.
   - réf: `DOCUMENTATION/30_decisions/prises_de_controle.md`.
+- Port de la galerie VertIA : `run_galerie.py` passé de 5000 à 5001 le 01/12 20:54:44 (VertIA_v3 dit que ce n'est pas elle ; l'utilisateur dit que c'est Roberto, non vérifié par VibeObs). Consigne de l'utilisateur envoyée à Roberto [60562e] le 01/12 21:08 : laisser VertIA sur 5000, l'utilisateur dira quand basculer ; accusé de réception non constaté ; un redémarrage sans `--port` la déplacerait sur 5001.
+  - fait quand: l'utilisateur ordonne la bascule vers 5001 (et elle est faite par VertIA_v3 ou Roberto) ou l'écarte.
+  - réf: [à préciser] (chemin de `run_galerie.py` non localisé) ; `ListAgents` Roberto [60562e] et VertIA_v3 [9011bd].
 - Dépôt GitHub public (constaté le 30/11) : des fichiers déjà publiés (`tests_manuels.md`, signaux) citent des adresses ou comptes personnels.
   - fait quand: l'utilisateur décide de les retirer ou de les laisser.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
@@ -78,32 +81,28 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- Quotas au 01/12 18:12 : Claude 5 h 47 % (remise à zéro 21:20), semaine 84 % (70 % à 12:33, remise à zéro 05/12 17:00) ; OpenCode 5 h 1 %, semaine 0 % ; Codex semaine 59/60 % (relevé 00:14, remise à zéro 03/12 17:23).
+- Quotas relevés le 02/12 à 04:33 (datés, à relire avant usage) : Claude 5 h 8 % (remise à zéro 08:00), semaine 89 % puis alerte à 90 % (remise à zéro 05/12 17:00) ; OpenCode 5 h, semaine et mois 0 % ; Codex non relevé (dernier : semaine 59/60 % le 01/12 00:14).
 - Constat du 01/12 : environ 8 points de fenêtre 5 h pour 1 point de semaine.
-- Formation mercredi 02/12, préparée par l'utilisateur avec Atlas.
+- Atlas : session vivante et inactive le 02/12 04:33 (`ListAgents`).
 
 ## Dernière session
 
-# Session du 2026-12-01
+# Session du 2026-12-05 (travail des 01/12 au soir et 02/12 au matin)
 
 ## Décisions prises
-- Nuit jusqu'au 01/12 08:00 : Atlas et VertIA_v3 accompagnées ; VertIA_v3 ensuite en autonomie jusqu'à 18:00, ses réponses de VibeObs ne valant ni validation ni permission.
-- Abonnement OpenCode Go : sessions interdites d'appel, usage manuel par l'utilisateur ; clé lue pour le seul relevé.
-- Plafonds de VertIA_v3 le 01/12 après-midi : fenêtre 5 h 40 %, semaine 82 % ; alerte à 90 % de la semaine Claude.
-- Formation du 02/12 traitée par l'utilisateur directement avec Atlas.
+- 01/12 21:08 : l'utilisateur ordonne de dire à Roberto de laisser VertIA sur le port 5000 ; il dira lui-même quand basculer vers 5001. Consigne envoyée à Roberto [60562e].
+- 01/12 : surveillance des quotas (Claude, OpenCode, Codex) et état d'Atlas demandés pour le 02/12 dès 04:30 ; OpenCode confirmé par l'utilisateur.
 
 ## Livrables produits ou modifiés
-- `scripts/veille_opencode.py` et son test (7 tests) : commités et poussés (`7899a34`).
-- `pilotage.md` : demandes 16 à 25 à jour ; bilan de nuit dans `_archives/local/` (non versionné).
+- Aucun fichier du dépôt modifié hors `_contexte/` (tâche programmée 586e1964 en session, non persistante).
+- Relevé du 02/12 04:33 : voir « Contexte chaud ».
 
 ## Hypothèses validées / invalidées
-- VALIDE : reprises du pré-entraînement de creation_llm sans parasite mesurable (code et journal de validation lus).
-- INVALIDE : accompagnement de nuit sans trou -> VertIA_v3 en attente de 01:12 à 06:00, non vue ; notification d'inactivité demandée ensuite.
-- INVALIDE : benchmark LFM3 décalé à 06:00 contre l'avis de VertIA_v3 -> non mesuré.
-- EN ATTENTE : travaux 2 à 4, surveillance durable des quotas.
+- VALIDE : `veille_limite.py --une-fois` et `veille_opencode.py` donnent un relevé à la demande (exécutés le 02/12 04:33).
+- EN ATTENTE : origine de la modification de `run_galerie.py` (dite de Roberto, non vérifiée) ; accusé de réception de Roberto ; travaux 2 à 4 ; surveillance durable des quotas.
 
 ## Prochaine étape exacte
-Après la formation : décider des travaux 2 à 4 et d'une surveillance durable des quotas ; `/close` de VertIA_v3 dans sa session.
+Décider des travaux 2 à 4 et d'une surveillance durable des quotas (la formation du 02/12 est passée) ; `/close` de VertIA_v3 dans sa session ; bascule du port 5001 seulement sur ordre de l'utilisateur.
 
 ## Question bloquante pour la session suivante
 Aucune

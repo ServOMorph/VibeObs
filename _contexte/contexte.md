@@ -17,8 +17,8 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-12-01 : kit v8.6. Quota OpenCode Go lu et surveillé (`scripts/veille_opencode.py`) ; sessions interdites d'appel, usage manuel par l'utilisateur.
-- VertIA_v3 accompagnée la nuit puis en autonomie le 01/12, arrêtée à 17:57 ; formation du 02/12 traitée par l'utilisateur avec Atlas ; répartition à confirmer (phase 8 non appliquée).
+- 2026-12-05 : kit v8.6 inchangé. Quota OpenCode Go lu et surveillé (`scripts/veille_opencode.py`) ; sessions interdites d'appel, usage manuel par l'utilisateur.
+- VertIA_v3 accompagnée la nuit puis en autonomie le 01/12, arrêtée à 17:57 ; répartition avec Atlas à confirmer (phase 8 non appliquée) ; port de la galerie VertIA laissé sur 5000 jusqu'à ordre de l'utilisateur.
 - Semaine Claude ignorée par la veille, paliers 5 h conservés ; surveillance durable des quotas à choisir.
 - En attente : travaux 2 à 4, tableau de bord, `/update` des projets à session ouverte, `.gitattributes` de `creation_llm`, règle « Lots Roberto » ; IA gratuites non testées, maintenance non démarrée.
 - Non poussés (relevé du 2026-11-24/25) : Rayonne_Toi, challenge_magic, Shorts, Moulin du Sud, Nettoyage_PC ; apprentissage v0 en cours.
