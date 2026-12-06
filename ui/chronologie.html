@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeObs - Chronologie</title>
+<style>
+:root{color-scheme:dark;--fond:#161614;--carte:#202020;--texte:#efede6;--discret:#9d9b92;--ligne:#333330;--danger:#c93c37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 2px}
+.sous{color:var(--discret);font-size:14px;margin-bottom:12px}
+a{color:inherit}
+.filtres{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filtres button{border:1px solid var(--ligne);background:var(--carte);color:var(--texte);border-radius:999px;padding:6px 12px;font-size:14px}
+.filtres button.on{background:var(--texte);color:var(--fond)}
+.jour{font-weight:600;margin:14px 0 6px}
+.ev{background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:15px}
+.ev.danger{border-color:var(--danger)}
+.meta{color:var(--discret);font-size:12px;margin-bottom:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Chronologie de la nuit</h1>
+<div id="sous" class="sous">Chargement</div>
+<div id="filtres" class="filtres"></div>
+<div id="liste"></div>
+<p class="sous"><a href="nuit">Compte rendu</a> - <a href="./">Quotas</a></p>
+</main>
+<script>
+const SOURCES = ['Tout', 'VibeObs', 'Note', 'Quota', 'Garde'];
+let donnees = null, filtre = 'Tout';
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+function dessiner() {
+  const f = document.getElementById('filtres');
+  f.replaceChildren();
+  for (const s of SOURCES) {
+    const b = el('button', s === filtre ? 'on' : '', s);
+    b.onclick = () => { filtre = s; dessiner(); };
+    f.append(b);
+  }
+  const l = document.getElementById('liste');
+  l.replaceChildren();
+  if (!donnees.actif) { document.getElementById('sous').textContent = 'Aucune nuit en cours.'; return; }
+  const evs = donnees.evenements.filter(e => filtre === 'Tout' || e.source === filtre);
+  document.getElementById('sous').textContent = evs.length + ' évènements depuis ' + new Date(donnees.debut).toLocaleString('fr-FR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+  let jour = '';
+  for (const e of evs) {
+    const d = new Date(e.date);
+    const j = d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+    if (j !== jour) { jour = j; l.append(el('div', 'jour', j)); }
+    const c = el('div', 'ev' + (e.genre === 'CRITIQUE' ? ' danger' : ''));
+    c.append(el('div', 'meta', d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}) + ' - ' + e.source + (e.genre ? ' (' + e.genre + ')' : '')));
+    c.append(el('div', '', e.texte));
+    l.append(c);
+  }
+}
+async function charger() {
+  try {
+    const r = await fetch('api/chronologie', {cache: 'no-store'});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erreur || r.status);
+    donnees = d;
+    dessiner();
+  } catch (e) {
+    document.getElementById('sous').textContent = 'Lecture impossible : ' + e.message;
+  }
+}
+charger();
+setInterval(charger, 60000);
+</script>
+</body>
+</html>

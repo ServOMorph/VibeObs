@@ -17,7 +17,7 @@ from pathlib import Path
 
 URL = "https://opencode.ai/inference/go/v1/usage"
 AUTH = Path.home() / ".local" / "share" / "opencode" / "auth.json"
-SEUILS = {"rolling": 50, "weekly": 60, "monthly": 60}
+SEUILS = {"rolling": 30, "weekly": 30, "monthly": 30}
 NOMS = {"rolling": "5h", "weekly": "semaine", "monthly": "mois"}
 NIVEAUX = ("NORMAL", "SEUIL", "BLOQUE")
 INTERVALLE = 600

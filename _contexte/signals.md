@@ -1,14 +1,20 @@
-# Signals — VibeObs (MAJ 2026-12-05)
+# Signals — VibeObs (MAJ 2026-12-06)
 
 ## Actions ouvertes — pilotage
 
 ### P1 — à traiter avant le backlog
+- Nuit à trois (VibeObs, Atlas, VertIA_v3) : essais 0612, 0612b et 0612c faits le 06/12. Reste : définir l'ouverture des futures sessions ; B1 (élargir `forget`, ordre d'Atlas à relancer) ; A6 (numpy et librosa dans le `.venv` de VertIA, par l'utilisateur) ; propositions C1 à C3 à décider ; commit `b38ee00` de VertIA gardé sans push, défaut du port 5001 à décider ; règle « roadmap vivante » soumise à Atlas, VertIA (à l'utilisateur) et Roberto ; déclencheur des demandes de l'interface lié à une session.
+  - fait quand: la phase 1 de la roadmap est close et B1, A6, C1 à C3 et le port 5001 sont faits ou écartés.
+  - réf: `roadmap_nuit_chaine.md` ; `.claude/commands/nuit.md` ; `_contexte/nuit/synthese.json`.
+- Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`.
+  - fait quand: les cas de `tests_manuels.md` (garde) sont exercés et la relance de la garde est automatique ou écartée.
+  - réf: `scripts/garde_automatisation.py` ; `tests_manuels.md` ; `C:\Users\raph6\Documents\SerenIATech\SérénIATech_dev\AUTOMATISATION\agent_role.md`.
 - Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
   - fait quand: les travaux 2, 3 et 4 sont faits ou écartés.
   - réf: `pilotage.md` ; `roadmap_gestion_limites.md` phases 2, 4, 5 et 6.
-- Choisir une surveillance durable des quotas : veille en tâche de fond coupée trois fois le 30/11 (mémoire basse) ; le 01/12, veilles Claude et OpenCode en tâche de fond, toujours liées à une session ouverte. 2026-12-02 04:31 : tâche programmée en session (session-only), veille Claude relancée en tâche de fond et relevé OpenCode faits à 04:33 ; alerte « semaine 90 % » reçue le 02/12 (semaine ignorée, aucune action) ; Codex non mesuré par ces scripts.
+- Surveillance durable des quotas (05/12 : `scripts/releve_quotas.py --veille` lancée par le `/start`, liée à la session ; aucun changement de niveau exercé selon `tests_manuels.md`) : veille en tâche de fond coupée trois fois le 30/11 (mémoire basse) ; le 01/12, veilles Claude et OpenCode en tâche de fond, toujours liées à une session ouverte. 2026-12-02 04:31 : tâche programmée en session (session-only), veille Claude relancée en tâche de fond et relevé OpenCode faits à 04:33 ; alerte « semaine 90 % » reçue le 02/12 (semaine ignorée, aucune action) ; Codex non mesuré par ces scripts.
   - fait quand: un mode de surveillance est choisi par l'utilisateur et exercé, ou la lecture à la demande est actée comme suffisante.
-  - réf: `roadmap_gestion_limites.md` phase 3 ; `scripts/veille_limite.py`.
+  - réf: `roadmap_gestion_limites.md` phase 3 ; `scripts/releve_quotas.py` ; `_contexte/on_start.md`.
 - Demande du 30/11 22:24 (relancer de nuit les sessions qui en ont besoin) : feu vert GPU donné à VertIA_v3 le 30/11 23:50 ; VertIA_v3 et Atlas accompagnées jusqu'au 01/12 ; aucune décision pour les autres sessions liées à la formation. Retrait proposé à l'utilisateur.
   - fait quand: les relances restantes sont faites ou écartées, ou le retrait est accepté.
   - réf: `pilotage.md` demandes 16 à 23.
@@ -36,19 +42,13 @@
 - Terminer la délégation à Codex (2026-11-19 à 2026-11-21). Fait : politique centrale `~/.codex/politique_delegation.json` (modèle `gpt-6.2-sol`, seuils 50 % sur 5 h et 60 % sur 7 jours, verrou exclusif), `run_codex.ps1` corrigé, consigne « Modèle Codex » dans les `AGENTS.md` de `D:\ServOMorph` et de `SérénIATech_dev`, flag levé le 2026-11-20 (interrupteur d'urgence : lui seul le repose ou le retire), section ajoutée à `VibeObs/AGENTS.md` (`28bd2a1`). 2026-11-21 : `.gitattributes` `* text=auto eol=lf` créé dans `creation_llm` (non commité, sa session informée par message) ; `AGENTS.md` de `Moulin du Sud` commité dans `Lieux_Hybrides` (`3b41aac`), non poussé sur décision de l'utilisateur (le dépôt distant n'a pas de branche `main`, le push publierait tout l'historique) ; `Nettoyage_PC` sans dépôt git, rien à commiter. Reste : `creation_llm` commite son `.gitattributes` et clôt son action P2 sur le binaire 0.154 (probablement obsolète).
   - fait quand: `creation_llm` a commité son `.gitattributes`, ou l'utilisateur écarte ce commit.
   - réf: `D:\ServOMorph\creation_llm\.gitattributes` ; `.claude/commands/delegation.md` ; `_codex/run_codex.ps1` ; `~/.codex/politique_delegation.json`.
-- Diffuser par `/update` aux projets déployés : le template `init_projet` modifié (question 9 limitée à `/create_agent`, étape 6 réécrite ; `/create_team` n'était pas déployée, seul `init_projet` l'est) et la section `## IA locale et GPU` ajoutée le 2026-11-23, après les trois validations, aux `CLAUDE.md` du kit et du template. Réserves de la règle : le portail refuse les sessions non déclarées dans `vram_lock.py`, seuil de 20 appels non mesuré, chemins propres à cette machine, fonctionnement de `vertia_gen.py` non relu.
+- Diffuser par `/update` aux projets déployés (dont `run_codex.ps1` modifié les 05 et 06/12, et vérifier la ligne 48 du README de `templates/delegation` sur `-m`) : le template `init_projet` modifié (question 9 limitée à `/create_agent`, étape 6 réécrite ; `/create_team` n'était pas déployée, seul `init_projet` l'est) et la section `## IA locale et GPU` ajoutée le 2026-11-23, après les trois validations, aux `CLAUDE.md` du kit et du template. Réserves de la règle : le portail refuse les sessions non déclarées dans `vram_lock.py`, seuil de 20 appels non mesuré, chemins propres à cette machine, fonctionnement de `vertia_gen.py` non relu.
   - fait quand: les projets de `DEPLOYMENTS.md` reçoivent `init_projet` et la section `IA locale et GPU` à jour par `/update` (sessions ouvertes proposées une par une), ou le report à la prochaine diffusion est décidé par l'utilisateur. 2026-11-24 : `/update` v8.1 diffusé à 23 projets sans session (actions classées « Plus tard ») ; VertIA_v3 refuse provisoirement (à reproposer après son `/close`), Creation llm sans réponse ; restent les projets à session ouverte et Nettoyage_PC (sans git). 2026-11-25 : les fichiers diffusés n'ont pas changé entre v8.1 et v8.3 hors en-tête de version du protocole. 2026-11-30 : v8.5 ajoute à `telephone.md` la règle « commande à taper en bloc de code », non diffusée.
   - réf: `templates/.claude/commands/init_projet.md` ; `templates/.claude/CLAUDE.md` ; `DEPLOYMENTS.md` ; `CHANGELOG.md` v8.0 et v8.1 ; `D:\ServOMorph\VertIA_v3\_docs\benchmark_texte_methodes.md`.
-- [à transférer vers maintenance] `MAINTENANCE/_contexte/contexte.md` et `signals.md` sont en CRLF dans la copie de travail (index Git en LF, `.gitattributes` `eol=lf`) : `check_kit.py` sort en code 1 depuis le 2026-11-23 sur ces deux fichiers ; non modifiés par cette session (zone MAINTENANCE, `journal_session.md` modifié le 2026-11-23 04:32). 2026-11-25 : `check_kit.py` sort en code 0 ; retrait proposé à l'utilisateur.
-  - fait quand: `python scripts/check_kit.py` sort en code 0, après conversion en LF décidée par la zone `maintenance`.
-  - réf: `MAINTENANCE/_contexte/signals.md` ; `MAINTENANCE/_contexte/contexte.md` ; `scripts/check_kit.py`.
 ### P2 — suite identifiée
-- Atlas : répartition rapportée par Atlas (VibeObs garde quotas et journal du tableau, Atlas reprend le classement des sessions), à confirmer par l'utilisateur ; relevé et actions envoyés le 30/11 23:51 ; bascule de la phase 8 à décider.
+- Atlas : répartition validée le 05/12 (`DOCUMENTATION/30_decisions/responsabilites_atlas_vibeobs.md`) ; antérieurement, répartition rapportée par Atlas (VibeObs garde quotas et journal du tableau, Atlas reprend le classement des sessions), à confirmer par l'utilisateur ; relevé et actions envoyés le 30/11 23:51 ; bascule de la phase 8 à décider.
   - fait quand: la répartition est confirmée ou écartée, et la phase 8 appliquée ou écartée.
   - réf: `roadmap_gestion_limites.md` phase 8 ; `pilotage.md` demandes 7, 12, 13 et 18.
-- Tableau de bord (version 28) : affichage à contrôler sur le téléphone ; onglet Sessions encore noté sur les réponses du 28/11 ; idées saisies par l'utilisateur à lire sur demande.
-  - fait quand: le contrôle de `tests_manuels.md` est validé et l'onglet Sessions est à jour.
-  - réf: `tests_manuels.md` ; `roadmap_gestion_limites.md` phase 4.
 - Choisir le service d'IA gratuite pour la délégation, au retour de l'utilisateur sur le PC (rien testé ; Antigravity écarté selon l'étude, à lui redire) ; compte et clé créés par l'utilisateur.
   - fait quand: un service est choisi et essayé sur une tâche réelle, ou la phase 7 est abandonnée.
   - réf: `DOCUMENTATION/40_specs/delegation_ia_gratuites.md` ; `roadmap_gestion_limites.md` phase 7.
@@ -61,8 +61,8 @@
 - Registre des prises de contrôle : les titres des six cas ne portent pas sur le pilotage des quotas (consignes, arrêts et reprises, lancement de sessions) ; trancher aussi la lecture, le 28/11, des historiques de trois sessions sans nouvel accord.
   - fait quand: un cas est ajouté ou refusé par l'utilisateur et la lecture des historiques est tranchée.
   - réf: `DOCUMENTATION/30_decisions/prises_de_controle.md`.
-- Dépôt GitHub public (constaté le 30/11) : des fichiers déjà publiés (`tests_manuels.md`, signaux) citent des adresses ou comptes personnels.
-  - fait quand: l'utilisateur décide de les retirer ou de les laisser.
+- Dépôt GitHub public (constaté le 30/11 ; commit du 06/12 non poussé sur décision de l'utilisateur : passerelle, interface, `/nuit`) : des fichiers déjà publiés (`tests_manuels.md`, signaux) citent des adresses ou comptes personnels.
+  - fait quand: l'utilisateur décide de les retirer ou de les laisser, et de pousser ou non le commit du 06/12.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
 Backlog : 11 entrées (finding 1, amélioration 6, piste 3, telephone 1) — `_contexte/backlog.md`
 
@@ -78,28 +78,32 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- Quotas relevés le 02/12 à 04:33 (datés, à relire avant usage) : Claude 5 h 8 % (remise à zéro 08:00), semaine 89 % puis alerte à 90 % (remise à zéro 05/12 17:00) ; OpenCode 5 h, semaine et mois 0 % ; Codex non relevé (dernier : semaine 59/60 % le 01/12 00:14).
-- Constat du 01/12 : environ 8 points de fenêtre 5 h pour 1 point de semaine.
-- Atlas : session vivante et inactive le 02/12 04:33 (`ListAgents`).
+- Fin du 06/12 (daté) : commit local non poussé. Tâches de fond liées à la session : veille des quotas, veille OpenCode, journal d'accélération, garde AUTOMATISATION, attente du relais téléphone (verrou `_contexte/relais_telephone.lock`).
+- Passerelle sur 5000 (exécutée depuis `D:\ServOMorph\Roberto\PASSERELLE\`), interface VibeObs sur 5101.
+- OpenCode : blocage manuel en place le 06/12, levée par l'utilisateur seul.
 
 ## Dernière session
 
-# Session du 2026-12-05 (travail des 01/12 au soir et 02/12 au matin)
+# Session du 2026-12-06 (travail des 05 et 06/12)
 
 ## Décisions prises
-- 01/12 21:08 : l'utilisateur ordonne de dire à Roberto de laisser VertIA sur le port 5000 ; il dira lui-même quand basculer vers 5001. Consigne envoyée à Roberto [60562e].
-- 01/12 : surveillance des quotas (Claude, OpenCode, Codex) et état d'Atlas demandés pour le 02/12 dès 04:30 ; OpenCode confirmé par l'utilisateur.
+- VibeObs gardien d'Atlas ; ordres VibeObs → Atlas → VertIA_v3 sans validation (cas 8) ; seule VertIA_v3 libère la VRAM ; tunnel jamais lancé par une session.
+- Artifact tableau de bord abandonné au profit d'une interface locale derrière la passerelle.
+- Nuit réelle : 8 h par défaut, arrêt à 80 % de Claude 5 h ; lancement tapé par l'utilisateur.
+- Agent AUTOMATISATION : envoi externe = brouillon puis accord ; surveillance toutes les 10 min.
+- Commit sans push (dépôt public).
 
 ## Livrables produits ou modifiés
-- Aucun fichier du dépôt modifié hors `_contexte/` (tâche programmée 586e1964 en session, non persistante).
-- Relevé du 02/12 04:33 : voir « Contexte chaud ».
+- `/nuit`, `passerelle/`, `ui/`, `run_ui.py`, scripts de quotas, de nuit et de garde, `tests/bench_llm/` : v8.7.
+- `SérénIATech_dev` : agent `automatisation` créé (non commité là-bas) ; `telephone.md` copié dans Chants de Noël.
 
 ## Hypothèses validées / invalidées
-- VALIDE : `veille_limite.py --une-fois` et `veille_opencode.py` donnent un relevé à la demande (exécutés le 02/12 04:33).
-- EN ATTENTE : origine de la modification de `run_galerie.py` (dite de Roberto, non vérifiée) ; accusé de réception de Roberto ; travaux 2 à 4 ; surveillance durable des quotas.
+- VALIDE : trois nuits d'essai, circuit de refus, accès téléphone à la passerelle.
+- INVALIDE : phrase relayée suffisante pour VertIA -> l'utilisateur lance dans chaque session.
+- EN ATTENTE : B1, contrôles sur téléphone, banc Codex (4 modèles à 21/21, terra le moins coûteux).
 
 ## Prochaine étape exacte
-Décider des travaux 2 à 4 et d'une surveillance durable des quotas (la formation du 02/12 est passée) ; `/close` de VertIA_v3 dans sa session ; bascule du port 5001 seulement sur ordre de l'utilisateur (suivi au backlog).
+Définir l'ouverture des futures sessions (fin de la phase 1 de `roadmap_nuit_chaine.md`), puis relancer les veilles et la garde AUTOMATISATION.
 
 ## Question bloquante pour la session suivante
 Aucune

@@ -102,9 +102,21 @@ Au prochain `/maintenance` (essai du 2026-11-21 : étapes 0, 9, 10 et 11 avec «
 
 Au prochain `/create_projet` réel (exécuté le 2026-10-12 : 8 templates listés, rendu côté utilisateur non confirmé) : vérifier que la liste s'affiche `0. Aucun template` suivi de `1.` à `8.`, sans décalage de numérotation. Réf : `.claude/commands/create_projet.md` étape [TEMPLATES] 17. Transmettre toute divergence au kit.
 
-## Tableau de bord VibeObs — haut de page (2026-11-29)
+## Veille des quotas (`scripts/releve_quotas.py --veille`, 2026-12-05)
 
-Sur le téléphone, ouvrir https://claude.ai/artifact/JNBjuSEghCPNTho2VsvrqG et vérifier :
-- les tuiles colorées (rythme, sessions en attente, cinq quotas) sont lisibles en thème clair et sombre ;
-- le bouton « Ouvrir le suivi des agents » ouvre la page de VertIA_v3 ;
-- les limites, sessions et journal affichent le relevé du 30/11 13:34 (version 25).
+Démarrage vu le 05/12 (trois services NORMAL) ; aucun changement de niveau observé en réel. À contrôler :
+- un changement de niveau (Claude 5 h au-delà d'un seuil, ou Codex au-delà de 50 % en 5 h) fait sortir la veille avec une ligne `CHANGEMENT <service> <ancien> -> <nouveau>` et réveille la session ;
+- après relance, la veille repart avec le nouveau niveau comme base, sans ligne en double ;
+- `scripts/STOP_VEILLE` présent : sortie `VEILLE ARRETEE` ; trois échecs d'un service : `VEILLE EN ECHEC` ;
+- le `/start` de VibeObs lance la veille par `_contexte/on_start.md` (section Post-synthèse) sans bloquer l'affichage ;
+- `~/.codex/quotas_etat.json` est réécrit à chaque relevé avec une date récente.
+
+## Passerelle VibeObs — port 5000 (2026-12-05)
+- Validé par l'utilisateur sur téléphone (05/12) : accès par `/home?acces=<jeton>` puis ancien lien de Roberto (`/?token=…`).
+- Validé sur iPhone (06/12, relayé par Roberto) : WebSocket de Roberto (texte et vocal, passerelle de Roberto\PASSERELLE\).
+- Reste à contrôler sur téléphone : bouton « Interfaces » sur chaque UI, `/vibeobs/` (quotas, lignes Rythme), connexion et galerie de `/vertia/`.
+- Interface (`/vibeobs/`) : relevé rafraîchi seul toutes les 30 s, ligne « PÉRIMÉ » si la veille est arrêtée plus de 20 min ; cartes de nuit, cases d'actions, boutons « Corriger ce bug » et « Lancer une nuit » ; mode sombre.
+
+## Garde de l'agent AUTOMATISATION (2026-12-06)
+
+Observé : relevé de départ et signalement d'un nouveau fichier dans le périmètre. À provoquer : fichier `STOP`, nouvelle ligne de `journal_actions.md`, fichier modifié hors périmètre (alerte), changement du mode test des e-mails (alerte) ; vérifier que l'agent s'arrête réellement en présence de `STOP`.

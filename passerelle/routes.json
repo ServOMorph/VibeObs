@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "nom": "Roberto",
+      "prefixe": "/roberto",
+      "port": 5100
+    },
+    {
+      "nom": "Roberto (ressources a la racine)",
+      "prefixe": "/",
+      "port": 5100,
+      "cache": true
+    },
+    {
+      "nom": "VibeObs",
+      "prefixe": "/vibeobs",
+      "port": 5101
+    },
+    {
+      "nom": "VertIA",
+      "prefixe": "/vertia",
+      "port": 5102
+    },
+    {
+      "nom": "Atlas",
+      "prefixe": "/atlas",
+      "statique": true,
+      "dossier": "D:/ServOMorph/Atlas/ui_passerelle"
+    }
+  ]
+}

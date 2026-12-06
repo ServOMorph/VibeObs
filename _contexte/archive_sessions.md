@@ -2095,3 +2095,25 @@ Après la formation : décider des travaux 2 à 4 et d'une surveillance durable 
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-12-05 (travail des 01/12 au soir et 02/12 au matin)
+
+## Décisions prises
+- 01/12 21:08 : l'utilisateur ordonne de dire à Roberto de laisser VertIA sur le port 5000 ; il dira lui-même quand basculer vers 5001. Consigne envoyée à Roberto [60562e].
+- 01/12 : surveillance des quotas (Claude, OpenCode, Codex) et état d'Atlas demandés pour le 02/12 dès 04:30 ; OpenCode confirmé par l'utilisateur.
+
+## Livrables produits ou modifiés
+- Aucun fichier du dépôt modifié hors `_contexte/` (tâche programmée 586e1964 en session, non persistante).
+- Relevé du 02/12 04:33 : voir « Contexte chaud ».
+
+## Hypothèses validées / invalidées
+- VALIDE : `veille_limite.py --une-fois` et `veille_opencode.py` donnent un relevé à la demande (exécutés le 02/12 04:33).
+- EN ATTENTE : origine de la modification de `run_galerie.py` (dite de Roberto, non vérifiée) ; accusé de réception de Roberto ; travaux 2 à 4 ; surveillance durable des quotas.
+
+## Prochaine étape exacte
+Décider des travaux 2 à 4 et d'une surveillance durable des quotas (la formation du 02/12 est passée) ; `/close` de VertIA_v3 dans sa session ; bascule du port 5001 seulement sur ordre de l'utilisateur (suivi au backlog).
+
+## Question bloquante pour la session suivante
+Aucune

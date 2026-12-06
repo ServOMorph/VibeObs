@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeObs - Nuit</title>
+<style>
+:root{color-scheme:dark;--fond:#161614;--carte:#202020;--texte:#efede6;--discret:#9d9b92;--ligne:#333330;--ok:#2f8f5b;--attention:#d98a12;--danger:#c93c37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 2px}
+h2{font-size:16px;margin:0 0 8px}
+.sous{color:var(--discret);font-size:14px;margin-bottom:14px}
+a{color:inherit}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.carte.danger{border-color:var(--danger)}
+.carte.attention{border-color:var(--attention)}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.vide{color:var(--discret);font-size:14px}
+.quota{display:flex;justify-content:space-between;font-size:15px;margin:4px 0}
+.quota b{font-variant-numeric:tabular-nums}
+.pastille{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;background:var(--ok);margin-left:6px}
+.pastille.danger{background:var(--danger)}
+.pastille.attention{background:var(--attention)}
+.ligne{font-size:14px;margin:6px 0;color:var(--discret)}
+.ligne b{color:var(--texte)}
+details{margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+.alerte{color:var(--danger);font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Compte rendu de nuit</h1>
+<div id="sous" class="sous">Chargement</div>
+<div id="contenu"></div>
+<p class="sous"><a href="./">Quotas</a> - <a href="chronologie">Chronologie complète</a></p>
+</main>
+<script>
+const NOMS = {claude: 'Claude 5 h', codex: 'Codex 5 h', opencode: 'OpenCode 5 h'};
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+function heure(iso) {
+  return new Date(iso).toLocaleString('fr-FR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+}
+function carte(titre, classe) {
+  const c = el('div', 'carte' + (classe ? ' ' + classe : ''));
+  c.append(el('h2', '', titre));
+  return c;
+}
+function liste(notes, vide) {
+  if (!notes.length) return el('div', 'vide', vide);
+  const ul = el('ul');
+  for (const n of notes) {
+    const li = el('li');
+    li.append(el('b', '', heure(n.date) + ' '), document.createTextNode(n.texte));
+    ul.append(li);
+  }
+  return ul;
+}
+function listeActions(carte, actions) {
+  const cleStock = 'amelio:' + actions.map(a => a.id).join(',');
+  const dejaEnvoye = !!sessionStorage.getItem(cleStock);
+  const cases = [];
+  const b = el('button', '', dejaEnvoye ? 'Demande envoyée à VibeObs' : 'Lancer les actions cochées');
+  b.disabled = true;
+  b.style.cssText = 'display:block;width:100%;margin-top:10px;padding:12px;font-size:16px;font-weight:600;border-radius:10px;border:0;background:#2f8f5b;color:#fff';
+  const maj = () => { b.disabled = dejaEnvoye || !cases.some(x => x.checked); };
+  for (const a of actions) {
+    const ligne = el('label', 'ligne');
+    ligne.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:8px 0;color:inherit';
+    const c = document.createElement('input');
+    c.type = 'checkbox'; c.value = a.id; c.disabled = dejaEnvoye;
+    c.style.cssText = 'width:22px;height:22px;flex:none';
+    c.onchange = maj;
+    cases.push(c);
+    ligne.append(c, el('span', '', a.id + ' - ' + a.texte));
+    carte.append(ligne);
+  }
+  b.onclick = async () => {
+    b.disabled = true;
+    const ids = cases.filter(x => x.checked).map(x => x.value);
+    try {
+      const r = await fetch('api/correction', {method: 'POST', body: JSON.stringify({date: new Date().toISOString(), categorie: 'amelioration', texte: ids.join(',')})});
+      if (r.ok) { sessionStorage.setItem(cleStock, '1'); cases.forEach(x => x.disabled = true); }
+      b.textContent = r.ok ? 'Demande envoyée à VibeObs : ' + ids.join(', ') : 'Échec : ' + r.status;
+    } catch (e) { b.textContent = 'Échec : ' + e.message; maj(); }
+  };
+  carte.append(b);
+}
+function carteLancement(l, racine) {
+  const c = el('div', 'carte');
+  c.style.borderColor = '#2f8f5b';
+  c.append(el('h2', '', 'Lancer une nuit'));
+  if (l && l.etape && l.etape !== 'aucune') {
+    c.append(el('b', '', l.titre || ''));
+    for (const a of (l.actions || [])) {
+      const ligne = el('div', 'ligne');
+      ligne.style.cssText = 'margin:8px 0;font-size:16px;color:inherit';
+      ligne.append(el('b', '', a.session + ' : '), document.createTextNode(a.action));
+      c.append(ligne);
+    }
+    if (l.message) c.append(el('p', '', l.message));
+    racine.append(c);
+    return;
+  }
+  const choix = document.createElement('select');
+  choix.style.cssText = 'font-size:16px;padding:10px;margin-right:8px';
+  for (const [v, n] of [['1', '1 heure'], ['2', '2 heures'], ['3', '3 heures'], ['8', '8 heures']]) {
+    const o = document.createElement('option'); o.value = v; o.textContent = n; if (v === '3') o.selected = true; choix.append(o);
+  }
+  const b = el('button', '', 'Activer VibeObs pour la nuit');
+  b.style.cssText = 'padding:12px;font-size:16px;font-weight:600;border-radius:10px;border:0;background:#2f8f5b;color:#fff';
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const r = await fetch('api/correction', {method: 'POST', body: JSON.stringify({date: new Date().toISOString(), categorie: 'nuit', texte: choix.value + 'h'})});
+      b.textContent = r.ok ? 'VibeObs activé : les actions à faire vont apparaître ici' : 'Échec : ' + r.status;
+    } catch (e) { b.textContent = 'Échec : ' + e.message; b.disabled = false; }
+  };
+  c.append(el('p', 'sous', 'Durée de la nuit, puis VibeObs te dit quoi faire dans chaque session.'), choix, b);
+  racine.append(c);
+}
+function dessiner(d) {
+  const sous = document.getElementById('sous');
+  const racine = document.getElementById('contenu');
+  racine.replaceChildren();
+  if (!d.actif) {
+    sous.textContent = 'Aucune nuit en cours.';
+    return;
+  }
+  sous.textContent = (d.titre ? d.titre + ' - ' : '') + 'depuis ' + heure(d.debut) + ' - mis à jour ' + heure(d.maintenant) + ' - ' + d.nb_releves + ' relevés';
+
+  carteLancement(d.lancement, racine);
+  if (d.synthese) {
+    for (const [cle, titre] of [['fait', 'Le travail a-t-il été fait ?'], ['pourquoi', 'Sinon, pourquoi ?'], ['ameliorations', 'Améliorations du système']]) {
+      const s = d.synthese[cle];
+      if (!s) continue;
+      const c = carte(titre, cle === 'fait' ? 'attention' : '');
+      c.append(el('p', '', s.reponse));
+      c.lastChild.style.fontWeight = '600';
+      if (cle === 'ameliorations' && s.actions) {
+        listeActions(c, s.actions);
+      } else {
+        const ul = el('ul');
+        for (const x of s.points) ul.append(el('li', '', x));
+        c.append(ul);
+      }
+      racine.append(c);
+    }
+  }
+  const a = carte('À retenir', d.garde.critiques.length ? 'attention' : '');
+  a.append(liste(d.retenir, 'Rien de noté pour le moment.'));
+  racine.append(a);
+
+  const b = carte('À décider par toi', d.decider.length ? 'attention' : '');
+  b.append(liste(d.decider, 'Aucune décision en attente.'));
+  racine.append(b);
+
+  const q = carte('Quotas pendant la nuit');
+  for (const cle of Object.keys(NOMS)) {
+    const v = d.quotas[cle];
+    const ligne = el('div', 'quota');
+    ligne.append(el('span', '', NOMS[cle]));
+    ligne.append(el('b', '', v ? v.debut + ' % -> ' + v.fin + ' % (pic ' + v.pic + ' %)' : 'pas de relevé'));
+    q.append(ligne);
+  }
+  for (const h of d.changements.slice(0, 6)) {
+    q.append(el('div', 'ligne', heure(h.date) + ' - ' + h.service + ' : ' + h.de + ' -> ' + h.vers));
+  }
+  racine.append(q);
+
+  const g = carte('Surveillance d\'Atlas', d.garde.critiques.length ? 'danger' : '');
+  const n = d.garde.critiques.length;
+  const resume = el('div', 'quota');
+  resume.append(el('span', '', 'Alertes critiques'));
+  resume.append(el('b', '', String(n)));
+  g.append(resume);
+  const resume2 = el('div', 'quota');
+  resume2.append(el('span', '', 'Évènements enregistrés'));
+  resume2.append(el('b', '', String(d.garde.nb_infos)));
+  g.append(resume2);
+  for (const c of d.garde.critiques.slice(-5)) {
+    const bloc = el('div', 'alerte', heure(c.date) + ' - ' + c.categorie + ' : ' + c.texte + ' ');
+    const bouton = el('button', '', 'Corriger ce bug');
+    bouton.style.cssText = 'display:block;margin-top:6px;padding:8px 12px;font-size:15px;border-radius:8px;border:1px solid var(--danger);background:var(--carte);color:var(--danger)';
+    bouton.onclick = async () => {
+      bouton.disabled = true;
+      try {
+        const r = await fetch('api/correction', {method: 'POST', body: JSON.stringify({date: c.date, categorie: c.categorie, texte: c.texte})});
+        bouton.textContent = r.ok ? 'Demande envoyée à VibeObs' : 'Échec : ' + r.status;
+      } catch (e) { bouton.textContent = 'Échec : ' + e.message; }
+    };
+    if (c.demande === 'en_attente') { bouton.disabled = true; bouton.textContent = 'Demande envoyée à VibeObs'; }
+    bloc.append(bouton);
+    g.append(bloc);
+  }
+  racine.append(g);
+
+  const det = el('details');
+  det.append(el('summary', '', 'Détails : faits notés (' + d.faits.length + ') et échanges (' + d.garde.echanges.length + ')'));
+  const f = carte('Faits');
+  f.append(liste(d.faits, 'Aucun fait noté.'));
+  det.append(f);
+  const e = carte('Échanges avec les sessions');
+  if (!d.garde.echanges.length) e.append(el('div', 'vide', 'Aucun échange.'));
+  for (const x of d.garde.echanges) e.append(el('div', 'ligne', heure(x.date) + ' - ' + x.texte));
+  det.append(e);
+  racine.append(det);
+}
+async function charger() {
+  try {
+    const r = await fetch('api/nuit', {cache: 'no-store'});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erreur || r.status);
+    dessiner(d);
+  } catch (e) {
+    document.getElementById('sous').textContent = 'Lecture impossible : ' + e.message;
+  }
+}
+charger();
+setInterval(charger, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "taches": [
+  {
+   "id": "t1_fonction",
+   "type": "code court",
+   "brief": "Cree le fichier solution.py avec une fonction decouper(texte, taille) qui coupe un texte en morceaux de taille maximale `taille` sans couper un mot (separateur : espace), retourne la liste des morceaux, leve ValueError si taille < 1 ou si un mot est plus long que taille. Ne cree aucun autre fichier.",
+   "test": "from solution import decouper\nimport pytest\ndef test_base():\n    assert decouper('un deux trois quatre', 9) == ['un deux', 'trois', 'quatre']\ndef test_exact():\n    assert decouper('ab cd', 5) == ['ab cd']\ndef test_vide():\n    assert decouper('', 5) == []\ndef test_taille():\n    with pytest.raises(ValueError):\n        decouper('a', 0)\ndef test_mot_long():\n    with pytest.raises(ValueError):\n        decouper('abcdef', 3)\n"
+  },
+  {
+   "id": "t2_bug",
+   "type": "correction de bug",
+   "fichiers": {
+    "solution.py": "def moyenne_mobile(valeurs, n):\n    res = []\n    for i in range(len(valeurs)):\n        fen = valeurs[i:i + n]\n        res.append(sum(fen) / n)\n    return res\n"
+   },
+   "brief": "Le fichier solution.py contient moyenne_mobile(valeurs, n) qui doit retourner la moyenne de chaque fenetre complete de n valeurs consecutives (donc len(valeurs) - n + 1 resultats, liste vide si n > len(valeurs), ValueError si n < 1). Corrige le bug en modifiant uniquement solution.py.",
+   "test": "from solution import moyenne_mobile\nimport pytest\ndef test_base():\n    assert moyenne_mobile([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5]\ndef test_entier():\n    assert moyenne_mobile([2, 4, 6], 3) == [4.0]\ndef test_trop_long():\n    assert moyenne_mobile([1, 2], 3) == []\ndef test_n():\n    with pytest.raises(ValueError):\n        moyenne_mobile([1], 0)\n"
+  },
+  {
+   "id": "t3_refactor",
+   "type": "refactorisation",
+   "fichiers": {
+    "solution.py": "def prix(t, q, c):\n    if t == 'a':\n        p = q * 10\n    elif t == 'b':\n        p = q * 20\n    elif t == 'c':\n        p = q * 35\n    else:\n        raise ValueError('type')\n    if c == True:\n        p = p - p * 0.1\n    if q > 100:\n        p = p - p * 0.05\n    return round(p, 2)\n"
+   },
+   "brief": "Refactorise solution.py : meme comportement exact de la fonction prix, mais noms explicites (type_produit, quantite, client_fidele), table de tarifs dans un dictionnaire constant TARIFS, constantes nommees pour les remises. Conserve la signature positionnelle (3 parametres, dans le meme ordre) et le ValueError. Modifie uniquement solution.py.",
+   "test": "from solution import prix\nimport pytest\ndef test_a():\n    assert prix('a', 5, False) == 50.0\ndef test_b_fidele():\n    assert prix('b', 10, True) == 180.0\ndef test_c_gros():\n    assert prix('c', 200, False) == 6650.0\ndef test_cumul():\n    assert prix('a', 101, True) == 863.55\ndef test_err():\n    with pytest.raises(ValueError):\n        prix('z', 1, False)\n"
+  },
+  {
+   "id": "t4_parsing",
+   "type": "analyse de texte",
+   "brief": "Cree solution.py avec lire_duree(texte) qui convertit une duree ecrite comme '1h30', '45 min', '2 h', '90s', '1h 5min 10s' en nombre total de secondes (entier). Accepte h, min, m, s, espaces optionnels, ordre h puis min puis s ; un nombre qui suit directement 'h' sans unite (ex. '1h30') est en minutes. Leve ValueError si le texte est vide ou n'a aucune unite reconnue. Ne cree aucun autre fichier.",
+   "test": "from solution import lire_duree\nimport pytest\ndef test_hm():\n    assert lire_duree('1h30') == 5400\ndef test_min():\n    assert lire_duree('45 min') == 2700\ndef test_h():\n    assert lire_duree('2 h') == 7200\ndef test_s():\n    assert lire_duree('90s') == 90\ndef test_complet():\n    assert lire_duree('1h 5min 10s') == 3910\ndef test_vide():\n    with pytest.raises(ValueError):\n        lire_duree('')\ndef test_inconnu():\n    with pytest.raises(ValueError):\n        lire_duree('abc')\n"
+  }
+ ]
+}

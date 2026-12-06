@@ -1,0 +1,263 @@
+"""Interface VibeObs, port 5000 : suivi des quotas Claude, Codex et OpenCode.
+
+Usage : python run_ui.py [--port 5000]
+Lecture seule : GET / et GET /api/quotas. Ecoute 127.0.0.1 uniquement (le tunnel Cloudflare reste devant).
+Les donnees viennent de ~/.codex/quotas_etat.json, ecrit par scripts/releve_quotas.py (veille de VibeObs).
+"""
+
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent
+sys.path.insert(0, str(RACINE / "scripts"))
+import veille_opencode
+
+ETAT = Path.home() / ".codex" / "quotas_etat.json"
+HISTORIQUE = Path.home() / ".codex" / "quotas_historique.jsonl"
+BLOCAGE_OPENCODE = Path.home() / ".codex" / "opencode_bloque.flag"
+REGLES = Path.home() / ".codex" / "politique_delegation.json"
+VALIDITE_S = 1200
+PAGE = RACINE / "ui" / "index.html"
+NOMS_FENETRES = {"5h": "5 heures", "semaine": "Semaine", "mois": "Mois"}
+
+
+def seuils_par_service() -> dict:
+    regles = json.loads(REGLES.read_text(encoding="utf-8-sig"))
+    c = regles["claude"]
+    claude = {"5h": [c["seuil_5h_ralentir"], c["seuil_5h_arreter"], c["seuil_5h_reserve"]]}
+    if not c.get("semaine_ignoree", False):
+        claude["semaine"] = [c["seuil_7j_ralentir"], c["seuil_7j_arreter"], c["seuil_7j_reserve"]]
+    return {
+        "claude": claude,
+        "codex": {"5h": [regles["seuil_5h"]], "semaine": [regles["seuil_7j"]]},
+        "opencode": {veille_opencode.NOMS[f]: [s] for f, s in veille_opencode.SEUILS.items()},
+    }
+
+
+RYTHMES = {
+    "claude": {"NORMAL": "Rythme normal", "RALENTIR": "Sessions ralenties", "ARRETER": "Arrêt demandé après le travail en cours",
+               "RESERVE": "Tout arrêté, VibeObs seule", "ARRET_TOTAL": "Arrêt total"},
+    "codex": {"NORMAL": "Délégation autorisée", "SEUIL": "Délégation refusée"},
+    "opencode": {"NORMAL": "Délégation autorisée", "SEUIL": "Délégation arrêtée", "BLOQUE": "Délégation arrêtée"},
+}
+
+
+def rythme(nom: str, niveau: str) -> str:
+    if nom == "opencode" and BLOCAGE_OPENCODE.exists():
+        return "Délégation suspendue (blocage manuel)"
+    return RYTHMES.get(nom, {}).get(niveau, "Inconnu" if niveau != "ECHEC" else "Lecture en échec")
+
+
+def historique(limite: int = 15) -> list:
+    try:
+        lignes = HISTORIQUE.read_text(encoding="utf-8").splitlines()[-limite:]
+    except OSError:
+        return []
+    return [json.loads(l) for l in reversed(lignes) if l.strip()]
+
+
+def donnees() -> dict:
+    etat = json.loads(ETAT.read_text(encoding="utf-8"))
+    age = max(0, int(time.time() - datetime.fromisoformat(etat["releve"]).timestamp()))
+    seuils = seuils_par_service()
+    services = []
+    for nom, service in etat["services"].items():
+        fenetres = []
+        for fenetre, mesure in service.get("mesures", {}).items():
+            actifs = seuils[nom].get(fenetre)
+            fenetres.append({"nom": NOMS_FENETRES.get(fenetre, fenetre), "pourcent": mesure["pourcent"],
+                             "remise_a_zero": mesure["remise_a_zero"], "seuils": actifs or [], "ignoree": actifs is None})
+        services.append({"nom": nom, "niveau": service["niveau"], "rythme": rythme(nom, service["niveau"]),
+                         "erreur": service.get("erreur"), "fenetres": fenetres})
+    return {"releve": etat["releve"], "age_s": age, "perime": age > VALIDITE_S, "validite_s": VALIDITE_S,
+            "services": services, "historique": historique()}
+
+
+NUIT_ETAT = Path.home() / ".codex" / "nuit_etat.json"
+NUIT_NOTES = RACINE / "_contexte" / "nuit" / "notes.jsonl"
+JOURNAL_ACCELERATION = Path.home() / ".codex" / "acceleration_journal.jsonl"
+GARDE_JOURNAL = Path.home() / "AppData" / "Local" / "VibeObs_prive" / "garde.log"
+PAGE_NUIT = RACINE / "ui" / "nuit.html"
+PAGE_CHRONO = RACINE / "ui" / "chronologie.html"
+JOURNAL_SESSION = RACINE / "_contexte" / "journal_session.md"
+LANCEMENT = RACINE / "_contexte" / "nuit" / "lancement.json"
+DEMANDES_CORRECTION = RACINE / "_contexte" / "nuit" / "demandes_correction.jsonl"
+
+
+def lire_jsonl(chemin: Path) -> list:
+    try:
+        return [json.loads(l) for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
+    except (OSError, ValueError):
+        return []
+
+
+def instant(texte: str, defaut_utc: bool = False) -> datetime:
+    t = datetime.fromisoformat(texte)
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc) if defaut_utc else t.astimezone()
+    return t
+
+
+def lignes_garde(debut: datetime) -> list:
+    try:
+        brutes = GARDE_JOURNAL.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return []
+    sortie = []
+    for ligne in brutes:
+        morceaux = ligne.split(" | ", 3)
+        if len(morceaux) < 4:
+            continue
+        try:
+            quand = instant(morceaux[0], defaut_utc=True)
+        except ValueError:
+            continue
+        if quand >= debut:
+            sortie.append({"date": quand.astimezone().isoformat(timespec="seconds"), "niveau": morceaux[1].strip(),
+                           "categorie": morceaux[2].strip(), "texte": morceaux[3].strip()[:160]})
+    return sortie
+
+
+def nuit() -> dict:
+    try:
+        etat = json.loads(NUIT_ETAT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"actif": False}
+    debut = instant(etat["debut"])
+    releves = [r for r in lire_jsonl(JOURNAL_ACCELERATION) if r.get("type") == "releve" and instant(r["date"]) >= debut]
+    quotas = {}
+    for cle in ("claude_5h", "codex_5h", "opencode_5h"):
+        valeurs = [r[cle] for r in releves if r.get(cle) is not None]
+        quotas[cle.split("_")[0]] = ({"debut": valeurs[0], "fin": valeurs[-1], "pic": max(valeurs)} if valeurs else None)
+    garde = lignes_garde(debut)
+    demandes = lire_jsonl(DEMANDES_CORRECTION)
+    traitees = {d.get("alerte_date") for d in demandes if d.get("categorie") not in ("amelioration", "nuit") and d.get("statut") != "en_attente"}
+    en_attente = {d.get("alerte_date") for d in demandes if d.get("categorie") not in ("amelioration", "nuit") and d.get("statut") == "en_attente"}
+    for g in garde:
+        if g["date"] in en_attente:
+            g["demande"] = "en_attente"
+    garde = [g for g in garde if g["date"] not in traitees]
+    notes = [n for n in lire_jsonl(NUIT_NOTES) if instant(n["date"]) >= debut]
+    try:
+        synthese = json.loads((RACINE / "_contexte" / "nuit" / "synthese.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        synthese = None
+    try:
+        lancement = json.loads(LANCEMENT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        lancement = None
+    return {"actif": True, "lancement": lancement, "synthese": synthese, "debut": etat["debut"], "maintenant": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "titre": etat.get("titre", ""), "quotas": quotas, "nb_releves": len(releves),
+            "changements": [h for h in lire_jsonl(HISTORIQUE) if instant(h["date"]) >= debut][::-1],
+            "retenir": [n for n in notes if n.get("type") == "retenir"], "decider": [n for n in notes if n.get("type") == "decider"],
+            "faits": [n for n in notes if n.get("type") == "fait"],
+            "garde": {"critiques": [g for g in garde if g["niveau"] == "CRITIQUE"],
+                      "nb_infos": len([g for g in garde if g["niveau"] != "CRITIQUE"]),
+                      "echanges": [g for g in garde if g["categorie"] == "message envoye"][-30:]}}
+
+
+def chronologie() -> dict:
+    try:
+        etat = json.loads(NUIT_ETAT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"actif": False}
+    debut = instant(etat["debut"])
+    evenements = []
+    try:
+        lignes = JOURNAL_SESSION.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        lignes = []
+    for ligne in lignes:
+        morceaux = ligne.split(" | ", 2)
+        if len(morceaux) < 3:
+            continue
+        try:
+            quand = instant(morceaux[0].strip().replace(" ", "T"))
+        except ValueError:
+            continue
+        if quand >= debut:
+            evenements.append({"date": quand.isoformat(timespec="seconds"), "source": "VibeObs", "genre": morceaux[1].strip(), "texte": morceaux[2].strip()})
+    for n in lire_jsonl(NUIT_NOTES):
+        if instant(n["date"]) >= debut:
+            evenements.append({"date": instant(n["date"]).isoformat(timespec="seconds"), "source": "Note", "genre": n.get("type", ""), "texte": n["texte"]})
+    for h in lire_jsonl(HISTORIQUE):
+        if instant(h["date"]) >= debut:
+            evenements.append({"date": instant(h["date"]).isoformat(timespec="seconds"), "source": "Quota", "genre": h["service"], "texte": f"{h['service']} : {h['de']} -> {h['vers']}"})
+    for g in lignes_garde(debut):
+        evenements.append({"date": g["date"], "source": "Garde", "genre": g["niveau"], "texte": f"{g['categorie']} : {g['texte']}"})
+    evenements.sort(key=lambda e: e["date"])
+    return {"actif": True, "debut": etat["debut"], "evenements": evenements}
+
+
+class Gestionnaire(BaseHTTPRequestHandler):
+    def repondre(self, code: int, type_contenu: str, corps: bytes) -> None:
+        self.send_response(code)
+        self.send_header("Content-Type", type_contenu)
+        self.send_header("Content-Length", str(len(corps)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(corps)
+
+    def do_GET(self) -> None:
+        chemin = self.path.split("?", 1)[0]
+        if chemin == "/":
+            self.repondre(200, "text/html; charset=utf-8", PAGE.read_bytes())
+        elif chemin in ("/nuit", "/nuit/"):
+            self.repondre(200, "text/html; charset=utf-8", PAGE_NUIT.read_bytes())
+        elif chemin in ("/chronologie", "/chronologie/"):
+            self.repondre(200, "text/html; charset=utf-8", PAGE_CHRONO.read_bytes())
+        elif chemin == "/api/chronologie":
+            try:
+                self.repondre(200, "application/json; charset=utf-8", json.dumps(chronologie(), ensure_ascii=False).encode("utf-8"))
+            except Exception as erreur:
+                corps = json.dumps({"erreur": f"{type(erreur).__name__} {erreur}"}).encode("utf-8")
+                self.repondre(503, "application/json; charset=utf-8", corps)
+        elif chemin == "/api/nuit":
+            try:
+                self.repondre(200, "application/json; charset=utf-8", json.dumps(nuit(), ensure_ascii=False).encode("utf-8"))
+            except Exception as erreur:
+                corps = json.dumps({"erreur": f"{type(erreur).__name__} {erreur}"}).encode("utf-8")
+                self.repondre(503, "application/json; charset=utf-8", corps)
+        elif chemin == "/api/quotas":
+            try:
+                corps = json.dumps(donnees(), ensure_ascii=False).encode("utf-8")
+                self.repondre(200, "application/json; charset=utf-8", corps)
+            except Exception as erreur:
+                corps = json.dumps({"erreur": f"{type(erreur).__name__} {erreur}"}).encode("utf-8")
+                self.repondre(503, "application/json; charset=utf-8", corps)
+        else:
+            self.repondre(404, "text/plain; charset=utf-8", b"introuvable")
+
+    def do_POST(self) -> None:
+        chemin = self.path.split("?", 1)[0]
+        if chemin != "/api/correction":
+            self.repondre(404, "text/plain; charset=utf-8", b"introuvable")
+            return
+        try:
+            taille = min(int(self.headers.get("Content-Length", "0")), 2000)
+            donnees_recues = json.loads(self.rfile.read(taille).decode("utf-8"))
+            ligne = {"date": datetime.now().astimezone().isoformat(timespec="seconds"), "statut": "en_attente",
+                     "alerte_date": str(donnees_recues.get("date", ""))[:40], "categorie": str(donnees_recues.get("categorie", ""))[:60],
+                     "texte": str(donnees_recues.get("texte", ""))[:160]}
+            DEMANDES_CORRECTION.parent.mkdir(parents=True, exist_ok=True)
+            with open(DEMANDES_CORRECTION, "a", encoding="utf-8") as f:
+                f.write(json.dumps(ligne, ensure_ascii=False) + "\n")
+            self.repondre(200, "application/json; charset=utf-8", b'{"ok": true}')
+        except Exception as erreur:
+            self.repondre(400, "application/json; charset=utf-8", json.dumps({"erreur": type(erreur).__name__}).encode("utf-8"))
+
+    def log_message(self, *args) -> None:
+        pass
+
+
+def main() -> None:
+    port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 5000
+    ThreadingHTTPServer(("127.0.0.1", port), Gestionnaire).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

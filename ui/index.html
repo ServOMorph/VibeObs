@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeObs - Quotas</title>
+<style>
+:root{color-scheme:dark;--fond:#161614;--carte:#202020;--texte:#efede6;--discret:#9d9b92;--ligne:#333330;--ok:#2f8f5b;--attention:#d98a12;--danger:#c93c37;--piste:#2c2c29}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px}
+.releve{color:var(--discret);font-size:14px;margin-bottom:16px}
+.releve.perime{color:var(--danger);font-weight:600}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.nom{font-size:17px;font-weight:600;text-transform:capitalize}
+.niveau{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:#fff;background:var(--ok)}
+.niveau.attention{background:var(--attention)}
+.niveau.danger{background:var(--danger)}
+.niveau.neutre{background:var(--discret)}
+.fenetre{margin-bottom:12px}
+.fenetre:last-child{margin-bottom:0}
+.ligne{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.ligne .valeur{font-weight:600;font-variant-numeric:tabular-nums}
+.piste{position:relative;height:14px;border-radius:7px;background:var(--piste);overflow:hidden}
+.barre{height:100%;background:var(--ok);border-radius:7px}
+.barre.attention{background:var(--attention)}
+.barre.danger{background:var(--danger)}
+.barre.neutre{background:var(--discret)}
+.seuil{position:absolute;top:0;bottom:0;width:2px;background:var(--texte);opacity:.55}
+.note{color:var(--discret);font-size:12px;margin-top:3px}
+.erreur{color:var(--danger);font-size:14px}
+.rythme{font-size:15px;font-weight:600;margin:-2px 0 12px;color:var(--ok)}
+.rythme.attention{color:var(--attention)}
+.rythme.danger{color:var(--danger)}
+.rythme.neutre{color:var(--discret)}
+h2{font-size:17px;margin:20px 0 8px}
+.histo{font-size:14px;margin:6px 0;color:var(--discret)}
+.histo b{color:var(--texte)}
+#synthese h2{margin:0 0 6px}
+#synthese ul{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<div id="fil"></div>
+<div id="synthese"></div>
+<h1>Quotas</h1>
+<div id="releve" class="releve">Chargement</div>
+<p class="releve"><a href="nuit">Compte rendu de nuit</a> - <a href="chronologie">Chronologie</a></p>
+<div id="services"></div>
+<h2>Changements de rythme</h2>
+<div id="historique"></div>
+</main>
+<script>
+const NOMS = {claude: 'Claude', codex: 'Codex', opencode: 'OpenCode'};
+function etat(pourcent, seuils, ignoree) {
+  if (ignoree) return 'neutre';
+  if (!seuils.length) return '';
+  const atteints = seuils.filter(s => pourcent >= s).length;
+  if (atteints === 0) return '';
+  return atteints >= Math.min(2, seuils.length) && seuils.length > 1 ? 'danger' : (seuils.length === 1 ? 'danger' : 'attention');
+}
+function duree(secondes) {
+  if (secondes < 90) return secondes + ' s';
+  if (secondes < 5400) return Math.round(secondes / 60) + ' min';
+  return Math.round(secondes / 3600) + ' h';
+}
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+function dessiner(d) {
+  const r = document.getElementById('releve');
+  const date = new Date(d.releve);
+  r.textContent = 'Relevé de ' + date.toLocaleString('fr-FR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'})
+    + ' (il y a ' + duree(d.age_s) + ')' + (d.perime ? ' - PÉRIMÉ, la veille ne tourne plus' : '');
+  r.className = 'releve' + (d.perime ? ' perime' : '');
+  const conteneur = document.getElementById('services');
+  conteneur.replaceChildren();
+  for (const s of d.services) {
+    const carte = el('div', 'carte');
+    const tete = el('div', 'tete');
+    tete.append(el('span', 'nom', NOMS[s.nom] || s.nom));
+    const classeNiveau = s.niveau === 'NORMAL' ? '' : (s.niveau === 'ECHEC' ? 'neutre' : (s.niveau === 'RALENTIR' ? 'attention' : 'danger'));
+    tete.append(el('span', 'niveau ' + classeNiveau, s.niveau));
+    carte.append(tete);
+    carte.append(el('div', 'rythme ' + classeNiveau, 'Rythme : ' + s.rythme));
+    if (s.erreur) carte.append(el('div', 'erreur', s.erreur));
+    for (const f of s.fenetres) {
+      const classe = etat(f.pourcent, f.seuils, f.ignoree);
+      const bloc = el('div', 'fenetre');
+      const ligne = el('div', 'ligne');
+      ligne.append(el('span', '', f.nom));
+      ligne.append(el('span', 'valeur', f.pourcent + ' %'));
+      bloc.append(ligne);
+      const piste = el('div', 'piste');
+      const barre = el('div', 'barre ' + classe);
+      barre.style.width = Math.min(100, Math.max(f.pourcent, f.pourcent > 0 ? 1 : 0)) + '%';
+      piste.append(barre);
+      for (const seuil of f.seuils) {
+        const marque = el('div', 'seuil');
+        marque.style.left = seuil + '%';
+        piste.append(marque);
+      }
+      bloc.append(piste);
+      const note = f.ignoree ? 'ignorée par la veille - remise à zéro ' + f.remise_a_zero
+        : 'seuils ' + f.seuils.join(' / ') + ' % - remise à zéro ' + f.remise_a_zero;
+      bloc.append(el('div', 'note', note));
+      carte.append(bloc);
+    }
+    conteneur.append(carte);
+  }
+  const histo = document.getElementById('historique');
+  histo.replaceChildren();
+  if (!d.historique.length) histo.append(el('div', 'histo', 'Aucun changement depuis le début du suivi.'));
+  for (const h of d.historique) {
+    const ligne = el('div', 'histo');
+    const quand = new Date(h.date).toLocaleString('fr-FR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+    ligne.append(el('b', '', (NOMS[h.service] || h.service) + ' : '), document.createTextNode(h.de + ' -> ' + h.vers + ' (' + quand + ')'));
+    histo.append(ligne);
+  }
+}
+async function charger() {
+  try {
+    const reponse = await fetch('api/quotas', {cache: 'no-store'});
+    const d = await reponse.json();
+    if (!reponse.ok) throw new Error(d.erreur || reponse.status);
+    dessiner(d);
+  } catch (e) {
+    const r = document.getElementById('releve');
+    r.textContent = 'Lecture impossible : ' + e.message;
+    r.className = 'releve perime';
+  }
+}
+function listeActions(carte, actions) {
+  const cleStock = 'amelio:' + actions.map(a => a.id).join(',');
+  const dejaEnvoye = !!sessionStorage.getItem(cleStock);
+  const cases = [];
+  const b = el('button', '', dejaEnvoye ? 'Demande envoyée à VibeObs' : 'Lancer les actions cochées');
+  b.disabled = true;
+  b.style.cssText = 'display:block;width:100%;margin-top:10px;padding:12px;font-size:16px;font-weight:600;border-radius:10px;border:0;background:#2f8f5b;color:#fff';
+  const maj = () => { b.disabled = dejaEnvoye || !cases.some(x => x.checked); };
+  for (const a of actions) {
+    const ligne = el('label', 'ligne');
+    ligne.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:8px 0;color:inherit';
+    const c = document.createElement('input');
+    c.type = 'checkbox'; c.value = a.id; c.disabled = dejaEnvoye;
+    c.style.cssText = 'width:22px;height:22px;flex:none';
+    c.onchange = maj;
+    cases.push(c);
+    ligne.append(c, el('span', '', a.id + ' - ' + a.texte));
+    carte.append(ligne);
+  }
+  b.onclick = async () => {
+    b.disabled = true;
+    const ids = cases.filter(x => x.checked).map(x => x.value);
+    try {
+      const r = await fetch('api/correction', {method: 'POST', body: JSON.stringify({date: new Date().toISOString(), categorie: 'amelioration', texte: ids.join(',')})});
+      if (r.ok) { sessionStorage.setItem(cleStock, '1'); cases.forEach(x => x.disabled = true); }
+      b.textContent = r.ok ? 'Demande envoyée à VibeObs : ' + ids.join(', ') : 'Échec : ' + r.status;
+    } catch (e) { b.textContent = 'Échec : ' + e.message; maj(); }
+  };
+  carte.append(b);
+}
+function carteLancement(l, racine) {
+  const c = el('div', 'carte');
+  c.style.borderColor = '#2f8f5b';
+  c.append(el('h2', '', 'Lancer une nuit'));
+  if (l && l.etape && l.etape !== 'aucune') {
+    c.append(el('b', '', l.titre || ''));
+    for (const a of (l.actions || [])) {
+      const ligne = el('div', 'ligne');
+      ligne.style.cssText = 'margin:8px 0;font-size:16px;color:inherit';
+      ligne.append(el('b', '', a.session + ' : '), document.createTextNode(a.action));
+      c.append(ligne);
+    }
+    if (l.message) c.append(el('p', '', l.message));
+    racine.append(c);
+    return;
+  }
+  const choix = document.createElement('select');
+  choix.style.cssText = 'font-size:16px;padding:10px;margin-right:8px';
+  for (const [v, n] of [['1', '1 heure'], ['2', '2 heures'], ['3', '3 heures'], ['8', '8 heures']]) {
+    const o = document.createElement('option'); o.value = v; o.textContent = n; if (v === '3') o.selected = true; choix.append(o);
+  }
+  const b = el('button', '', 'Activer VibeObs pour la nuit');
+  b.style.cssText = 'padding:12px;font-size:16px;font-weight:600;border-radius:10px;border:0;background:#2f8f5b;color:#fff';
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const r = await fetch('api/correction', {method: 'POST', body: JSON.stringify({date: new Date().toISOString(), categorie: 'nuit', texte: choix.value + 'h'})});
+      b.textContent = r.ok ? 'VibeObs activé : les actions à faire vont apparaître ici' : 'Échec : ' + r.status;
+    } catch (e) { b.textContent = 'Échec : ' + e.message; b.disabled = false; }
+  };
+  c.append(el('p', 'sous', 'Durée de la nuit, puis VibeObs te dit quoi faire dans chaque session.'), choix, b);
+  racine.append(c);
+}
+async function chargerFil() {
+  const racine = document.getElementById('fil');
+  try {
+    const reponse = await fetch('api/chronologie', {cache: 'no-store'});
+    const d = await reponse.json();
+    if (!reponse.ok || !d.actif) return;
+    const c = el('div', 'carte');
+    c.append(el('h2', '', 'Fil de la nuit (en direct)'));
+    const garde = d.evenements.filter(e => e.source === 'Note' || (e.source === 'VibeObs' && e.genre !== 'info')).slice(-14).reverse();
+    if (!garde.length) c.append(el('div', 'ligne', 'Rien pour le moment.'));
+    for (const e of garde) {
+      const ligne = el('div', 'ligne');
+      ligne.style.cssText = 'margin:6px 0;font-size:14px';
+      const h = new Date(e.date).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+      ligne.append(el('b', '', h + ' '), document.createTextNode(e.texte.slice(0, 160)));
+      c.append(ligne);
+    }
+    const lien = el('div', 'ligne');
+    const a = document.createElement('a'); a.href = 'chronologie'; a.textContent = 'Chronologie complète';
+    lien.append(a); c.append(lien);
+    racine.replaceChildren(c);
+  } catch (e) {}
+}
+async function chargerSynthese() {
+  const racine = document.getElementById('synthese');
+  try {
+    const reponse = await fetch('api/nuit', {cache: 'no-store'});
+    const d = await reponse.json();
+    if (!reponse.ok) return;
+    racine.replaceChildren();
+    carteLancement(d.lancement, racine);
+    if (!d.synthese) return;
+    racine.append(el('h1', '', 'Synthèse de la nuit'));
+    for (const [cle, titre] of [['fait', 'Le travail a-t-il été fait ?'], ['pourquoi', 'Sinon, pourquoi ?'], ['ameliorations', 'Améliorations du système']]) {
+      const s = d.synthese[cle];
+      if (!s) continue;
+      const c = el('div', 'carte');
+      c.append(el('h2', '', titre), el('b', '', s.reponse));
+      if (cle === 'ameliorations' && s.actions) {
+        listeActions(c, s.actions);
+      } else {
+        const ul = el('ul');
+        for (const x of s.points) ul.append(el('li', '', x));
+        c.append(ul);
+      }
+      racine.append(c);
+    }
+  } catch (e) {}
+}
+chargerSynthese();
+chargerFil();
+setInterval(chargerFil, 30000);
+charger();
+setInterval(charger, 30000);
+</script>
+</body>
+</html>

@@ -471,6 +471,10 @@ def check_referenced_files_exist():
         "politique_delegation.json",
         "maintenance_historique.md",
         "maintenance_retours.md",
+        "scripts/nuit.py",
+        "_rapport.md",
+        "quotas_etat.json",
+        "AAAA-MM-JJ.md",
     }
     
     private = ignored_commands()

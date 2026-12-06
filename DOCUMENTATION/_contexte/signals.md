@@ -1,6 +1,10 @@
 # Signals — documentation   (MAJ 2026-11-22)
 
 ## Actions ouvertes
+- [P2|ouvert|source=kit] Décider si `/nuit`, la passerelle et la garde d'un agent entrent dans un guide, et mettre à jour la description d'`INDEX.md` de `prises_de_controle.md` (cas 5 à 8)
+  - fait quand: guide créé ou décision de ne pas documenter, et ligne d'INDEX à jour.
+  - réf: .claude/commands/nuit.md, passerelle/README.md, DOCUMENTATION/30_decisions/prises_de_controle.md
+
 - [P2|ouvert|zone kit] Valider le signal `/close` → Documentation sur une clôture réelle d'une autre zone
   - fait quand: un `/close <zone>` ajoute une action dédupliquée dans `DOCUMENTATION/_contexte/signals.md`, puis l'agent Documentation la traite
   - réf: .claude/commands/close.md, DOCUMENTATION/_contexte/signals.md

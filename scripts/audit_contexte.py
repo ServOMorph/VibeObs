@@ -1,0 +1,51 @@
+"""Audit de poids des fichiers lus par les sessions (lecture seule) : un projet par ligne, un fichier par ligne.
+
+Usage : python audit_contexte.py [--json]
+Seuil indicatif : 1 octet de texte = environ 0,3 token. Alerte au-dessus des seuils de SEUILS.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+RACINE = Path("D:/ServOMorph")
+PROJETS = {"VibeObs": RACINE / "VibeObs", "Atlas": RACINE / "Atlas", "VertIA": RACINE / "VertIA_v3"}
+SEUILS = {"CLAUDE.md": 12000, "memory.md": 8000, "signals.md": 10000, "contexte.md": 10000, "roadmap": 10000,
+          "journal_session.md": 6000, "agent_role.md": 6000, "on_start.md": 4000}
+CHARGES = [".claude/CLAUDE.md", ".claude/memory.md", "_contexte/signals.md", "_contexte/contexte.md", "_contexte/memory.md",
+           "_contexte/journal_session.md", "_contexte/on_start.md", "agent_role.md"]
+
+
+def seuil(nom: str) -> int:
+    for cle, valeur in SEUILS.items():
+        if cle in nom:
+            return valeur
+    return 10000
+
+
+def auditer(dossier: Path) -> list:
+    fichiers = [dossier / c for c in CHARGES] + sorted(dossier.glob("roadmap*.md"))
+    lignes = []
+    for f in fichiers:
+        if f.is_file():
+            taille = f.stat().st_size
+            lignes.append({"fichier": str(f.relative_to(dossier)).replace("\\", "/"), "octets": taille,
+                           "tokens": int(taille * 0.3), "alerte": taille > seuil(f.name)})
+    return lignes
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    resultat = {nom: auditer(d) for nom, d in PROJETS.items() if d.is_dir()}
+    if "--json" in sys.argv:
+        print(json.dumps(resultat, ensure_ascii=False, indent=1))
+        return
+    for nom, lignes in resultat.items():
+        total = sum(x["octets"] for x in lignes)
+        print(f"{nom} : {total} octets, environ {int(total * 0.3)} tokens a chaque /start")
+        for x in sorted(lignes, key=lambda x: -x["octets"]):
+            print(f"  {'!' if x['alerte'] else ' '} {x['octets']:>6}  {x['fichier']}")
+
+
+if __name__ == "__main__":
+    main()

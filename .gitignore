@@ -46,3 +46,10 @@ _contexte/artifacts.md
 _contexte/relais_telephone.lock
 _contexte/relais_file.md
 *.pid
+tests/bench_llm/work/
+tests/bench_llm/resultats.jsonl
+passerelle/artefacts.json
+_contexte/nuit/
+_contexte/garde_automatisation_etat.json
+.playwright-mcp/
+tests/bench_llm/work*/

@@ -3,6 +3,18 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.7 — 2026-12-06
+
+### Ajouté
+- `/nuit` (kit uniquement) : ordre de nuit entre sessions, protocole de messages, arbitrage des refus ; cas 7 et 8 de `prises_de_controle.md` ; répartition Atlas / VibeObs.
+- `passerelle/`, `ui/`, `run_ui.py` : accès téléphone aux interfaces par un port unique avec jeton, quotas, compte rendu et chronologie de nuit.
+- `scripts/releve_quotas.py` (relevé et veille Claude, Codex, OpenCode), `journal_acceleration.py`, `nuit_note.py`, `audit_contexte.py`, `garde_automatisation.py`.
+- `tests/bench_llm/` : banc d'essai des modèles Codex ; `run_codex.ps1` accepte `-Model` limité aux modèles de la politique.
+
+### Modifié
+- Modèle Codex par défaut `gpt-6.1-terra` ; seuil d'alerte OpenCode à 30 %.
+- `check_kit.py` : fichiers produits par `/nuit` exclus du contrôle des références.
+
 ## v8.6 — 2026-12-01
 
 ### Ajouté

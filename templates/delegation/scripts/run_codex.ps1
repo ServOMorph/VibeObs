@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory = $true, ParameterSetName = 'Run')][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]*$')][string]$Name,
     [Parameter(ParameterSetName = 'Run')][string]$Root,
     [Parameter(ParameterSetName = 'Run')][ValidateSet('read-only', 'workspace-write')][string]$Sandbox = 'workspace-write',
+    [Parameter(ParameterSetName = 'Run')][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*$')][string]$Model,
     [Parameter(ParameterSetName = 'Run')][switch]$DryRun,
     [Parameter(Mandatory = $true, ParameterSetName = 'Statut')][switch]$Statut,
     [Parameter(Mandatory = $true, ParameterSetName = 'Passe')][switch]$Passe,
@@ -17,18 +18,26 @@ $politiqueFile = Join-Path $codexHome 'politique_delegation.json'
 $verrouFile = Join-Path $codexHome 'delegation.lock'
 
 $politique = [ordered]@{
-    modele = 'gpt-6.2-sol'
+    modele = 'gpt-6.1-terra'
     binaire = ''
     seuil_5h = 50
     seuil_7j = 60
     attente_verrou_s = 300
     quota_inconnu = 'bloquer'
+    modeles_autorises = @()
 }
 if (Test-Path -LiteralPath $politiqueFile) {
     $lue = Get-Content -LiteralPath $politiqueFile -Raw -Encoding UTF8 | ConvertFrom-Json
     foreach ($cle in @($politique.Keys)) {
         if ($null -ne $lue.$cle -and "$($lue.$cle)" -ne '') { $politique[$cle] = $lue.$cle }
     }
+}
+if ($Model) {
+    if (@($politique.modeles_autorises) -notcontains $Model) {
+        [Console]::Error.WriteLine("Modele '$Model' absent de modeles_autorises dans $politiqueFile. Ne pas contourner.")
+        exit 4
+    }
+    $politique.modele = $Model
 }
 
 function Get-QuotaCodex {

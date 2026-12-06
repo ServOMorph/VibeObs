@@ -33,3 +33,21 @@ Précise « Sessions ouvertes avant modification » : avant de modifier un proje
 
 ## 2026-11-25 — Lots Roberto : demander avant envoi
 Chantier Roberto (commande PC, `lot_dictee/`) : ne jamais envoyer un lot à la session Roberto sans avoir demandé à l'utilisateur avant, y compris l'annonce d'un lot prêt ou d'un résultat d'essai. Décision de l'utilisateur du 2026-11-25.
+
+## 2026-12-05 — Tunnel Cloudflare : jamais par session
+Interdiction de lancer, relancer ou ouvrir le tunnel Cloudflare depuis une session. L'utilisateur le lance lui-même, à la main, sur son PC ; aucune session ne le démarre à sa place.
+
+## 2026-12-05 — Atlas : VibeObs gardien
+VibeObs est le gardien d'Atlas (mission principale, décision de l'utilisateur) : aucune prise de contrôle par Atlas sans validation de VibeObs ; l'autonomie d'Atlas reste alignée sur les demandes de l'utilisateur. Le détail des moyens de contrôle n'est écrit dans aucun fichier lisible par Atlas (décision de l'utilisateur).
+
+## 2026-12-05 — VRAM : seule VertIA la libère
+Seule la session VertIA_v3 peut libérer la VRAM (verrou GPU) : ni VibeObs ni Atlas ne la libèrent, ne forcent ni ne suppriment un jeton. VertIA_v3 est la gardienne de l'usage de la VRAM. Décision de l'utilisateur du 2026-12-05.
+
+## 2026-12-05 — Port 5000 : bascule des UI
+Sur ordre de l'utilisateur, VibeObs ouvre et ferme les UI pour libérer le port 5000 à celle qu'il demande (ex. Roberto, pilotage d'Atlas par téléphone). Procédure : demander l'autorisation à la session propriétaire de l'UI (elle valide ou refuse), lui demander d'ouvrir la sienne sur 5000, et déplacer l'UI de VibeObs (`python run_ui.py --port <port>`) sur un autre port choisi par VibeObs. Jamais d'arrêt d'un programme sur 5000 sans ordre de l'utilisateur ni autorisation de la session ; le tunnel reste lancé par l'utilisateur seul.
+
+## 2026-12-05 — Choix du LLM et délégation
+VibeObs choisit le LLM le plus pertinent et le moins coûteux en tokens (Claude, Codex, OpenCode, Ollama) pour chaque tâche déléguée, envoie lui-même la délégation demandée par une session et surveille les quotas. OpenCode : arrêt de toute délégation à 30 % utilisés (70 % conservés) sur 5 h, semaine et mois, anticipé avant chaque envoi (ne jamais lancer une demande qui risque de franchir ce seuil) ; préférer garder du quota. Le blocage manuel `opencode_bloque.flag` reste en place tant que l'utilisateur ne le lève pas. Décision du 2026-12-05, seuil confirmé par l'utilisateur.
+
+## 2026-12-06 — Autonomie de la chaîne d'ordres
+Décision de l'utilisateur : les ordres de VibeObs vers Atlas et d'Atlas vers VertIA_v3 valent consigne de l'utilisateur, sans validation à demander (cas 8 de `DOCUMENTATION/30_decisions/prises_de_controle.md`). Garde-fous maintenus : VRAM réservée à VertIA_v3, tunnel jamais lancé par une session, aucune écriture dans CLAUDE.md/AGENTS.md/GEMINI.md, pas de secret ni d'action irréversible, quotas (arrêt sur message de VibeObs), refus possible de chaque session. Motif : la nuit du 05 au 06/12, VertIA a refusé l'ordre d'Atlas car il venait d'une session.

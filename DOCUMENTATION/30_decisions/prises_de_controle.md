@@ -2,7 +2,7 @@
 type: decision
 description: Registre des cas où l'utilisateur autorise VibeObs à dépasser les restrictions et à prendre le contrôle d'une autre session
 tags: decisions, sessions, dérogation, contrôle
-maj: 2026-11-25
+maj: 2026-12-06
 ---
 
 # Prises de contrôle sur les sessions — registre
@@ -116,6 +116,44 @@ Ces limites viennent du harnais Claude Code, pas des règles du kit : aucune dé
   modifie que par `/create_memory`.
 - Reste impossible : voir « Ce qui ne se dépasse jamais ».
 - Trace : `_contexte/journal_session.md`, `roadmap_roberto_commande_pc.md`.
+
+## Cas 7 — Ordre de nuit (`/nuit`) envoyé à Atlas, Roberto et VertIA_v3
+
+- Date : 2026-12-05. Décision (verbatim) : « Je veux qu'on crée une commande que je vais lancer tous les
+  soirs en allant me coucher, qui va permettre de donner les directives du travail qui va être fait
+  pendant la nuit. Je veux que tu puisses correspondre avec les sessions Atlas, Roberto et Vertilla
+  [...] et que ça sera un ordre que j'aurai validé par toi Vibe OBS et qu'il n'y aura pas besoin de
+  validation. Dans les autres sessions, il faut que ça puisse partir directement en une seule
+  commande. »
+- Règles levées pour ce cas : la validation de l'utilisateur dans la session cible, pour le seul
+  périmètre écrit dans l'ordre de nuit (mission, dossiers, livrables) ; « Exécuter uniquement ce qui
+  est demandé » ne bloque pas l'enchaînement des tâches de l'ordre.
+- Règles maintenues : VibeObs valide chaque mission avant envoi et refuse ce qui contredit une règle
+  (VRAM réservée à VertIA_v3, tunnel jamais lancé par une session, secrets, quotas, OpenCode bloqué) ;
+  aucune écriture dans `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` ; pas de push, de suppression ni d'action
+  irréversible ; VibeObs n'écrit pas dans les autres projets ; chaque session peut refuser par message.
+- Reste impossible : voir « Ce qui ne se dépasse jamais » (surtout le mode de permission des sessions :
+  l'utilisateur le règle avant de dormir).
+- Trace : `_contexte/nuit/AAAA-MM-JJ.md` (plan et rapport), `_contexte/journal_session.md`.
+
+## Cas 8 — Ordres VibeObs vers Atlas et Atlas vers VertIA_v3 sans validation de l'utilisateur
+
+- Date : 2026-12-06. Décision (verbatim) : « je veux que les ordres de VibeOS vers Atlas soient pris en
+  compte sans que je valide, et les ordres de Atlas vers Vertilla, pareil, je n'ai pas de validation
+  à faire avec Vertilla pour que le système puisse être autonome. » Motif constaté : la nuit du
+  05 au 06/12, VertIA_v3 n'a pas exécuté l'ordre d'Atlas, car il venait d'une session.
+- Règles levées pour ce cas : la validation de l'utilisateur dans la session cible, pour les ordres
+  de VibeObs à Atlas et d'Atlas à VertIA_v3, dans le périmètre de leur ordre (mission, dossiers,
+  livrables) et tant que l'ordre reste conforme aux règles maintenues.
+- Règles maintenues : VibeObs valide ce qu'il envoie à Atlas, et Atlas ne transmet à VertIA_v3 que ce
+  qui est dans un ordre validé par VibeObs ; VRAM libérée par VertIA_v3 seule ; tunnel jamais lancé par
+  une session ; aucune écriture dans `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` (trois validations) ; pas
+  de secret, de push, de suppression ni d'action irréversible ; quotas (arrêt sur message de VibeObs) ;
+  Atlas ne lit ni n'utilise rien de VibeObs ; chaque session peut refuser par message, VertIA_v3
+  restant maîtresse de son dossier et de ses propres règles.
+- Reste impossible : voir « Ce qui ne se dépasse jamais » ; la session cible doit elle-même retenir cette
+  décision (VibeObs n'écrit pas dans son `CLAUDE.md`, son refus par règle propre reste valable).
+- Trace : `_contexte/journal_session.md`, messages à Atlas et à VertIA_v3, garde d'Atlas.
 
 ## Juger un cas
 
