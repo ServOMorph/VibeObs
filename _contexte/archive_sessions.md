@@ -2117,3 +2117,29 @@ Décider des travaux 2 à 4 et d'une surveillance durable des quotas (la formati
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-12-06 (travail des 05 et 06/12)
+
+## Décisions prises
+- VibeObs gardien d'Atlas ; ordres VibeObs → Atlas → VertIA_v3 sans validation (cas 8) ; seule VertIA_v3 libère la VRAM ; tunnel jamais lancé par une session.
+- Artifact tableau de bord abandonné au profit d'une interface locale derrière la passerelle.
+- Nuit réelle : 8 h par défaut, arrêt à 80 % de Claude 5 h ; lancement tapé par l'utilisateur.
+- Agent AUTOMATISATION : envoi externe = brouillon puis accord ; surveillance toutes les 10 min.
+- Commit sans push (dépôt public).
+
+## Livrables produits ou modifiés
+- `/nuit`, `passerelle/`, `ui/`, `run_ui.py`, scripts de quotas, de nuit et de garde, `tests/bench_llm/` : v8.7.
+- `SérénIATech_dev` : agent `automatisation` créé (non commité là-bas) ; `telephone.md` copié dans Chants de Noël.
+
+## Hypothèses validées / invalidées
+- VALIDE : trois nuits d'essai, circuit de refus, accès téléphone à la passerelle.
+- INVALIDE : phrase relayée suffisante pour VertIA -> l'utilisateur lance dans chaque session.
+- EN ATTENTE : B1, contrôles sur téléphone, banc Codex (4 modèles à 21/21, terra le moins coûteux).
+
+## Prochaine étape exacte
+Définir l'ouverture des futures sessions (fin de la phase 1 de `roadmap_nuit_chaine.md`), puis relancer les veilles et la garde AUTOMATISATION.
+
+## Question bloquante pour la session suivante
+Aucune

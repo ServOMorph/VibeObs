@@ -3,6 +3,21 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.8 — 2026-12-08
+
+### Ajouté
+- Quota Antigravity (`agy usage`) dans `releve_quotas.py` et l'interface, alerte à 50 %.
+- `scripts/revue_agy.py` : revue hebdomadaire au `/start` du code modifié (dossier temporaire, rapport ignoré par git).
+- `templates/nuit/` : commande `/nuit` par rôle ; `audit_contexte.py --phases` et seuils par fichier.
+- Tests : `test_releve_quotas.py`, `test_run_ui.py`, `test_revue_agy.py`, `tests/test_audit_contexte.py`.
+
+### Modifié
+- `/nuit` : VibeObs contrôle la conformité sans lire les données (cas 9 de `prises_de_controle.md` ; cas 10 ajouté).
+- Seuils OpenCode : 80 % sur 5 h, 50 % sur la semaine et le mois.
+
+### Corrigé
+- `run_ui.py` : requêtes d'un autre site ou d'un autre hôte refusées, taille bornée, erreurs sans détail interne.
+
 ## v8.7 — 2026-12-06
 
 ### Ajouté

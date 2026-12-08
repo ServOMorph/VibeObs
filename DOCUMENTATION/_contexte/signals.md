@@ -1,6 +1,9 @@
 # Signals — documentation   (MAJ 2026-11-22)
 
 ## Actions ouvertes
+- [P2|ouvert|source=kit] Actualiser l'étude des IA gratuites (« rien testé » : Antigravity essayé le 08/12) et l'INDEX de `prises_de_controle.md` (cas 9 et 10)
+  - fait quand: document et lignes d'INDEX à jour, ou décision de les laisser.
+  - réf: DOCUMENTATION/40_specs/delegation_ia_gratuites.md, DOCUMENTATION/30_decisions/prises_de_controle.md
 - [P2|ouvert|source=kit] Décider si `/nuit`, la passerelle et la garde d'un agent entrent dans un guide, et mettre à jour la description d'`INDEX.md` de `prises_de_controle.md` (cas 5 à 8)
   - fait quand: guide créé ou décision de ne pas documenter, et ligne d'INDEX à jour.
   - réf: .claude/commands/nuit.md, passerelle/README.md, DOCUMENTATION/30_decisions/prises_de_controle.md

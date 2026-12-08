@@ -1,9 +1,10 @@
 # Roadmap — Nuit, chaîne de sessions et interface (demande du 2026-12-06)
 
 Cadre : VibeObs arbitre, Atlas dirige VertIA_v3, VertIA exécute dans son dossier ; l'utilisateur lance la nuit
-dans chaque session ; interface de VibeObs sur la passerelle (port 5000, `/vibeobs/`). Statuts confirmés au `/close` du 2026-12-06.
+dans chaque session ; interface de VibeObs sur la passerelle (port 5000, `/vibeobs/`). Statuts confirmés au `/close` du 2026-12-08.
 
-## Phase 1 — Charte, protocole N1 et ordres de nuit [EN COURS]
+## Phase 1 — Charte, protocole N1 et ordres de nuit [FAIT]
+- Close le 08/12 : charte et protocole N1 remplacés par le cas 9 (nuit réelle du 07/12) ; la suite est en phase 6.
 - Charte à trois, protocole N1 (FIN, CTX, PRET, OUV, ORD, RPT, REF, DEC, STOP, CLOSE), ordres types O1 à O5.
 - Essais du 06/12 : 0612 (10 min, 2 ordres), 0612b (1 h, 72 ordres), 0612c (3 h, A1 à A9) ; circuit de refus testé.
 - Fait : OUV toujours aux deux sessions ; nuit réelle = 8 h par défaut, arrêt à 80 % de Claude 5 h (décision du 2026-12-06).
@@ -42,7 +43,7 @@ Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmati
 **⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
 Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmation.
 
-## Phase 6 — Commandes `/nuit` par rôle [TODO]
+## Phase 6 — Commandes `/nuit` par rôle [EN COURS]
 - Demande du 2026-12-07 : un `/nuit` par session (contrôleur, orchestrateur, exécutant, autonome), validé par l'utilisateur dans chaque session, template dans le kit ; changer une responsabilité = modifier le bloc « Rôle ».
 - Fait le 07/12 : `templates/nuit/`, `/nuit` contrôleur. Reste : validation dans Atlas, Orga, Roberto, VertIA_v3, puis essai d'une nuit.
 - Décision du 07/12 : Orga crée sa commande après la nuit du 07 au 08/12 (son mode de nuit n'est pas changé en cours).
@@ -56,10 +57,11 @@ Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmati
 **⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
 Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmation.
 
-## Phase 7 — Délégation à Antigravity [TODO]
+## Phase 7 — Délégation à Antigravity [FAIT]
 - Demande du 2026-12-08 : déléguer des tâches au CLI `agy` avec veille du quota, comme Codex et OpenCode. Validé : installer et essayer avant tout branchement.
 - Essai sans donnée sensible : `agy -p`, puis `agy usage --output-format json` ; ensuite ajout à `releve_quotas.py` avec tests.
 - À contrôler : quota épuisé pouvant sortir en code 0 (ticket 1018 du dépôt antigravity-cli) ; collecte des données par Google à couper dans `/config`.
+- Décision du 08/12 : usage limité à une revue hebdomadaire au `/start` (`scripts/revue_agy.py`), pas de délégation. Fait le 08/12 ; premier appel réel de la revue suivi dans `signals.md`.
 
 **⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
 Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmation.

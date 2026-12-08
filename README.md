@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v8.7. Nuit à trois sessions essayée trois fois le 2026-12-06 (`/nuit`), passerelle locale et interface de suivi (`passerelle/`, `ui/`, `run_ui.py`), veille des quotas (`scripts/releve_quotas.py`), garde de l'agent AUTOMATISATION d'un projet suivi (`scripts/garde_automatisation.py`).
+État actuel : v8.8. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -30,7 +30,7 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/maintenance` — maintenance d'un projet : contrôles mécaniques, fichiers et Git, nettoyage de la racine, documentation et contexte, code et tests, sécurité, analyse pour refacto ; rapport par lots, suppression par quarantaine seulement après validation, journal `_contexte/maintenance_historique.md`, puis proposition d'améliorer la commande à partir des frictions rencontrées (socle générique et bloc « Spécificités projet »)
 - `/cherche_fonction <description>` — recherche une fonctionnalité déjà codée dans d'anciens projets à partir d'une description ; les dossiers cibles sont toujours redemandés à chaque appel (kit uniquement)
 - `/delegation [projet]` — active la délégation à Codex, OpenCode et Ollama comme sous-agents (template `delegation`), avec routage par type de tâche et journal `_codex/journal_delegation.md` pour mesurer l'économie de tokens Claude ; OpenCode ignoré tant que son drapeau de blocage existe (kit uniquement)
-- `/nuit [directives|rapport|stop]` — ordre de nuit : VibeObs écrit l'ordre, ouvre la nuit aux sessions que l'utilisateur a lancées, arbitre les refus, surveille les quotas et prépare le rapport (kit uniquement)
+- `/nuit [directives|rapport|stop]` — nuit, rôle contrôleur : départ donné aux sessions préparées, conformité des actions contrôlée sans lire les données, quotas et rapport du matin ; modèle par rôle dans `templates/nuit/` (kit uniquement)
 - `/relais_telephone [stop]` — relais téléphone : démarre si besoin le pont `com_telephone` de Roberto, met VibeObs à l'écoute de son onglet et transmet mot pour mot aux sessions les réponses dictées par l'utilisateur (kit uniquement, lancement manuel)
 - `CLAUDE.md` — règles permanentes appliquées à toutes les conversations
 - `AGENTS.md` / `GEMINI.md` (optionnels, sur confirmation) — équivalents `CLAUDE.md` pour les agents non-Claude (Codex, ChatGPT, Gemini...)
@@ -97,6 +97,8 @@ VibeObs/
 │   ├── console_distante.py               # lire une console et envoyer des touches à distance
 │   ├── veille_limite.py                  # quotas Claude : niveaux de rythme et d'arrêt (+ test_veille_limite.py)
 │   ├── veille_opencode.py                # quota OpenCode Go : relevé et alerte (+ test_veille_opencode.py)
+│   ├── releve_quotas.py                  # relevé et veille Claude, Codex, OpenCode, Antigravity (+ test_releve_quotas.py)
+│   ├── revue_agy.py                      # revue hebdomadaire du code modifié par Antigravity (+ test_revue_agy.py)
 │   └── check_kit.py / check_docs.py       # contrôles mécaniques du kit et de la base documentaire
 ├── dashboard/                            # sources du dashboard « VibeObs Dev » (artifact)
 ├── tests/                                # suite unittest du lanceur Ollama
@@ -117,6 +119,7 @@ VibeObs/
     │   ├── contexte.md                   # contexte stable du projet
     │   └── signals.md                    # actions ouvertes, blocages, dernière session
     ├── ollama_call.py                    # délégation vers modèle local
+    ├── nuit/                             # modèle de commande /nuit par rôle
     ├── rclone_backup/                    # template de backup miroir Google Drive via rclone
     ├── delegation/                       # template de délégation de tâches à Codex et OpenCode (lanceurs, préambule, brief, installateur)
     ├── ollama/                           # template d'usage d'Ollama local : lanceur ollama_call.py et section de consignes pour le CLAUDE.md
@@ -155,7 +158,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v8.7** (2026-12-06) : ordre de nuit entre sessions (`/nuit`), passerelle et interface de suivi, veille des quotas, garde d'agent.
+Kit **v8.8** (2026-12-08) : veille du quota Antigravity et revue hebdomadaire, interface sécurisée, `/nuit` par rôle.
 
 ## Vérifier le lanceur Ollama
 

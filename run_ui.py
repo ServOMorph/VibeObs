@@ -11,6 +11,7 @@ import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 RACINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE / "scripts"))
@@ -212,7 +213,19 @@ class Gestionnaire(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(corps)
 
+    def hote_local(self) -> bool:
+        return urlsplit("//" + self.headers.get("Host", "")).hostname in ("127.0.0.1", "localhost")
+
+    def origine_admise(self) -> bool:
+        origine = self.headers.get("Origin")
+        if origine is None:
+            return True
+        return urlsplit(origine).netloc in (self.headers.get("Host"), self.headers.get("X-Forwarded-Host"))
+
     def do_GET(self) -> None:
+        if not self.hote_local():
+            self.repondre(403, "text/plain; charset=utf-8", b"refuse")
+            return
         chemin = self.path.split("?", 1)[0]
         if chemin == "/":
             self.repondre(200, "text/html; charset=utf-8", PAGE.read_bytes())
@@ -224,31 +237,36 @@ class Gestionnaire(BaseHTTPRequestHandler):
             try:
                 self.repondre(200, "application/json; charset=utf-8", json.dumps(chronologie(), ensure_ascii=False).encode("utf-8"))
             except Exception as erreur:
-                corps = json.dumps({"erreur": f"{type(erreur).__name__} {erreur}"}).encode("utf-8")
+                corps = json.dumps({"erreur": type(erreur).__name__}).encode("utf-8")
                 self.repondre(503, "application/json; charset=utf-8", corps)
         elif chemin == "/api/nuit":
             try:
                 self.repondre(200, "application/json; charset=utf-8", json.dumps(nuit(), ensure_ascii=False).encode("utf-8"))
             except Exception as erreur:
-                corps = json.dumps({"erreur": f"{type(erreur).__name__} {erreur}"}).encode("utf-8")
+                corps = json.dumps({"erreur": type(erreur).__name__}).encode("utf-8")
                 self.repondre(503, "application/json; charset=utf-8", corps)
         elif chemin == "/api/quotas":
             try:
                 corps = json.dumps(donnees(), ensure_ascii=False).encode("utf-8")
                 self.repondre(200, "application/json; charset=utf-8", corps)
             except Exception as erreur:
-                corps = json.dumps({"erreur": f"{type(erreur).__name__} {erreur}"}).encode("utf-8")
+                corps = json.dumps({"erreur": type(erreur).__name__}).encode("utf-8")
                 self.repondre(503, "application/json; charset=utf-8", corps)
         else:
             self.repondre(404, "text/plain; charset=utf-8", b"introuvable")
 
     def do_POST(self) -> None:
+        if not (self.hote_local() and self.origine_admise()):
+            self.repondre(403, "text/plain; charset=utf-8", b"refuse")
+            return
         chemin = self.path.split("?", 1)[0]
         if chemin != "/api/correction":
             self.repondre(404, "text/plain; charset=utf-8", b"introuvable")
             return
         try:
-            taille = min(int(self.headers.get("Content-Length", "0")), 2000)
+            taille = int(self.headers.get("Content-Length", "0"))
+            if not 0 < taille <= 2000:
+                raise ValueError("taille")
             donnees_recues = json.loads(self.rfile.read(taille).decode("utf-8"))
             ligne = {"date": datetime.now().astimezone().isoformat(timespec="seconds"), "statut": "en_attente",
                      "alerte_date": str(donnees_recues.get("date", ""))[:40], "categorie": str(donnees_recues.get("categorie", ""))[:60],

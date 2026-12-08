@@ -472,6 +472,8 @@ def check_referenced_files_exist():
         "maintenance_historique.md",
         "maintenance_retours.md",
         "scripts/nuit.py",
+        "scripts/releve_quotas.py",
+        "methode_surveillance.md",
         "_rapport.md",
         "quotas_etat.json",
         "AAAA-MM-JJ.md",

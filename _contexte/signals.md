@@ -1,20 +1,20 @@
-# Signals — VibeObs (MAJ 2026-12-06)
+# Signals — VibeObs (MAJ 2026-12-08)
 
 ## Actions ouvertes — pilotage
 
 ### P1 — à traiter avant le backlog
-- Nuit à trois (VibeObs, Atlas, VertIA_v3) : essais 0612, 0612b et 0612c faits le 06/12. Reste : définir l'ouverture des futures sessions ; B1 (élargir `forget`, ordre d'Atlas à relancer) ; A6 (numpy et librosa dans le `.venv` de VertIA, par l'utilisateur) ; propositions C1 à C3 à décider ; commit `b38ee00` de VertIA gardé sans push, défaut du port 5001 à décider ; règle « roadmap vivante » soumise à Atlas, VertIA (à l'utilisateur) et Roberto ; déclencheur des demandes de l'interface lié à une session.
-  - fait quand: la phase 1 de la roadmap est close et B1, A6, C1 à C3 et le port 5001 sont faits ou écartés.
-  - réf: `roadmap_nuit_chaine.md` ; `.claude/commands/nuit.md` ; `_contexte/nuit/synthese.json`.
+- `/nuit` par rôle : faire valider la commande dans Atlas, Orga, Roberto et VertIA_v3 ; trancher le départ chez Atlas (« lance la nuit » contre `NUIT DEPART`) ; ajouter « pas de commit » chez VertIA_v3 ; écrire au modèle qu'une exception ne vaut que tapée dans la session visée. Reste aussi A6 (numpy et librosa chez VertIA, par l'utilisateur) et E1 à E3, seulement si cochées.
+  - fait quand: les commandes sont validées, une nuit les a exercées et ces points sont tranchés.
+  - réf: `roadmap_nuit_chaine.md` phase 6 ; `templates/nuit/` ; `_contexte/nuit/synthese.json`.
+- Revue hebdomadaire par Antigravity au `/start` : l'appel réel n'est pas essayé (quota épuisé le 08/12, retour le 15/12 18:46) ; carte Antigravity et boutons de l'interface sécurisée à contrôler à l'écran.
+  - fait quand: un premier rapport de `revue_agy.py` est lu et trié, et les deux sections de `tests_manuels.md` du 08/12 sont validées.
+  - réf: `scripts/revue_agy.py` ; `_contexte/on_start.md` étape 6 ; `tests_manuels.md`.
 - Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`.
   - fait quand: les cas de `tests_manuels.md` (garde) sont exercés et la relance de la garde est automatique ou écartée.
   - réf: `scripts/garde_automatisation.py` ; `tests_manuels.md` ; `C:\Users\raph6\Documents\SerenIATech\SérénIATech_dev\AUTOMATISATION\agent_role.md`.
 - Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
   - fait quand: les travaux 2, 3 et 4 sont faits ou écartés.
   - réf: `pilotage.md` ; `roadmap_gestion_limites.md` phases 2, 4, 5 et 6.
-- Surveillance durable des quotas (05/12 : `scripts/releve_quotas.py --veille` lancée par le `/start`, liée à la session ; aucun changement de niveau exercé selon `tests_manuels.md`) : veille en tâche de fond coupée trois fois le 30/11 (mémoire basse) ; le 01/12, veilles Claude et OpenCode en tâche de fond, toujours liées à une session ouverte. 2026-12-02 04:31 : tâche programmée en session (session-only), veille Claude relancée en tâche de fond et relevé OpenCode faits à 04:33 ; alerte « semaine 90 % » reçue le 02/12 (semaine ignorée, aucune action) ; Codex non mesuré par ces scripts.
-  - fait quand: un mode de surveillance est choisi par l'utilisateur et exercé, ou la lecture à la demande est actée comme suffisante.
-  - réf: `roadmap_gestion_limites.md` phase 3 ; `scripts/releve_quotas.py` ; `_contexte/on_start.md`.
 - Demande du 30/11 22:24 (relancer de nuit les sessions qui en ont besoin) : feu vert GPU donné à VertIA_v3 le 30/11 23:50 ; VertIA_v3 et Atlas accompagnées jusqu'au 01/12 ; aucune décision pour les autres sessions liées à la formation. Retrait proposé à l'utilisateur.
   - fait quand: les relances restantes sont faites ou écartées, ou le retrait est accepté.
   - réf: `pilotage.md` demandes 16 à 23.
@@ -49,8 +49,8 @@
 - Atlas : répartition validée le 05/12 (`DOCUMENTATION/30_decisions/responsabilites_atlas_vibeobs.md`) ; antérieurement, répartition rapportée par Atlas (VibeObs garde quotas et journal du tableau, Atlas reprend le classement des sessions), à confirmer par l'utilisateur ; relevé et actions envoyés le 30/11 23:51 ; bascule de la phase 8 à décider.
   - fait quand: la répartition est confirmée ou écartée, et la phase 8 appliquée ou écartée.
   - réf: `roadmap_gestion_limites.md` phase 8 ; `pilotage.md` demandes 7, 12, 13 et 18.
-- Choisir le service d'IA gratuite pour la délégation, au retour de l'utilisateur sur le PC (rien testé ; Antigravity écarté selon l'étude, à lui redire) ; compte et clé créés par l'utilisateur.
-  - fait quand: un service est choisi et essayé sur une tâche réelle, ou la phase 7 est abandonnée.
+- IA gratuite pour la délégation : Antigravity installé le 08/12 et limité à la revue hebdomadaire (pas de délégation) ; le reste de l'étude sans décision.
+  - fait quand: un autre service est choisi et essayé, ou la phase 7 est abandonnée.
   - réf: `DOCUMENTATION/40_specs/delegation_ia_gratuites.md` ; `roadmap_gestion_limites.md` phase 7.
 - Maintenance et sécurité permanentes (audit seul) : phase 1 en attente d'accord.
   - fait quand: l'utilisateur lance la phase 1 ou écarte le chantier.
@@ -61,10 +61,10 @@
 - Registre des prises de contrôle : les titres des six cas ne portent pas sur le pilotage des quotas (consignes, arrêts et reprises, lancement de sessions) ; trancher aussi la lecture, le 28/11, des historiques de trois sessions sans nouvel accord.
   - fait quand: un cas est ajouté ou refusé par l'utilisateur et la lecture des historiques est tranchée.
   - réf: `DOCUMENTATION/30_decisions/prises_de_controle.md`.
-- Dépôt GitHub public (constaté le 30/11 ; commit du 06/12 non poussé sur décision de l'utilisateur : passerelle, interface, `/nuit`) : des fichiers déjà publiés (`tests_manuels.md`, signaux) citent des adresses ou comptes personnels.
-  - fait quand: l'utilisateur décide de les retirer ou de les laisser, et de pousser ou non le commit du 06/12.
+- Dépôt GitHub public : commits locaux non poussés (06/12 et 08/12) ; des fichiers déjà publiés citent des adresses ou comptes personnels.
+  - fait quand: l'utilisateur décide de pousser ou non, et de retirer ou de laisser ces adresses.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
-Backlog : 11 entrées (finding 1, amélioration 6, piste 3, telephone 1) — `_contexte/backlog.md`
+Backlog : 12 entrées (finding 1, amélioration 6, piste 4, telephone 1) — `_contexte/backlog.md`
 
 ### Backlog P2
 Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validations secondaires, décisions de conception, maintenance et contexte historique.
@@ -73,37 +73,39 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Secrets Discord uniquement dans `.env` gitignoré ; vérifier `git check-ignore` et `git status` avant un commit qui touche `discord_com/`.
 - Écriture dans `control_pc.sqlite` via Python `sqlite3` paramétré, jamais par `INSERT` shell.
 - Atlas : ne jamais lire, lister ni écrire dans `D:\ServOMorph\Atlas\data` ; l'exclure de toute recherche ou script parcourant `D:\ServOMorph` et signaler tout passage ; aucune écriture de VibeObs dans le dossier d'Atlas.
-- OpenCode Go : aucune session n'appelle l'abonnement ; la clé n'est lue que par `scripts/veille_opencode.py`, pour le relevé, sans affichage.
+- OpenCode Go : aucune session de VibeObs n'appelle l'abonnement (exception du 08/12 terminée) ; la clé n'est lue que par `scripts/veille_opencode.py`, pour le relevé, sans affichage.
 - rclone : un remote = un projet, compte Google dédié par projet. Partage entre projets seulement s'il est déclaré explicitement à l'insertion du template et tracé `partagé: A + B` dans `DEPLOYMENTS.md` § Remotes rclone. Remotes actifs : `vibeobs_drive` (servomorph14), `sereniatech_drive` (sereniatech33), `rayonne_toi_drive` (rayonnetoi — partagé Rayonne_Toi + Appli_TSA_SDI_TDAH).
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- Fin du 06/12 (daté) : commit local non poussé. Tâches de fond liées à la session : veille des quotas, veille OpenCode, journal d'accélération, garde AUTOMATISATION, attente du relais téléphone (verrou `_contexte/relais_telephone.lock`).
-- Passerelle sur 5000 (exécutée depuis `D:\ServOMorph\Roberto\PASSERELLE\`), interface VibeObs sur 5101.
-- OpenCode : blocage manuel en place le 06/12, levée par l'utilisateur seul.
+- 08/12 (daté) : commits non poussés. Tâches de fond liées à la session : veille des quotas, garde AUTOMATISATION, attente du relais téléphone.
+- Passerelle sur 5000 (`D:/ServOMorph/Roberto/PASSERELLE/`), interface VibeObs sur 5101.
+- Promesse à VertIA_v3 : la prévenir si OpenCode passe à SEUIL ou BLOQUE, ou Codex à SEUIL ou ECHEC répété. OpenCode : blocage manuel en place, levée par l'utilisateur seul.
+- `scripts/maj_tableau_de_bord.py` : non suivi, auteur non identifié, laissé hors commit.
+- `D:/essai_agy/` : livrables d'Antigravity non repris (revues, tests) ; son changement de `garde_vram.py` retire une exception, à ne pas reprendre sans décision.
 
 ## Dernière session
 
-# Session du 2026-12-06 (travail des 05 et 06/12)
+# Session du 2026-12-08 (travail du 06/12 au soir au 08/12)
 
 ## Décisions prises
-- VibeObs gardien d'Atlas ; ordres VibeObs → Atlas → VertIA_v3 sans validation (cas 8) ; seule VertIA_v3 libère la VRAM ; tunnel jamais lancé par une session.
-- Artifact tableau de bord abandonné au profit d'une interface locale derrière la passerelle.
-- Nuit réelle : 8 h par défaut, arrêt à 80 % de Claude 5 h ; lancement tapé par l'utilisateur.
-- Agent AUTOMATISATION : envoi externe = brouillon puis accord ; surveillance toutes les 10 min.
-- Commit sans push (dépôt public).
+- `/nuit` refondu : Atlas orchestre et détient les données ; VibeObs contrôle la conformité sans les lire (cas 9) ; une commande par rôle ; pas de commit de nuit sauf demande dans la mission.
+- Seuils OpenCode : alerte à 80 % sur 5 h, 50 % semaine et mois.
+- Pilotage de la session OpenCode de VertIA (cas 10) terminé : passé à la session Claude VertIA_v3.
+- Antigravity : une revue de code hebdomadaire au `/start`, pas de délégation.
 
 ## Livrables produits ou modifiés
-- `/nuit`, `passerelle/`, `ui/`, `run_ui.py`, scripts de quotas, de nuit et de garde, `tests/bench_llm/` : v8.7.
-- `SérénIATech_dev` : agent `automatisation` créé (non commité là-bas) ; `telephone.md` copié dans Chants de Noël.
+- Commit `71323b9` : veille Antigravity, seuils OpenCode, `/nuit`, `templates/nuit/`.
+- `run_ui.py` sécurisé (hôte, origine, taille), `scripts/revue_agy.py`, tests (31 OK), `on_start.md`.
+- Nuit du 07/12 : rapport rendu (`_contexte/nuit/2026-12-07_rapport.md`).
 
 ## Hypothèses validées / invalidées
-- VALIDE : trois nuits d'essai, circuit de refus, accès téléphone à la passerelle.
-- INVALIDE : phrase relayée suffisante pour VertIA -> l'utilisateur lance dans chaque session.
-- EN ATTENTE : B1, contrôles sur téléphone, banc Codex (4 modèles à 21/21, terra le moins coûteux).
+- VALIDE : `agy -p` utilisable sans écran, quota lisible ; sa revue de `run_ui.py` a révélé une faille locale réelle.
+- INVALIDE : code d'agy fiable parce que testé -> son script de délégation passe ses tests et plante (délai sans unité).
+- EN ATTENTE : première revue réelle par `revue_agy.py` (après le 15/12 18:46) ; essais au téléphone.
 
 ## Prochaine étape exacte
-Définir l'ouverture des futures sessions (fin de la phase 1 de `roadmap_nuit_chaine.md`), puis relancer les veilles et la garde AUTOMATISATION.
+Valider les `/nuit` par rôle chez Atlas, Orga, Roberto et VertIA_v3 (roadmap phase 6), et essayer les boutons de l'interface au téléphone.
 
 ## Question bloquante pour la session suivante
-Aucune
+Faut-il pousser les commits non publiés sur le dépôt public ?

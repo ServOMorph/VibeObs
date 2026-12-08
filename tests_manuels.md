@@ -132,3 +132,7 @@ Observé : relevé de départ et signalement d'un nouveau fichier dans le périm
 ## Antigravity dans l’interface des quotas (2026-12-08)
 
 - Ouvrir l’interface VibeObs : une carte « Antigravity » affiche la ligne Semaine, son pourcentage et le seuil à 50 %.
+
+## Boutons de l’interface après sécurisation (2026-12-08)
+
+- Depuis le téléphone (par la passerelle) puis depuis le PC : un bouton d’envoi de l’onglet Nuit (par exemple « Lancer une nuit », à signaler comme essai) répond « Demande envoyée » ou « VibeObs activé », sans « Échec : 403 ».

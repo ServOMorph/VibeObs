@@ -47,7 +47,7 @@ sans appel. Reste : Codex en direct et journal des demandes.
 - Chaque demande (autorisée, refusée, en attente) est journalisée.
 - La veille signale les franchissements Codex sans toucher au blocage manuel de l'utilisateur.
 - Demande du 2026-11-29 : OpenCode arrêté (quota épuisé) ; surveillance permanente de son quota, comme pour les autres.
-- Question du 2026-11-29 : déléguer aussi à Antigravity (CLI `agy`) ; conditions d'usage et quota à vérifier avant.
+- Question du 2026-11-29 : déléguer aussi à Antigravity (CLI `agy`) ; conditions d'usage et quota à vérifier avant. Réponse du 08/12 : installé, quota suivi, revue hebdomadaire seulement (`roadmap_nuit_chaine.md` phase 7) ; seuils OpenCode passés à 80 / 50 / 50 %.
 - Modification du kit puis diffusion aux projets, selon la règle des sessions ouvertes.
 - Tests : sous seuil, au seuil, après remise à zéro, lecture en échec.
 

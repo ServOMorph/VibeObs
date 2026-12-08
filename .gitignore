@@ -53,3 +53,4 @@ _contexte/nuit/
 _contexte/garde_automatisation_etat.json
 .playwright-mcp/
 tests/bench_llm/work*/
+_contexte/revues_agy/
