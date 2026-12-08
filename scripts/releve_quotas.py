@@ -1,10 +1,10 @@
-"""Releve unique des quotas Claude, Codex et OpenCode Go, sans appel de modele.
+"""Releve unique des quotas Claude, Codex, OpenCode Go et Antigravity, sans appel de modele.
 
 Usage :
   python releve_quotas.py [--json]      un releve, code de sortie 0 / 2 / 3
   python releve_quotas.py --veille      boucle, se termine au premier changement de niveau d'un service
 Claude : veille_limite.lire (commande /usage). Codex : lecture en direct par `codex app-server`
-(methode account/rateLimits/read). OpenCode : veille_opencode.lire.
+(methode account/rateLimits/read). OpenCode : veille_opencode.lire. Antigravity : `agy usage`.
 Ecrit ~/.codex/quotas_etat.json (releve date, niveau par service). Code de sortie : 0 tous sous les seuils,
 2 au moins un seuil atteint ou bloque, 3 au moins une lecture en echec.
 Veille : releve toutes les 10 min (3 min des 40 %), arret par fichier STOP_VEILLE, ou apres 3 echecs d'un service.
@@ -32,6 +32,9 @@ DELAI_CODEX = 30
 INTERVALLE = 600
 INTERVALLE_PROCHE = 180
 SEUIL_PROCHE = 40
+SEUIL_AGY = 50
+DELAI_AGY = 60
+FENETRES_AGY = {"weekly": "semaine", "five_hour": "5h", "5h": "5h"}
 VERROU = Path(__file__).with_name("STOP_VEILLE")
 
 
@@ -111,6 +114,49 @@ def releve_opencode() -> dict:
     }
 
 
+def binaire_agy() -> str:
+    chemin = Path(os.path.expandvars("%LOCALAPPDATA%/agy/bin/agy.exe"))
+    if not chemin.is_file():
+        raise FileNotFoundError("agy.exe introuvable")
+    return str(chemin)
+
+
+def mesures_agy(reponse: dict) -> dict:
+    if reponse.get("status") != "SUCCESS":
+        raise ValueError(f"agy usage : statut {reponse.get('status')}")
+    groupes = reponse["command"]["data"]["groups"]
+    mesures = {}
+    for groupe in groupes:
+        for seau in groupe["buckets"]:
+            nom = FENETRES_AGY.get(seau["window"], seau["window"])
+            if len(groupes) > 1:
+                nom = f"{nom} {groupe['name']}"
+            remise = datetime.fromisoformat(seau["reset_time"].replace("Z", "+00:00")).astimezone()
+            mesures[nom] = (int((1 - seau["remaining_fraction"]) * 100 + 0.5), remise.strftime("%d/%m %H:%M"))
+    if not mesures:
+        raise ValueError("agy usage : aucune limite lue")
+    return mesures
+
+
+def lire_agy() -> dict:
+    binaire = binaire_agy()
+    resultat = subprocess.run([binaire, "usage", "--output-format", "json"], capture_output=True, text=True,
+                              encoding="utf-8", timeout=DELAI_AGY, stdin=subprocess.DEVNULL,
+                              cwd=str(Path(binaire).parent))
+    if resultat.returncode != 0:
+        raise RuntimeError(f"agy usage : code {resultat.returncode} {resultat.stderr.strip()[-200:]}")
+    return mesures_agy(json.loads(resultat.stdout))
+
+
+def releve_agy() -> dict:
+    mesures = lire_agy()
+    pire = max(v for v, _ in mesures.values())
+    return {
+        "niveau": "BLOQUE" if pire >= 100 else "SEUIL" if pire >= SEUIL_AGY else "NORMAL",
+        "mesures": {f: {"pourcent": v, "remise_a_zero": r} for f, (v, r) in mesures.items()},
+    }
+
+
 def noter_changements(etat: dict) -> None:
     try:
         avant = json.loads(SORTIE.read_text(encoding="utf-8"))["services"]
@@ -129,7 +175,8 @@ def noter_changements(etat: dict) -> None:
 
 
 def releve() -> dict:
-    services = {"claude": releve_claude, "codex": releve_codex, "opencode": releve_opencode}
+    services = {"claude": releve_claude, "codex": releve_codex, "opencode": releve_opencode,
+                "agy": releve_agy}
     etat = {"releve": datetime.now().astimezone().isoformat(timespec="seconds"), "services": {}}
     for nom, lecture in services.items():
         try:

@@ -54,7 +54,7 @@ h2{font-size:17px;margin:20px 0 8px}
 <div id="historique"></div>
 </main>
 <script>
-const NOMS = {claude: 'Claude', codex: 'Codex', opencode: 'OpenCode'};
+const NOMS = {claude: 'Claude', codex: 'Codex', opencode: 'OpenCode', agy: 'Antigravity'};
 function etat(pourcent, seuils, ignoree) {
   if (ignoree) return 'neutre';
   if (!seuils.length) return '';
@@ -199,6 +199,18 @@ function carteLancement(l, racine) {
   c.append(el('p', 'sous', 'Durée de la nuit, puis VibeObs te dit quoi faire dans chaque session.'), choix, b);
   racine.append(c);
 }
+function carteContextes(alertes, racine) {
+  if (!alertes || !alertes.length) return;
+  const c = el('div', 'carte');
+  c.style.borderColor = 'var(--attention)';
+  c.append(el('h2', '', 'Contextes trop lourds'));
+  for (const a of alertes) {
+    const ligne = el('div', 'histo');
+    ligne.append(el('b', '', a.projet + ' : '), document.createTextNode(a.fichier + ' (' + Math.round(a.octets / 1000) + ' ko, seuil ' + Math.round(a.seuil / 1000) + ' ko)'));
+    c.append(ligne);
+  }
+  racine.append(c);
+}
 async function chargerFil() {
   const racine = document.getElementById('fil');
   try {
@@ -230,6 +242,7 @@ async function chargerSynthese() {
     if (!reponse.ok) return;
     racine.replaceChildren();
     carteLancement(d.lancement, racine);
+    carteContextes(d.contextes, racine);
     if (!d.synthese) return;
     racine.append(el('h1', '', 'Synthèse de la nuit'));
     for (const [cle, titre] of [['fait', 'Le travail a-t-il été fait ?'], ['pourquoi', 'Sinon, pourquoi ?'], ['ameliorations', 'Améliorations du système']]) {

@@ -1,4 +1,4 @@
-"""Interface VibeObs, port 5000 : suivi des quotas Claude, Codex et OpenCode.
+"""Interface VibeObs, port 5000 : suivi des quotas Claude, Codex, OpenCode et Antigravity.
 
 Usage : python run_ui.py [--port 5000]
 Lecture seule : GET / et GET /api/quotas. Ecoute 127.0.0.1 uniquement (le tunnel Cloudflare reste devant).
@@ -14,6 +14,8 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE / "scripts"))
+import audit_contexte
+import releve_quotas
 import veille_opencode
 
 ETAT = Path.home() / ".codex" / "quotas_etat.json"
@@ -35,6 +37,7 @@ def seuils_par_service() -> dict:
         "claude": claude,
         "codex": {"5h": [regles["seuil_5h"]], "semaine": [regles["seuil_7j"]]},
         "opencode": {veille_opencode.NOMS[f]: [s] for f, s in veille_opencode.SEUILS.items()},
+        "agy": {f: [releve_quotas.SEUIL_AGY] for f in releve_quotas.FENETRES_AGY.values()},
     }
 
 
@@ -43,6 +46,7 @@ RYTHMES = {
                "RESERVE": "Tout arrêté, VibeObs seule", "ARRET_TOTAL": "Arrêt total"},
     "codex": {"NORMAL": "Délégation autorisée", "SEUIL": "Délégation refusée"},
     "opencode": {"NORMAL": "Délégation autorisée", "SEUIL": "Délégation arrêtée", "BLOQUE": "Délégation arrêtée"},
+    "agy": {"NORMAL": "Délégation autorisée", "SEUIL": "Délégation arrêtée", "BLOQUE": "Quota épuisé"},
 }
 
 
@@ -122,6 +126,12 @@ def lignes_garde(debut: datetime) -> list:
     return sortie
 
 
+def alertes_contexte() -> list:
+    return [{"projet": nom, "fichier": ligne["fichier"], "octets": ligne["octets"], "seuil": audit_contexte.seuil(Path(ligne["fichier"]).name)}
+            for nom, dossier in audit_contexte.PROJETS.items() if dossier.is_dir()
+            for ligne in audit_contexte.auditer(dossier) if ligne["alerte"]]
+
+
 def nuit() -> dict:
     try:
         etat = json.loads(NUIT_ETAT.read_text(encoding="utf-8"))
@@ -150,7 +160,7 @@ def nuit() -> dict:
         lancement = json.loads(LANCEMENT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         lancement = None
-    return {"actif": True, "lancement": lancement, "synthese": synthese, "debut": etat["debut"], "maintenant": datetime.now().astimezone().isoformat(timespec="seconds"),
+    return {"actif": True, "contextes": alertes_contexte(), "lancement": lancement, "synthese": synthese, "debut": etat["debut"], "maintenant": datetime.now().astimezone().isoformat(timespec="seconds"),
             "titre": etat.get("titre", ""), "quotas": quotas, "nb_releves": len(releves),
             "changements": [h for h in lire_jsonl(HISTORIQUE) if instant(h["date"]) >= debut][::-1],
             "retenir": [n for n in notes if n.get("type") == "retenir"], "decider": [n for n in notes if n.get("type") == "decider"],

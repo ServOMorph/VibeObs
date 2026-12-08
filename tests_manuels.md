@@ -120,3 +120,15 @@ Démarrage vu le 05/12 (trois services NORMAL) ; aucun changement de niveau obse
 ## Garde de l'agent AUTOMATISATION (2026-12-06)
 
 Observé : relevé de départ et signalement d'un nouveau fichier dans le périmètre. À provoquer : fichier `STOP`, nouvelle ligne de `journal_actions.md`, fichier modifié hors périmètre (alerte), changement du mode test des e-mails (alerte) ; vérifier que l'agent s'arrête réellement en présence de `STOP`.
+
+## Interface — alerte de poids des contextes (nuit 0612d)
+- Après relance de l'interface (port 5101), ouvrir `/vibeobs/` sur le téléphone : la carte « Contextes trop lourds » liste les fichiers au-dessus du seuil et reste lisible.
+
+## Nuit — nouvelle commande `/nuit` (2026-12-07)
+- Taper le texte d'autorisation dans Atlas et dans une session contrôlée : les deux l'acceptent (VertIA attendait jusqu'ici l'ouverture de VibeObs).
+- Nuit courte : une écriture voulue hors dossier déclenche une notification sur le téléphone.
+- Le matin : le rapport et l'onglet Nuit ne contiennent ni mission, ni message, ni commande.
+
+## Antigravity dans l’interface des quotas (2026-12-08)
+
+- Ouvrir l’interface VibeObs : une carte « Antigravity » affiche la ligne Semaine, son pourcentage et le seuil à 50 %.

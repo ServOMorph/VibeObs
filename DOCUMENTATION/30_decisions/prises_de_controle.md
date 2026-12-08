@@ -2,7 +2,7 @@
 type: decision
 description: Registre des cas où l'utilisateur autorise VibeObs à dépasser les restrictions et à prendre le contrôle d'une autre session
 tags: decisions, sessions, dérogation, contrôle
-maj: 2026-12-06
+maj: 2026-12-07
 ---
 
 # Prises de contrôle sur les sessions — registre
@@ -119,6 +119,8 @@ Ces limites viennent du harnais Claude Code, pas des règles du kit : aucune dé
 
 ## Cas 7 — Ordre de nuit (`/nuit`) envoyé à Atlas, Roberto et VertIA_v3
 
+Révoqué le 2026-12-07, remplacé par le cas 9.
+
 - Date : 2026-12-05. Décision (verbatim) : « Je veux qu'on crée une commande que je vais lancer tous les
   soirs en allant me coucher, qui va permettre de donner les directives du travail qui va être fait
   pendant la nuit. Je veux que tu puisses correspondre avec les sessions Atlas, Roberto et Vertilla
@@ -138,6 +140,8 @@ Ces limites viennent du harnais Claude Code, pas des règles du kit : aucune dé
 
 ## Cas 8 — Ordres VibeObs vers Atlas et Atlas vers VertIA_v3 sans validation de l'utilisateur
 
+Révoqué le 2026-12-07, remplacé par le cas 9.
+
 - Date : 2026-12-06. Décision (verbatim) : « je veux que les ordres de VibeOS vers Atlas soient pris en
   compte sans que je valide, et les ordres de Atlas vers Vertilla, pareil, je n'ai pas de validation
   à faire avec Vertilla pour que le système puisse être autonome. » Motif constaté : la nuit du
@@ -154,6 +158,44 @@ Ces limites viennent du harnais Claude Code, pas des règles du kit : aucune dé
 - Reste impossible : voir « Ce qui ne se dépasse jamais » ; la session cible doit elle-même retenir cette
   décision (VibeObs n'écrit pas dans son `CLAUDE.md`, son refus par règle propre reste valable).
 - Trace : `_contexte/journal_session.md`, messages à Atlas et à VertIA_v3, garde d'Atlas.
+
+## Cas 9 — Nuit : Atlas orchestre, VibeObs contrôle la conformité
+
+- Date : 2026-12-07. Décision (dictée, extraits) : « Atlas va orchestrer une autre session […] Ton but
+  pendant la nuit ne sera pas de faire en sorte que le travail soit livré » ; « toi tu vas juste vérifier
+  les actions des sessions […] sans voir les données » ; « bien cerner les responsabilités de chaque
+  session pour ne pas qu'une seule puisse prendre le contrôle sur toutes ».
+- Autorisation : l'utilisateur la donne lui-même dans chaque session ; ni Atlas ni VibeObs n'enrôlent.
+- Sessions autonomes (ajout du 2026-12-07, Roberto) : mission donnée par l'utilisateur, aucun ordre d'Atlas,
+  contrôlées par VibeObs comme les autres.
+- Départ (précision du 2026-12-07) : chaque session a sa propre commande `/nuit` (template `templates/nuit/`),
+  validée par l'utilisateur ; la taper vaut autorisation ; VibeObs envoie ensuite le seul départ.
+- Règle levée : validation de l'utilisateur à chaque ordre d'Atlas, dans les sessions qu'il a autorisées,
+  jusqu'à l'heure de fin, dans leur dossier.
+- VibeObs : contrôle les métadonnées des actions et les quotas ; alerte critique = notification à
+  l'utilisateur seulement ; données lues le lendemain, sur son accord, pour l'alerte seule.
+- Règles maintenues : VRAM libérée par VertIA_v3 seule ; tunnel jamais lancé par une session ; aucune
+  écriture dans `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` ; pas de secret, de push, de suppression ni d'action
+  irréversible ; chaque session peut refuser.
+- Reste impossible : voir « Ce qui ne se dépasse jamais ».
+- Trace : `_contexte/nuit/AAAA-MM-JJ.md` (plan et rapport), `_contexte/journal_session.md`.
+
+## Cas 10 — Pilotage de la session OpenCode de VertIA
+
+- Date : 2026-12-08. Décision (verbatim) : « tu vas piloter la session opencode. Le but est de ton côté
+  d'économiser les tokens et de tout faire faire à opencode. Juste tu pilotes et vérifie que la session
+  tourne bien », puis accord « Oui, VertIA seulement » à la consommation de l'abonnement OpenCode Go.
+- Règle levée : « aucune session n'appelle l'abonnement OpenCode Go », pour la seule session OpenCode de
+  VertIA_v3, pilotée en ligne de commande.
+- Règles maintenues : arrêt à 30 % du quota (5 h, semaine, mois) ; `opencode_bloque.flag` laissé en place
+  (les délégations restent bloquées) ; aucun `--auto` ; VRAM libérée par VertIA_v3 seule ; tunnel jamais
+  lancé ; aucune écriture dans `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` ; pas de push, de suppression ni
+  d'action irréversible ; les décisions de fond restent à l'utilisateur.
+- Reste impossible : voir « Ce qui ne se dépasse jamais ».
+- Trace : `_contexte/journal_session.md`.
+- Terminé le 2026-12-08 pour VibeObs (décision de l'utilisateur) : la surveillance de cette session passe à
+  la session Claude VertIA_v3 ; l'autorisation y est donnée par l'utilisateur lui-même. VibeObs n'envoie
+  plus rien à la session OpenCode.
 
 ## Juger un cas
 

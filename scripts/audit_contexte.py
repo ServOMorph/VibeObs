@@ -1,6 +1,7 @@
 """Audit de poids des fichiers lus par les sessions (lecture seule) : un projet par ligne, un fichier par ligne.
 
-Usage : python audit_contexte.py [--json]
+Usage : python audit_contexte.py [--json | --phases]
+--phases : octets des phases [FAIT] par roadmap de VibeObs, candidates à l'archivage (rien n'est déplacé).
 Seuil indicatif : 1 octet de texte = environ 0,3 token. Alerte au-dessus des seuils de SEUILS.
 """
 
@@ -34,8 +35,23 @@ def auditer(dossier: Path) -> list:
     return lignes
 
 
+def phases_faites(texte: str) -> list:
+    sections = []
+    for bloc in texte.split(chr(10) + "## ")[1:]:
+        titre = bloc.split(chr(10), 1)[0].strip()
+        if titre.endswith("[FAIT]"):
+            sections.append((titre[: -len("[FAIT]")].strip(), len(("## " + bloc).encode("utf-8"))))
+    return sections
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--phases" in sys.argv:
+        for f in sorted(PROJETS["VibeObs"].glob("roadmap*.md")):
+            faites = phases_faites(f.read_text(encoding="utf-8"))
+            if faites:
+                print(f"{f.name} : {sum(n for _, n in faites)} octets sur {f.stat().st_size} dans {len(faites)} phase(s) [FAIT]")
+        return
     resultat = {nom: auditer(d) for nom, d in PROJETS.items() if d.is_dir()}
     if "--json" in sys.argv:
         print(json.dumps(resultat, ensure_ascii=False, indent=1))

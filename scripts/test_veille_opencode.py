@@ -15,10 +15,10 @@ def corps(rolling=10, weekly=20, monthly=30, statut="ok"):
 
 class VeilleOpenCodeTest(unittest.TestCase):
     def test_niveau_sous_les_seuils(self):
-        self.assertEqual(veille.niveau(veille.analyser(corps(29, 29, 29))), 0)
+        self.assertEqual(veille.niveau(veille.analyser(corps(79, 49, 49))), 0)
 
     def test_niveau_seuil_par_fenetre(self):
-        for valeurs in ((30, 0, 0), (0, 30, 0), (0, 0, 30)):
+        for valeurs in ((80, 0, 0), (0, 50, 0), (0, 0, 50)):
             self.assertEqual(veille.niveau(veille.analyser(corps(*valeurs))), 1)
 
     def test_niveau_bloque(self):

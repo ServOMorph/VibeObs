@@ -1,0 +1,16 @@
+{"modele": "gpt-6-luna", "tache": "t1_fonction", "type": "code court", "tests_reussis": 5, "tests_total": 5, "secondes": 41.5, "tokens": null}
+{"modele": "gpt-6-luna", "tache": "t2_bug", "type": "correction de bug", "tests_reussis": 4, "tests_total": 4, "secondes": 44.3, "tokens": 8977}
+{"modele": "gpt-6-luna", "tache": "t3_refactor", "type": "refactorisation", "tests_reussis": 5, "tests_total": 5, "secondes": 35.4, "tokens": 8507}
+{"modele": "gpt-6-luna", "tache": "t4_parsing", "type": "analyse de texte", "tests_reussis": 7, "tests_total": 7, "secondes": 64.2, "tokens": 11901}
+{"modele": "gpt-6.1-terra", "tache": "t1_fonction", "type": "code court", "tests_reussis": 5, "tests_total": 5, "secondes": 42.4, "tokens": 12288}
+{"modele": "gpt-6.1-terra", "tache": "t2_bug", "type": "correction de bug", "tests_reussis": 4, "tests_total": 4, "secondes": 41.1, "tokens": 7935}
+{"modele": "gpt-6.1-terra", "tache": "t3_refactor", "type": "refactorisation", "tests_reussis": 5, "tests_total": 5, "secondes": 39.1, "tokens": 7917}
+{"modele": "gpt-6.1-terra", "tache": "t4_parsing", "type": "analyse de texte", "tests_reussis": 7, "tests_total": 7, "secondes": 49.0, "tokens": 8394}
+{"modele": "gpt-6.2-sol", "tache": "t1_fonction", "type": "code court", "tests_reussis": 5, "tests_total": 5, "secondes": 46.2, "tokens": 18136}
+{"modele": "gpt-6.2-sol", "tache": "t2_bug", "type": "correction de bug", "tests_reussis": 4, "tests_total": 4, "secondes": 34.1, "tokens": 6720}
+{"modele": "gpt-6.2-sol", "tache": "t3_refactor", "type": "refactorisation", "tests_reussis": 5, "tests_total": 5, "secondes": 47.3, "tokens": 24109}
+{"modele": "gpt-6.2-sol", "tache": "t4_parsing", "type": "analyse de texte", "tests_reussis": 7, "tests_total": 7, "secondes": 75.1, "tokens": 24472}
+{"modele": "gpt-6.2-astra", "tache": "t1_fonction", "type": "code court", "tests_reussis": 5, "tests_total": 5, "secondes": 35.3, "tokens": 6602}
+{"modele": "gpt-6.2-astra", "tache": "t2_bug", "type": "correction de bug", "tests_reussis": 4, "tests_total": 4, "secondes": 38.5, "tokens": 6508}
+{"modele": "gpt-6.2-astra", "tache": "t3_refactor", "type": "refactorisation", "tests_reussis": 5, "tests_total": 5, "secondes": 51.7, "tokens": 9585}
+{"modele": "gpt-6.2-astra", "tache": "t4_parsing", "type": "analyse de texte", "tests_reussis": 7, "tests_total": 7, "secondes": 59.9, "tokens": 9984}
