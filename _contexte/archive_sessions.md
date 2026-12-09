@@ -2143,3 +2143,29 @@ Définir l'ouverture des futures sessions (fin de la phase 1 de `roadmap_nuit_ch
 
 ## Question bloquante pour la session suivante
 Aucune
+
+---
+
+# Session du 2026-12-08 (travail du 06/12 au soir au 08/12)
+
+## Décisions prises
+- `/nuit` refondu : Atlas orchestre et détient les données ; VibeObs contrôle la conformité sans les lire (cas 9) ; une commande par rôle ; pas de commit de nuit sauf demande dans la mission.
+- Seuils OpenCode : alerte à 80 % sur 5 h, 50 % semaine et mois.
+- Pilotage de la session OpenCode de VertIA (cas 10) terminé : passé à la session Claude VertIA_v3.
+- Antigravity : une revue de code hebdomadaire au `/start`, pas de délégation.
+
+## Livrables produits ou modifiés
+- Commit `71323b9` : veille Antigravity, seuils OpenCode, `/nuit`, `templates/nuit/`.
+- `run_ui.py` sécurisé (hôte, origine, taille), `scripts/revue_agy.py`, tests (31 OK), `on_start.md`.
+- Nuit du 07/12 : rapport rendu (`_contexte/nuit/2026-12-07_rapport.md`).
+
+## Hypothèses validées / invalidées
+- VALIDE : `agy -p` utilisable sans écran, quota lisible ; sa revue de `run_ui.py` a révélé une faille locale réelle.
+- INVALIDE : code d'agy fiable parce que testé -> son script de délégation passe ses tests et plante (délai sans unité).
+- EN ATTENTE : première revue réelle par `revue_agy.py` (après le 15/12 18:46) ; essais au téléphone.
+
+## Prochaine étape exacte
+Valider les `/nuit` par rôle chez Atlas, Orga, Roberto et VertIA_v3 (roadmap phase 6), et essayer les boutons de l'interface au téléphone.
+
+## Question bloquante pour la session suivante
+Faut-il pousser les commits non publiés sur le dépôt public ?

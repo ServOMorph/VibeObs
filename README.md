@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v8.8. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
+État actuel : v8.9. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -158,7 +158,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v8.8** (2026-12-08) : veille du quota Antigravity et revue hebdomadaire, interface sécurisée, `/nuit` par rôle.
+Kit **v8.9** (2026-12-09) : retex de la création de l'agent `compta` ; dépôt poussé.
 
 ## Vérifier le lanceur Ollama
 

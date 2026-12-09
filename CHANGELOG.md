@@ -3,6 +3,11 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.9 — 2026-12-09
+
+### Modifié
+- `base_connaissances/ameliorations_create_agent.md` : retex de la création de l'agent `compta` (`SérénIATech_dev`).
+
 ## v8.8 — 2026-12-08
 
 ### Ajouté

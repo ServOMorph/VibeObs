@@ -9,7 +9,7 @@
 - Revue hebdomadaire par Antigravity au `/start` : l'appel réel n'est pas essayé (quota épuisé le 08/12, retour le 15/12 18:46) ; carte Antigravity et boutons de l'interface sécurisée à contrôler à l'écran.
   - fait quand: un premier rapport de `revue_agy.py` est lu et trié, et les deux sections de `tests_manuels.md` du 08/12 sont validées.
   - réf: `scripts/revue_agy.py` ; `_contexte/on_start.md` étape 6 ; `tests_manuels.md`.
-- Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`.
+- Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`. 09/12 : garde non relancée après des alertes hors périmètre (cv, `signals.md`, `fin_presta.md`, images WhatsApp), origine à confirmer par l'utilisateur.
   - fait quand: les cas de `tests_manuels.md` (garde) sont exercés et la relance de la garde est automatique ou écartée.
   - réf: `scripts/garde_automatisation.py` ; `tests_manuels.md` ; `C:\Users\raph6\Documents\SerenIATech\SérénIATech_dev\AUTOMATISATION\agent_role.md`.
 - Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
@@ -61,8 +61,8 @@
 - Registre des prises de contrôle : les titres des six cas ne portent pas sur le pilotage des quotas (consignes, arrêts et reprises, lancement de sessions) ; trancher aussi la lecture, le 28/11, des historiques de trois sessions sans nouvel accord.
   - fait quand: un cas est ajouté ou refusé par l'utilisateur et la lecture des historiques est tranchée.
   - réf: `DOCUMENTATION/30_decisions/prises_de_controle.md`.
-- Dépôt GitHub public : commits locaux non poussés (06/12 et 08/12) ; des fichiers déjà publiés citent des adresses ou comptes personnels.
-  - fait quand: l'utilisateur décide de pousser ou non, et de retirer ou de laisser ces adresses.
+- Dépôt GitHub public : commits du 06/12 et du 08/12 poussés le 09/12 ; des fichiers déjà publiés citent des adresses ou comptes personnels.
+  - fait quand: l'utilisateur décide de retirer ou de laisser ces adresses.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
 Backlog : 12 entrées (finding 1, amélioration 6, piste 4, telephone 1) — `_contexte/backlog.md`
 
@@ -78,7 +78,7 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- 08/12 (daté) : commits non poussés. Tâches de fond liées à la session : veille des quotas, garde AUTOMATISATION, attente du relais téléphone.
+- 09/12 (daté) : dépôt à jour avec `origin/main` (`92a3de9`). Tâches de fond liées à la session : veille des quotas, garde AUTOMATISATION, attente du relais téléphone.
 - Passerelle sur 5000 (`D:/ServOMorph/Roberto/PASSERELLE/`), interface VibeObs sur 5101.
 - Promesse à VertIA_v3 : la prévenir si OpenCode passe à SEUIL ou BLOQUE, ou Codex à SEUIL ou ECHEC répété. OpenCode : blocage manuel en place, levée par l'utilisateur seul.
 - `scripts/maj_tableau_de_bord.py` : non suivi, auteur non identifié, laissé hors commit.
@@ -86,26 +86,25 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 
 ## Dernière session
 
-# Session du 2026-12-08 (travail du 06/12 au soir au 08/12)
+# Session du 2026-12-09
 
 ## Décisions prises
-- `/nuit` refondu : Atlas orchestre et détient les données ; VibeObs contrôle la conformité sans les lire (cas 9) ; une commande par rôle ; pas de commit de nuit sauf demande dans la mission.
-- Seuils OpenCode : alerte à 80 % sur 5 h, 50 % semaine et mois.
-- Pilotage de la session OpenCode de VertIA (cas 10) terminé : passé à la session Claude VertIA_v3.
-- Antigravity : une revue de code hebdomadaire au `/start`, pas de délégation.
+- Commits du 06/12 et du 08/12 poussés sur le dépôt public après un contrôle par motifs (e-mails, clés, jetons), pas une relecture intégrale ; `DEPLOYMENTS.md` sauvegardé sur Drive.
+- Agent `compta` créé dans `SérénIATech_dev` : écrit dans `COMPTA/`, lit `Administratif/Comptabilité` et `Impots` en lecture seule, prépare les déclarations URSSAF sans jamais les soumettre.
+- Relais téléphone suivi par horodatage et non par nombre de lignes (fausse alerte corrigée).
+- Garde AUTOMATISATION non relancée après le dernier lot d'alertes.
 
 ## Livrables produits ou modifiés
-- Commit `71323b9` : veille Antigravity, seuils OpenCode, `/nuit`, `templates/nuit/`.
-- `run_ui.py` sécurisé (hôte, origine, taille), `scripts/revue_agy.py`, tests (31 OK), `on_start.md`.
-- Nuit du 07/12 : rapport rendu (`_contexte/nuit/2026-12-07_rapport.md`).
+- `SérénIATech_dev/COMPTA/` (charte, `_contexte/`) et ligne `compta` de son `zones.md` : créés, non commités dans ce projet.
+- `base_connaissances/ameliorations_create_agent.md` : retex de la création ; `AGENTS_REGISTRY.md` (local, hors git) : ligne ajoutée.
 
 ## Hypothèses validées / invalidées
-- VALIDE : `agy -p` utilisable sans écran, quota lisible ; sa revue de `run_ui.py` a révélé une faille locale réelle.
-- INVALIDE : code d'agy fiable parce que testé -> son script de délégation passe ses tests et plante (délai sans unité).
-- EN ATTENTE : première revue réelle par `revue_agy.py` (après le 15/12 18:46) ; essais au téléphone.
+- VALIDE : relais par horodatage, aucun message neuf depuis le 06/12.
+- INVALIDE : relais par nombre de lignes -> pivot vers l'horodatage.
+- EN ATTENTE : origine des modifications hors périmètre du 09/12 (`cv_general`, deux `signals.md`, `fin_presta.md`, quatre images WhatsApp) ; aucune n'a été lue.
 
 ## Prochaine étape exacte
-Valider les `/nuit` par rôle chez Atlas, Orga, Roberto et VertIA_v3 (roadmap phase 6), et essayer les boutons de l'interface au téléphone.
+Lancer `/start compta` dans `SérénIATech_dev` et cadrer le régime URSSAF ; en parallèle, valider les `/nuit` par rôle (roadmap phase 6).
 
 ## Question bloquante pour la session suivante
-Faut-il pousser les commits non publiés sur le dépôt public ?
+Les modifications hors périmètre signalées par la garde le 09/12 sont-elles de ton fait ?

@@ -539,3 +539,6 @@ Deuxième agent créé dans le kit (parent kit). Bien fonctionné : préflight (
 
 ## 2026-12-06 — agent automatisation (SérénIATech_dev)
 Bien fonctionné : préflight (start.md charge la charte, mode création, dossier absent), une seule question de collecte (périmètre d'écriture). Clarifications manuelles : zones.md de la cible utilise des chemins relatifs, ligne ajoutée dans ce style ; zone racine sans ligne dans zones.md, parent pris dans agent_role.md racine (orchestrateur) ; section Données sensibles du CLAUDE.md contient des chemins absolus, recopiés sous forme relative.
+
+## 2026-12-09 — agent compta (SérénIATech_dev)
+Bien fonctionné : préflight (start.md charge la charte, mode création, dossier absent), une seule question de collecte (périmètre). Clarifications manuelles : zones.md cible en chemins relatifs, ligne ajoutée dans ce style ; zone parente prise dans agent_role.md racine (orchestrateur) ; données sensibles recopiées du CLAUDE.md cible ; garde-fous propres au domaine (pas de soumission, pas de chiffre inventé) ajoutés à la charte hors template.
