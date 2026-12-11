@@ -206,6 +206,14 @@ def veille() -> None:
     base = None
     echecs = {}
     while not VERROU.exists():
+        try:
+            _, _, bloquee = veille_limite.charger_regles()
+        except veille_limite.ReglesInvalides as erreur:
+            print(f"ARRETER : regles illisibles ({erreur})", flush=True)
+            return
+        if bloquee:
+            print("VEILLE ARRETEE : veille_bloquee dans les regles", flush=True)
+            return
         etat = releve()
         niveaux = {n: s["niveau"] for n, s in etat["services"].items()}
         for nom, niveau in niveaux.items():
