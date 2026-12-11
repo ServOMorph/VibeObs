@@ -5,6 +5,7 @@ Lecture seule : GET / et GET /api/quotas. Ecoute 127.0.0.1 uniquement (le tunnel
 Les donnees viennent de ~/.codex/quotas_etat.json, ecrit par scripts/releve_quotas.py (veille de VibeObs).
 """
 
+import argparse
 import json
 import re
 import sys
@@ -146,7 +147,7 @@ def nuit() -> dict:
         valeurs = [r[cle] for r in releves if r.get(cle) is not None]
         quotas[cle.split("_")[0]] = ({"debut": valeurs[0], "fin": valeurs[-1], "pic": max(valeurs)} if valeurs else None)
     garde = lignes_garde(debut)
-    demandes = lire_jsonl(DEMANDES_CORRECTION)
+    demandes = lire_jsonl(LANCEMENT.parent / "demandes_correction.jsonl")
     traitees = {d.get("alerte_date") for d in demandes if d.get("categorie") not in ("amelioration", "nuit") and d.get("statut") != "en_attente"}
     en_attente = {d.get("alerte_date") for d in demandes if d.get("categorie") not in ("amelioration", "nuit") and d.get("statut") == "en_attente"}
     for g in garde:
@@ -155,7 +156,7 @@ def nuit() -> dict:
     garde = [g for g in garde if g["date"] not in traitees]
     notes = [n for n in lire_jsonl(NUIT_NOTES) if instant(n["date"]) >= debut]
     try:
-        synthese = json.loads((RACINE / "_contexte" / "nuit" / "synthese.json").read_text(encoding="utf-8"))
+        synthese = json.loads((LANCEMENT.parent / "synthese.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         synthese = None
     try:
@@ -356,9 +357,26 @@ class Gestionnaire(BaseHTTPRequestHandler):
         pass
 
 
+def configurer_racine(racine: Path) -> None:
+    global ROADMAP, FILE_DELEGATIONS, DETECTEUR, STOP_VEILLE
+    global NUIT_NOTES, JOURNAL_SESSION, LANCEMENT
+    racine = racine.resolve()
+    ROADMAP = racine / "roadmap_dynamique.md"
+    FILE_DELEGATIONS = racine / "_codex" / "file"
+    DETECTEUR = racine / "_codex" / "runs" / "detecteur_securite.json"
+    STOP_VEILLE = racine / "scripts" / "STOP_VEILLE"
+    NUIT_NOTES = racine / "_contexte" / "nuit" / "notes.jsonl"
+    JOURNAL_SESSION = racine / "_contexte" / "journal_session.md"
+    LANCEMENT = racine / "_contexte" / "nuit" / "lancement.json"
+
+
 def main() -> None:
-    port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 5000
-    ThreadingHTTPServer(("127.0.0.1", port), Gestionnaire).serve_forever()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=5000)
+    parser.add_argument("--racine", type=Path, default=RACINE)
+    args = parser.parse_args()
+    configurer_racine(args.racine)
+    ThreadingHTTPServer(("127.0.0.1", args.port), Gestionnaire).serve_forever()
 
 
 if __name__ == "__main__":

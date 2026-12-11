@@ -61,3 +61,52 @@ def test_routes(serveur, route, cle):
     assert reponse.status == 403
     reponse.read()
     connexion.close()
+
+
+def test_option_racine(tmp_path):
+    import socket
+    import subprocess
+    import sys
+    import time
+
+    (tmp_path / 'roadmap_dynamique.md').write_text('## En cours\n- **Depuis la racine**\n', encoding='utf-8')
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', 0))
+        port = sock.getsockname()[1]
+    processus = subprocess.Popen([sys.executable, str(run_ui.RACINE / 'run_ui.py'), '--racine', str(tmp_path), '--port', str(port)])
+    try:
+        for _ in range(100):
+            try:
+                connexion = HTTPConnection('127.0.0.1', port, timeout=1)
+                connexion.request('GET', '/api/roadmap')
+                reponse = connexion.getresponse()
+                assert json.loads(reponse.read())['En cours'][0]['titre'] == 'Depuis la racine'
+                connexion.close()
+                break
+            except OSError:
+                time.sleep(0.05)
+        else:
+            pytest.fail('Serveur non d?marr?')
+    finally:
+        processus.terminate()
+        processus.wait(timeout=5)
+
+
+def test_titre_exclut_services_bloques():
+    import shutil
+    import subprocess
+
+    node = shutil.which('node')
+    if not node:
+        pytest.skip('Node.js indisponible')
+    page = (run_ui.RACINE / 'ui' / 'index.html').read_text(encoding='utf-8')
+    fonction = page.split('function mesuresActives(q)', 1)[1].split('\nfunction niveau', 1)[0]
+    script = "const mesuresActives = function(q)" + fonction + "\n" + """
+const q={services:[
+  {nom:'agy',niveau:'BLOQUE',fenetres:[{pourcent:100,ignoree:false}]},
+  {nom:'claude',niveau:'NORMAL',fenetres:[{pourcent:99,ignoree:true},{pourcent:14,ignoree:false}]}
+]};
+const m=mesuresActives(q);
+if(m.length!==1 || m[0].service.nom!=='claude' || m[0].f.pourcent!==14) process.exit(1);
+"""
+    subprocess.run([node, '-e', script], check=True)
