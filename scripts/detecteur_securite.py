@@ -140,6 +140,7 @@ def separer_ignores(ecarts, ignores):
 
 
 def main(argv=None):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Détecteur de secrets et fichiers sensibles.")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="racine du dépôt (défaut : racine du dépôt)")
     parser.add_argument("--json", action="store_true", help="sortie JSON")
