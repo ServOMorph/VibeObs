@@ -41,6 +41,41 @@ if ($Model) {
 }
 
 function Get-QuotaCodex {
+    $script:quotaSource = 'inconnu'
+    $racineQuota = if ($Root) { $Root } else { Split-Path -Parent $PSScriptRoot }
+    $scriptQuota = Join-Path $racineQuota 'scripts/releve_quotas.py'
+    if (Test-Path -LiteralPath $scriptQuota -PathType Leaf) {
+        $processus = $null
+        try {
+            $info = New-Object System.Diagnostics.ProcessStartInfo
+            $info.FileName = 'python'
+            $info.Arguments = '"' + $scriptQuota + '" --codex-json'
+            $info.UseShellExecute = $false
+            $info.CreateNoWindow = $true
+            $info.RedirectStandardOutput = $true
+            $info.RedirectStandardError = $true
+            $processus = [System.Diagnostics.Process]::Start($info)
+            $sortie = $processus.StandardOutput.ReadToEndAsync()
+            $erreurs = $processus.StandardError.ReadToEndAsync()
+            if ($processus.WaitForExit(40000)) {
+                if ($processus.ExitCode -eq 0) {
+                    $direct = $sortie.GetAwaiter().GetResult() | ConvertFrom-Json
+                    if ($direct.source -eq 'direct' -and $null -ne $direct.p5h -and $null -ne $direct.p7j -and
+                        $direct.p5h -is [ValueType] -and $direct.p7j -is [ValueType] -and
+                        $direct.p5h -ge 0 -and $direct.p5h -le 100 -and $direct.p7j -ge 0 -and $direct.p7j -le 100) {
+                        $script:quotaSource = 'direct'
+                        return [pscustomobject]@{
+                            releve = [DateTimeOffset]::UtcNow.ToString('o')
+                            primaire = [pscustomobject]@{ used_percent = $direct.p5h; resets_at = $null }
+                            secondaire = [pscustomobject]@{ used_percent = $direct.p7j; resets_at = $null }
+                        }
+                    }
+                }
+            } else {
+                & taskkill /PID $processus.Id /T /F 2>$null | Out-Null
+            }
+        } catch { } finally { if ($processus) { $processus.Dispose() } }
+    }
     $sessions = Join-Path $codexHome 'sessions'
     if (-not (Test-Path -LiteralPath $sessions)) { return $null }
     $fichiers = Get-ChildItem -LiteralPath $sessions -Recurse -Filter 'rollout-*.jsonl' -File -ErrorAction SilentlyContinue |
@@ -67,6 +102,7 @@ function Get-QuotaCodex {
             try { $evenement = $lignes[$i] | ConvertFrom-Json } catch { continue }
             $limites = $evenement.payload.rate_limits
             if (-not $limites -or -not $limites.primary) { continue }
+            $script:quotaSource = 'rollouts'
             return [pscustomobject]@{
                 releve = [string]$evenement.timestamp
                 primaire = $limites.primary
@@ -118,7 +154,7 @@ if ($Statut) {
     Write-Output ("modele={0} seuil_5h={1} seuil_7j={2} attente_verrou_s={3}" -f $politique.modele, $politique.seuil_5h, $politique.seuil_7j, $politique.attente_verrou_s)
     $bloque = Test-Path -LiteralPath $blocage
     Write-Output ("flag_blocage={0}" -f $bloque)
-    Write-Output ("releve={0} p5h={1} p7j={2} verdict_quota={3}" -f $etat.releve, $etat.p5, $etat.p7, $etat.message)
+    Write-Output ("releve={0} p5h={1} p7j={2} verdict_quota={3} source={4}" -f $etat.releve, $etat.p5, $etat.p7, $etat.message, $script:quotaSource)
     if ($bloque) { Write-Output "DELEGATION BLOQUEE par l'utilisateur ($blocage) : ne pas lancer Codex, le flag prime sur le quota." }
     elseif ($etat.ok) { Write-Output 'DELEGATION AUTORISEE : flag absent, quota sous les seuils.' }
     else { Write-Output 'DELEGATION REFUSEE : seuil de quota atteint.' }

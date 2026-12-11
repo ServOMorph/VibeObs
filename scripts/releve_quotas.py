@@ -21,6 +21,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+if "--codex-json" in sys.argv:
+    sys.dont_write_bytecode = True
+
 sys.path.insert(0, str(Path(__file__).parent))
 import veille_limite
 import veille_opencode
@@ -254,4 +257,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if "--codex-json" in sys.argv:
+        try:
+            mesures = lire_codex()
+            print(json.dumps({"p5h": mesures["5h"][0], "p7j": mesures["semaine"][0], "source": "direct"}))
+        except Exception:
+            sys.exit(1)
+        sys.exit(0)
     main()
