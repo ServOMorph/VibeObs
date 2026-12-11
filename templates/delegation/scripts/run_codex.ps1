@@ -26,6 +26,10 @@ $politique = [ordered]@{
     quota_inconnu = 'bloquer'
     modeles_autorises = @()
 }
+$code = 1
+$etat = $null
+$script:quotaSource = 'inconnu'
+try {
 if (Test-Path -LiteralPath $politiqueFile) {
     $lue = Get-Content -LiteralPath $politiqueFile -Raw -Encoding UTF8 | ConvertFrom-Json
     foreach ($cle in @($politique.Keys)) {
@@ -35,7 +39,8 @@ if (Test-Path -LiteralPath $politiqueFile) {
 if ($Model) {
     if (@($politique.modeles_autorises) -notcontains $Model) {
         [Console]::Error.WriteLine("Modele '$Model' absent de modeles_autorises dans $politiqueFile. Ne pas contourner.")
-        exit 4
+        $code = 4
+        exit $code
     }
     $politique.modele = $Model
 }
@@ -163,7 +168,8 @@ if ($Statut) {
 
 if ((Test-Path -LiteralPath $blocage) -and -not $DryRun) {
     [Console]::Error.WriteLine("Delegation a Codex bloquee par l'utilisateur ($blocage). Ne pas contourner : router vers Ollama ou un sous-agent Claude.")
-    exit 3
+    $code = 3
+    exit $code
 }
 
 $verrou = $null
@@ -261,5 +267,31 @@ try {
     }
 } finally {
     if ($verrou) { $verrou.Dispose() }
+}
+} catch {
+    $code = 1
+    throw
+} finally {
+    if ($PSCmdlet.ParameterSetName -eq 'Run' -and -not $DryRun) {
+        try {
+            $racineJournal = if ($Root) { $Root } else { Split-Path -Parent $PSScriptRoot }
+            $projet = Split-Path -Leaf ([IO.Path]::GetFullPath($racineJournal).TrimEnd('\', '/'))
+            $entree = [ordered]@{
+                date = [DateTimeOffset]::Now.ToString('o')
+                projet = $projet
+                nom = $Name
+                modele = if ($Model) { $Model } else { $politique.modele }
+                sandbox = $Sandbox
+                p5h = if ($etat) { $etat.p5 } else { $null }
+                p7j = if ($etat) { $etat.p7 } else { $null }
+                source = $script:quotaSource
+                code = $code
+            }
+            $ligne = ($entree | ConvertTo-Json -Compress) + [Environment]::NewLine
+            [IO.File]::AppendAllText((Join-Path $codexHome 'journal_demandes.jsonl'), $ligne, (New-Object Text.UTF8Encoding $false))
+        } catch {
+            [Console]::Error.WriteLine("Avertissement : ecriture du journal des demandes impossible : $($_.Exception.Message)")
+        }
+    }
 }
 exit $code
