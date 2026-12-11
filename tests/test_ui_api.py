@@ -86,7 +86,7 @@ def test_option_racine(tmp_path):
             except OSError:
                 time.sleep(0.05)
         else:
-            pytest.fail('Serveur non d?marr?')
+            pytest.fail('Serveur non démarré')
     finally:
         processus.terminate()
         processus.wait(timeout=5)
