@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v8.9. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
+État actuel : v8.10. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -125,6 +125,7 @@ VibeObs/
     ├── ollama/                           # template d'usage d'Ollama local : lanceur ollama_call.py et section de consignes pour le CLAUDE.md
     ├── agent_role_TEMPLATE.md            # template de charte pour /create_agent
     ├── roadmap_TEMPLATE.md               # template pour chantiers multi-phases
+    ├── roadmap_dynamique/                # liste de tâches vivante (boîte d'entrée, une tâche en cours, archive), règle « Roadmap dynamique » de CLAUDE.md
     ├── on_start_TEMPLATE.md              # contrat des sections du hook de zone _contexte/on_start.md
     ├── on_close_TEMPLATE.md              # contrat des sections du hook de zone _contexte/on_close.md
     ├── AGENTS.md                         # équivalent CLAUDE.md pour agents non-Claude (Codex, ChatGPT...), sur confirmation
@@ -158,7 +159,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v8.9** (2026-12-09) : retex de la création de l'agent `compta` ; dépôt poussé.
+Kit **v8.10** (2026-12-11) : roadmap dynamique (template, règle de CLAUDE.md, archivage par /close) ; roadmaps en phases de VibeObs migrées.
 
 ## Vérifier le lanceur Ollama
 

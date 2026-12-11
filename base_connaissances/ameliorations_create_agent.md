@@ -542,3 +542,18 @@ Bien fonctionné : préflight (start.md charge la charte, mode création, dossie
 
 ## 2026-12-09 — agent compta (SérénIATech_dev)
 Bien fonctionné : préflight (start.md charge la charte, mode création, dossier absent), une seule question de collecte (périmètre). Clarifications manuelles : zones.md cible en chemins relatifs, ligne ajoutée dans ce style ; zone parente prise dans agent_role.md racine (orchestrateur) ; données sensibles recopiées du CLAUDE.md cible ; garde-fous propres au domaine (pas de soumission, pas de chiffre inventé) ajoutés à la charte hors template.
+
+## 2026-12-11 — agent performance (OrguIA)
+Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack non analysée (projet vide, héritage du parent).
+
+## 2026-12-11 — agent qualite_maintenance (OrguIA)
+Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack non analysée (projet vide, héritage du parent).
+
+## 2026-12-11 — agent securite_production (OrguIA)
+Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack non analysée (projet vide, héritage du parent).
+
+## 2026-12-11 — agent organisation_pilotage (OrguIA)
+Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack non analysée (projet vide, héritage du parent).
+
+## 2026-12-11 — agent design_ui (OrguIA)
+Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack non analysée (projet vide, héritage du parent).

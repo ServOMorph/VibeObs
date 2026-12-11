@@ -52,6 +52,10 @@
   - fait quand: document créé et ligne d'INDEX ajoutée, ou décision explicite de ne pas documenter.
   - réf: `roadmap_gestion_limites.md` ; `pilotage.md`
 
+- [P2|ouvert|source=kit] Documenter la roadmap dynamique (v8.10, validée par l'utilisateur le 2026-12-11) : section « Roadmap » de `20_guides/sessions_start_close.md` (l.55) et de `10_concepts/protocole_vibecoding.md` (l.48), entrée « Roadmap » de `10_concepts/glossaire.md` (l.22) ; mentionner `roadmap_dynamique.md`, statuts tenus en séance, archive `_docs/archives/roadmap_dynamique_fait.md`.
+  - fait quand: les trois documents décrivent la roadmap dynamique, date de MAJ d'`INDEX.md` à jour.
+  - réf: `.claude/CLAUDE.md` (section Roadmap, « Roadmap dynamique ») ; `templates/roadmap_dynamique/README.md`
+
 ## Dernière session (2026-11-22)
 <!-- Écrasé intégralement par /close. Synthèse < 25 lignes. -->
 # Session du 2026-11-22

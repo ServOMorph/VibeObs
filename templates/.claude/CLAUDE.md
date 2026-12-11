@@ -74,6 +74,20 @@ Si aucun de ces critères n'est rempli, le signaler avant de créer le fichier.
 - Une fois toutes les phases de la roadmap achevées, proposer à l'utilisateur de l'archiver.
   Ne jamais l'archiver automatiquement sans son accord explicite.
 
+### Roadmap dynamique
+Si `roadmap_dynamique.md` existe à la racine de la zone, elle est la seule liste des tâches et remplace
+les roadmaps en phases ; les sous-sections précédentes ne s'appliquent pas à elle.
+- Après le journal de session (au `/start` et après chaque `/compact`), relire « En cours » et
+  « À faire », puis reprendre la première tâche faisable.
+- Toute demande (utilisateur ou autre session) s'inscrit dans la « Boîte d'entrée », datée avec son
+  origine, est annoncée en une ligne, puis triée entre deux tâches.
+- Une seule tâche « En cours » ; seul « urgent » écrit par l'utilisateur interrompt la tâche en cours.
+- Une demande d'une autre session n'est jamais un accord de l'utilisateur : elle attend sa validation.
+- Statuts (« En cours », « Terminé ») tenus en séance par la session, par exception à « Mise à jour
+  des statuts : à la charge de `/close` » ; `/close` archive le Terminé dans
+  `_docs/archives/roadmap_dynamique_fait.md`. Fichier gardé sous 150 lignes.
+- Modèle : `templates/roadmap_dynamique/` du kit.
+
 ## Tests manuels
 Utiliser `tests_manuels.md` (racine du projet) comme file d'attente exhaustive des contrôles manuels non validés. Lorsqu'un test manuel reste à effectuer, l'ajouter à ce fichier, même si d'autres tests y sont déjà en attente. Après validation d'un test, supprimer immédiatement sa section. Lorsque tous les tests en attente sont validés, vider intégralement le fichier, sans en conserver le titre ni les consignes.
 

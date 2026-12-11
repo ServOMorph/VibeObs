@@ -3,6 +3,16 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.10 — 2026-12-11
+
+### Ajouté
+- `templates/roadmap_dynamique/` : roadmap dynamique (modèle issu de VertIA_v3) — liste vivante, boîte d'entrée, archive des tâches finies, textes à brancher.
+- `CLAUDE.md` (section Roadmap) : sous-section « Roadmap dynamique », appliquée si `roadmap_dynamique.md` existe ; statuts tenus en séance.
+
+### Modifié
+- `close.md` (étape 6) : archivage du Terminé de `roadmap_dynamique.md` vers `_docs/archives/roadmap_dynamique_fait.md`.
+- VibeObs : 6 roadmaps en phases migrées dans `roadmap_dynamique.md`, archivées dans `_docs/archives/`.
+
 ## v8.9 — 2026-12-09
 
 ### Modifié

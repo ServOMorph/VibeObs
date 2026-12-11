@@ -151,6 +151,11 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
 6. Si une `roadmap*.md` existe dans `<dossier>` : vérifier qu'elle reflète fidèlement l'état après
    session (statuts des tâches et phases). Mettre à jour si périmée.
    Invariant : ce que lira le prochain `/start` doit être vrai.
+   Si `roadmap_dynamique.md` existe : déplacer les tâches de « Terminé » vers
+   `_docs/archives/roadmap_dynamique_fait.md` (créé au besoin), une ligne
+   `AAAA-MM-JJ · tâche · critère atteint · réf` par tâche ; retirer la tâche close de « En cours » ;
+   ne pas réécrire les entrées non triées de la Boîte d'entrée ; vérifier que le fichier reste sous
+   150 lignes.
 
 6-bis. **Registre des artifacts.** Pour chaque artifact claude.ai créé ou modifié pendant la session et
    absent de `<dossier>/_contexte/artifacts.md` : demander à l'utilisateur s'il veut le conserver (une

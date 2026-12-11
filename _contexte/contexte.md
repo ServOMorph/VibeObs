@@ -17,9 +17,9 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-12-09 : kit v8.9 ; dépôt à jour avec `origin/main` ; quotas Claude, Codex, OpenCode et Antigravity suivis.
+- 2026-12-11 : kit v8.10 ; quotas Claude, Codex, OpenCode et Antigravity suivis.
 - VibeObs contrôle la nuit sans lire les données et surveille l'agent `automatisation` de `SérénIATech_dev` (garde à relancer).
-- Roadmap en cours : `roadmap_nuit_chaine.md` phase 6 (commandes `/nuit` par rôle).
+- Roadmap : `roadmap_dynamique.md` seule liste des tâches (en cours : diffusion de la règle à VertIA_v3 et Atlas ; puis `/nuit` par rôle).
 - Agent `compta` créé dans `SérénIATech_dev` (suivi comptable, URSSAF), à démarrer par `/start compta`.
 - En attente : validation des `/nuit` par session, première revue Antigravity, travaux 2 à 4, `/update` des projets restants.
 
@@ -36,3 +36,4 @@ _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisi
 - 2026-12-07 : nuit refondue : Atlas orchestre et détient mission et données ; VibeObs contrôle la conformité sans les lire ; une commande `/nuit` par rôle ; aucune session ne doit pouvoir prendre le contrôle de toutes.
 - 2026-12-08 : Antigravity limité à une revue de code hebdomadaire (quota hebdomadaire épuisé en 43 petites tâches), sans délégation ; alertes à 50 % (Antigravity) et 80 / 50 / 50 % (OpenCode).
 - 2026-12-09 : agent `compta` créé dans `SérénIATech_dev` (écrit `COMPTA/`, lit `Administratif/Comptabilité` et `Impots`) ; il prépare les déclarations URSSAF, l'utilisateur les soumet.
+- 2026-12-11 : roadmap dynamique du kit (règle de `CLAUDE.md`, statuts tenus en séance, archive par `/close`) ; VibeObs migre ses 6 roadmaps ; diffusion à VertIA_v3 et Atlas via leurs sessions ; panneau Quotas IA au tableau de bord, arrêt de VertIA_v3 seule à 95 % de la semaine Claude.
