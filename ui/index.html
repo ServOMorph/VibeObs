@@ -40,10 +40,12 @@ h2{font-size:17px;margin:20px 0 8px}
 .histo b{color:var(--texte)}
 #synthese h2{margin:0 0 6px}
 #synthese ul{margin:6px 0 0;padding-left:20px}
+
+.tableau{max-width:640px;margin:auto;padding:12px}.entete{display:flex;align-items:center;justify-content:space-between}.entete h1{font-size:20px}.global{border-left:5px solid #e5aa37;background:#252824;padding:9px 12px;margin:8px 0;border-radius:8px;font-size:14px}.global.ok{border-color:#5acb87}.global.danger{border-color:#ff7069}.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tuile{background:#242824;border:1px solid #515a50;border-radius:10px;overflow:hidden}.tuile summary{cursor:pointer;list-style:none;padding:9px;min-height:62px}.tuile summary::-webkit-details-marker{display:none}.tuile summary:focus-visible{outline:2px solid #fff;outline-offset:-3px}.tuile strong{display:block;font-size:16px;line-height:1.2;overflow-wrap:anywhere}.tuile small{color:#c8cec7;font-size:12px}.tuile[open]{grid-column:1/-1}.detail{padding:0 10px 10px;font-size:14px;overflow-wrap:anywhere}.detail details{border-top:1px solid #515a50;padding:7px 0}.detail details summary{min-height:0;padding:0}.detail pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#c8cec7}.detail p{margin:6px 0}.detail a{color:#a7e5b9}.ancien{max-width:640px;margin:auto;padding:0 12px}.ancien>summary{cursor:pointer;color:#c8cec7;font-size:13px;padding:8px}.ancien main{padding-top:0}@media(max-height:700px){.tableau{padding:8px}.tuile summary{min-height:54px;padding:7px}.global{margin:5px 0;padding:6px 10px}.ancien>summary{padding:4px}}
 </style>
 </head>
 <body>
-<main>
+<div class="tableau"><div class="entete"><h1>VibeObs</h1><small id="actualisation">Chargement</small></div><div id="global" class="global">Lecture des donn?es en cours.</div><div class="grille" id="tableau"></div></div><details class="ancien"><summary>Vue d?taill?e existante et actions de nuit</summary><main>
 <div id="fil"></div>
 <div id="synthese"></div>
 <h1>Quotas</h1>
@@ -52,7 +54,7 @@ h2{font-size:17px;margin:20px 0 8px}
 <div id="services"></div>
 <h2>Changements de rythme</h2>
 <div id="historique"></div>
-</main>
+</main></details>
 <script>
 const NOMS = {claude: 'Claude', codex: 'Codex', opencode: 'OpenCode', agy: 'Antigravity'};
 function etat(pourcent, seuils, ignoree) {
@@ -263,9 +265,43 @@ async function chargerSynthese() {
 }
 chargerSynthese();
 chargerFil();
-setInterval(chargerFil, 30000);
+setInterval(chargerFil, 60000);
 charger();
-setInterval(charger, 30000);
+setInterval(charger, 60000);
 </script>
-</body>
+<script>
+const nomsTableau = {quotas:'Quotas',roadmap:'Roadmap',delegations:'D?l?gations',verrous:'Verrous',securite:'S?curit?',nuit:'Nuit',alertes:'Alertes'};
+const conteneurTableau = document.getElementById('tableau');
+for (const [id, nom] of Object.entries(nomsTableau)) {
+  const panneau = document.createElement('details'); panneau.className='tuile'; panneau.id='p-'+id;
+  const titre = document.createElement('summary'); const valeur = document.createElement('strong'); valeur.textContent='?'; const libelle=document.createElement('small'); libelle.textContent=nom; titre.append(valeur,libelle);
+  const contenu=document.createElement('div'); contenu.className='detail'; panneau.append(titre,contenu); conteneurTableau.append(panneau);
+}
+function brut(parent, titre, donnee) {
+  const d=document.createElement('details'), s=document.createElement('summary'), p=document.createElement('pre'); s.textContent=titre; p.textContent=typeof donnee==='string'?donnee:JSON.stringify(donnee,null,2); d.append(s,p); parent.append(d);
+}
+function ligne(parent, texte) { const p=document.createElement('p'); p.textContent=texte; parent.append(p); }
+function lien(parent, url, texte) { const a=document.createElement('a'); a.href=url; a.textContent=texte; parent.append(a); }
+function panneau(id, valeur, construire) {
+  const p=document.getElementById('p-'+id); p.querySelector('strong').textContent=valeur;
+  const c=p.querySelector('.detail'); const ouverts=[...c.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0); c.replaceChildren(); construire(c); [...c.querySelectorAll('details')].forEach((d,i)=>d.open=ouverts.includes(i));
+}
+async function actualiserTableau() {
+  const noms=['quotas','roadmap','delegations','verrous','securite','nuit','chronologie'];
+  const reponses=await Promise.all(noms.map(async n=>{try {const r=await fetch('api/'+n,{cache:'no-store'}); const d=await r.json(); if(!r.ok) throw Error(d.erreur || r.status); return d;} catch(e){return {erreur:String(e.message)};}}));
+  const [q,r,d,v,s,n,ch]=reponses;
+  panneau('quotas', q.erreur?'Indisponible':(q.perime?'P?rim?s':q.services.length+' services'), c=>{if(q.erreur)return ligne(c,q.erreur); for(const x of q.services) brut(c,(NOMS[x.nom]||x.nom)+' : '+x.rythme,x); brut(c,'Historique',q.historique);});
+  panneau('roadmap',r.erreur?'Indisponible':((r['En cours'][0]||{}).titre||'Aucune t?che')+' ? '+r['En attente de moi'].length+' en attente de moi',c=>{if(r.erreur)return ligne(c,r.erreur); for(const [section,items] of Object.entries(r)){ligne(c,section+' ('+items.length+')'); for(const x of items) brut(c,x.titre+(x.texte?' ? '+x.texte:''),x.brut);}});
+  panneau('delegations',d.erreur?'Indisponible':d.en_file.length+' en file ? '+d.en_cours.length+' en cours',c=>{if(d.erreur)return ligne(c,d.erreur); for(const [k,label] of [['en_file','En file'],['en_cours','En cours'],['resultats','Derniers r?sultats'],['journal','Journal']]) {ligne(c,label+' ('+d[k].length+')'); for(const x of d[k]) brut(c,typeof x==='string'?x:(x.nom+(k==='resultats'?' ? '+(x.executant??'?')+' ? code '+(x.code??'?')+' ? '+(x.duree??'?'):'')),x);}});
+  panneau('verrous',v.erreur?'Indisponible':Object.values(v).filter(Boolean).length+' actifs',c=>{if(v.erreur)return ligne(c,v.erreur); for(const [k,x] of Object.entries(v)) brut(c,k+' : '+(x?'actif':'inactif'),{[k]:x});});
+  panneau('securite',s.erreur?'Indisponible':(s.date?'Dernier d?tecteur':'Sans relev?'),c=>{if(s.erreur)return ligne(c,s.erreur); ligne(c,s.date?'Relev? : '+s.date:'Aucun relev? disponible.'); if(s.contenu!==null) brut(c,'Donn?es du d?tecteur',s.contenu);});
+  panneau('nuit',n.erreur?'Indisponible':(n.actif?'En cours':'Inactive'),c=>{if(n.erreur)return ligne(c,n.erreur); if(n.actif){ligne(c,n.titre||'Nuit en cours'); brut(c,'Donn?es de nuit',n); if(!ch.erreur) brut(c,'Chronologie',ch);} lien(c,'nuit','Compte rendu et actions'); ligne(c,''); lien(c,'chronologie','Chronologie compl?te');});
+  const alertes=n.erreur?[]:[...(n.garde?.critiques||[]),...(n.contextes||[])];
+  panneau('alertes',n.erreur?'Indisponible':alertes.length+' alertes',c=>{if(n.erreur)return ligne(c,n.erreur); if(!alertes.length)ligne(c,'Aucune alerte remont?e.'); for(const a of alertes){brut(c,a.texte||a.projet||'Alerte',a); if(a.categorie){const b=document.createElement('button'); b.textContent=a.demande==='en_attente'?'Demande envoy?e ? VibeObs':'Corriger ce bug'; b.disabled=a.demande==='en_attente'; b.onclick=async()=>{b.disabled=true; try{const x=await fetch('api/correction',{method:'POST',body:JSON.stringify({date:a.date,categorie:a.categorie,texte:a.texte})}); b.textContent=x.ok?'Demande envoy?e ? VibeObs':'?chec : '+x.status; if(!x.ok)b.disabled=false;}catch(e){b.textContent='?chec : '+e.message;b.disabled=false;}}; c.append(b);}}});
+  const g=document.getElementById('global'); const erreurs=reponses.filter(x=>x.erreur).length; const verrous=!v.erreur&&Object.values(v).some(Boolean); const critiques=!n.erreur&&(n.garde?.critiques||[]).length>0; const quotaAlerte=!q.erreur&&q.services.some(x=>x.niveau!=='NORMAL');
+  g.className='global '+(critiques?'danger':(erreurs||verrous||quotaAlerte||q.perime||alertes.length?'':'ok')); g.textContent=critiques?'Attention : des alertes critiques demandent votre attention.':(erreurs?'Certaines donn?es sont indisponibles.':(verrous||quotaAlerte||q.perime||alertes.length?'Des points demandent votre attention.':'Aucun point signal?.'));
+  document.getElementById('actualisation').textContent='Mis ? jour '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+}
+actualiserTableau(); setInterval(actualiserTableau,60000);
+</script></body>
 </html>

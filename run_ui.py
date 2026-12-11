@@ -6,6 +6,7 @@ Les donnees viennent de ~/.codex/quotas_etat.json, ecrit par scripts/releve_quot
 """
 
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -204,6 +205,72 @@ def chronologie() -> dict:
     return {"actif": True, "debut": etat["debut"], "evenements": evenements}
 
 
+
+ROADMAP = RACINE / "roadmap_dynamique.md"
+FILE_DELEGATIONS = RACINE / "_codex" / "file"
+JOURNAL_DEMANDES = Path.home() / ".codex" / "journal_demandes.jsonl"
+BLOCAGE_DELEGATION = Path.home() / ".codex" / "delegation_bloquee.flag"
+STOP_VEILLE = RACINE / "scripts" / "STOP_VEILLE"
+DETECTEUR = RACINE / "_codex" / "runs" / "detecteur_securite.json"
+
+
+def roadmap() -> dict:
+    sections = {nom: [] for nom in ("Bo?te d'entr?e", "En cours", "? faire", "En attente de moi", "Termin?")}
+    courant = None
+    for ligne in ROADMAP.read_text(encoding="utf-8-sig").splitlines():
+        if ligne.startswith("## "):
+            titre = ligne[3:].strip()
+            courant = next((nom for nom in sections if titre == nom or titre.startswith(nom + " (")), None)
+            continue
+        if courant is None:
+            continue
+        item = re.match(r"^\s*(?:[-*]|\d+\.)\s+(.*)", ligne)
+        if item:
+            brut = item.group(1).strip()
+            if brut.startswith("("):
+                continue
+            gras = re.search(r"\*\*(.+?)\*\*", brut)
+            sections[courant].append({"titre": gras.group(1) if gras else brut, "texte": (brut[:gras.start()] + brut[gras.end():]).strip() if gras else "", "brut": ligne})
+        elif ligne.startswith("  ") and sections[courant] and ligne.strip():
+            sections[courant][-1]["texte"] += " " + ligne.strip()
+            sections[courant][-1]["brut"] += "\n" + ligne
+    return sections
+
+
+def delegations() -> dict:
+    en_file = [{"nom": p.name} for p in sorted(FILE_DELEGATIONS.glob("*.md"))]
+    en_cours = [{"nom": p.name} for p in sorted(FILE_DELEGATIONS.glob("*.lance")) if not p.with_suffix(".resultat").exists()]
+    fichiers = list(FILE_DELEGATIONS.glob("*.resultat")) + list((FILE_DELEGATIONS / "archives").glob("*.resultat"))
+    resultats = []
+    for p in sorted(fichiers, key=lambda x: x.stat().st_mtime, reverse=True)[:10]:
+        brut = p.read_text(encoding="utf-8-sig")
+        try:
+            data = json.loads(brut)
+            if not isinstance(data, dict):
+                data = {}
+        except ValueError:
+            data = dict(re.findall(r"(?m)^\s*([\w?_]+)\s*[:=]\s*(.*?)\s*$", brut))
+        resultats.append({"nom": p.name, "executant": data.get("executant", data.get("ex?cutant")), "code": data.get("code", data.get("code_retour")), "duree": data.get("duree", data.get("dur?e")), "brut": brut})
+    try:
+        journal = JOURNAL_DEMANDES.read_text(encoding="utf-8").splitlines()[-20:]
+    except FileNotFoundError:
+        journal = []
+    return {"en_file": en_file, "en_cours": en_cours, "resultats": resultats, "journal": journal}
+
+
+def verrous() -> dict:
+    return {"delegation": BLOCAGE_DELEGATION.exists(), "opencode": BLOCAGE_OPENCODE.exists(), "veille": STOP_VEILLE.exists()}
+
+
+def securite() -> dict:
+    try:
+        contenu = json.loads(DETECTEUR.read_text(encoding="utf-8-sig"))
+        date = datetime.fromtimestamp(DETECTEUR.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+    except FileNotFoundError:
+        return {"contenu": None, "date": None}
+    return {"contenu": contenu, "date": date}
+
+
 class Gestionnaire(BaseHTTPRequestHandler):
     def repondre(self, code: int, type_contenu: str, corps: bytes) -> None:
         self.send_response(code)
@@ -233,6 +300,13 @@ class Gestionnaire(BaseHTTPRequestHandler):
             self.repondre(200, "text/html; charset=utf-8", PAGE_NUIT.read_bytes())
         elif chemin in ("/chronologie", "/chronologie/"):
             self.repondre(200, "text/html; charset=utf-8", PAGE_CHRONO.read_bytes())
+        elif chemin in ("/api/roadmap", "/api/delegations", "/api/verrous", "/api/securite"):
+            try:
+                fonctions = {"/api/roadmap": roadmap, "/api/delegations": delegations, "/api/verrous": verrous, "/api/securite": securite}
+                corps = json.dumps(fonctions[chemin](), ensure_ascii=False).encode("utf-8")
+                self.repondre(200, "application/json; charset=utf-8", corps)
+            except Exception as erreur:
+                self.repondre(503, "application/json; charset=utf-8", json.dumps({"erreur": type(erreur).__name__}).encode("utf-8"))
         elif chemin == "/api/chronologie":
             try:
                 self.repondre(200, "application/json; charset=utf-8", json.dumps(chronologie(), ensure_ascii=False).encode("utf-8"))
