@@ -9,7 +9,7 @@
 - Revue hebdomadaire par Antigravity au `/start` : l'appel réel n'est pas essayé (quota épuisé le 08/12, retour le 15/12 18:46) ; carte Antigravity et boutons de l'interface sécurisée à contrôler à l'écran.
   - fait quand: un premier rapport de `revue_agy.py` est lu et trié, et les deux sections de `tests_manuels.md` du 08/12 sont validées.
   - réf: `scripts/revue_agy.py` ; `_contexte/on_start.md` étape 6 ; `tests_manuels.md`.
-- Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`. 09/12 : garde non relancée après des alertes hors périmètre (cv, `signals.md`, `fin_presta.md`, images WhatsApp), origine à confirmer par l'utilisateur.
+- Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`. 09/12 : alertes hors périmètre (cv, `signals.md`, `fin_presta.md`, images WhatsApp) classées attendues par l'utilisateur ; garde non relancée, à relancer au prochain `/start`.
   - fait quand: les cas de `tests_manuels.md` (garde) sont exercés et la relance de la garde est automatique ou écartée.
   - réf: `scripts/garde_automatisation.py` ; `tests_manuels.md` ; `C:\Users\raph6\Documents\SerenIATech\SérénIATech_dev\AUTOMATISATION\agent_role.md`.
 - Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
@@ -81,30 +81,25 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - 09/12 (daté) : dépôt à jour avec `origin/main` (`92a3de9`). Tâches de fond liées à la session : veille des quotas, garde AUTOMATISATION, attente du relais téléphone.
 - Passerelle sur 5000 (`D:/ServOMorph/Roberto/PASSERELLE/`), interface VibeObs sur 5101.
 - Promesse à VertIA_v3 : la prévenir si OpenCode passe à SEUIL ou BLOQUE, ou Codex à SEUIL ou ECHEC répété. OpenCode : blocage manuel en place, levée par l'utilisateur seul.
+- `opencode.json` (modifié) et `.opencode/` (non suivi) : constatés le 11/12, origine inconnue, laissés hors commit.
 - `scripts/maj_tableau_de_bord.py` : non suivi, auteur non identifié, laissé hors commit.
 - `D:/essai_agy/` : livrables d'Antigravity non repris (revues, tests) ; son changement de `garde_vram.py` retire une exception, à ne pas reprendre sans décision.
 
 ## Dernière session
 
-# Session du 2026-12-09
+# Session du 2026-12-11 (suite du 2026-12-09)
 
 ## Décisions prises
-- Commits du 06/12 et du 08/12 poussés sur le dépôt public après un contrôle par motifs (e-mails, clés, jetons), pas une relecture intégrale ; `DEPLOYMENTS.md` sauvegardé sur Drive.
-- Agent `compta` créé dans `SérénIATech_dev` : écrit dans `COMPTA/`, lit `Administratif/Comptabilité` et `Impots` en lecture seule, prépare les déclarations URSSAF sans jamais les soumettre.
-- Relais téléphone suivi par horodatage et non par nombre de lignes (fausse alerte corrigée).
-- Garde AUTOMATISATION non relancée après le dernier lot d'alertes.
+- Alertes hors périmètre du 09/12 de la garde AUTOMATISATION (cv, deux `signals.md`, `fin_presta.md`, images WhatsApp) classées attendues par l'utilisateur ; garde non relancée.
 
 ## Livrables produits ou modifiés
-- `SérénIATech_dev/COMPTA/` (charte, `_contexte/`) et ligne `compta` de son `zones.md` : créés, non commités dans ce projet.
-- `base_connaissances/ameliorations_create_agent.md` : retex de la création ; `AGENTS_REGISTRY.md` (local, hors git) : ligne ajoutée.
+- `_contexte/signals.md` : action AUTOMATISATION mise à jour.
 
 ## Hypothèses validées / invalidées
-- VALIDE : relais par horodatage, aucun message neuf depuis le 06/12.
-- INVALIDE : relais par nombre de lignes -> pivot vers l'horodatage.
-- EN ATTENTE : origine des modifications hors périmètre du 09/12 (`cv_general`, deux `signals.md`, `fin_presta.md`, quatre images WhatsApp) ; aucune n'a été lue.
+- EN ATTENTE : origine de `opencode.json` modifié et de `.opencode/` non suivi (constatés le 11/12, non lus, hors commit).
 
 ## Prochaine étape exacte
-Lancer `/start compta` dans `SérénIATech_dev` et cadrer le régime URSSAF ; en parallèle, valider les `/nuit` par rôle (roadmap phase 6).
+Relancer la garde au `/start`, lancer `/start compta` dans `SérénIATech_dev`, valider les `/nuit` par rôle (roadmap phase 6).
 
 ## Question bloquante pour la session suivante
-Les modifications hors périmètre signalées par la garde le 09/12 sont-elles de ton fait ?
+Aucune

@@ -2169,3 +2169,28 @@ Valider les `/nuit` par rôle chez Atlas, Orga, Roberto et VertIA_v3 (roadmap ph
 
 ## Question bloquante pour la session suivante
 Faut-il pousser les commits non publiés sur le dépôt public ?
+
+---
+
+# Session du 2026-12-09
+
+## Décisions prises
+- Commits du 06/12 et du 08/12 poussés sur le dépôt public après un contrôle par motifs (e-mails, clés, jetons), pas une relecture intégrale ; `DEPLOYMENTS.md` sauvegardé sur Drive.
+- Agent `compta` créé dans `SérénIATech_dev` : écrit dans `COMPTA/`, lit `Administratif/Comptabilité` et `Impots` en lecture seule, prépare les déclarations URSSAF sans jamais les soumettre.
+- Relais téléphone suivi par horodatage et non par nombre de lignes (fausse alerte corrigée).
+- Garde AUTOMATISATION non relancée après le dernier lot d'alertes.
+
+## Livrables produits ou modifiés
+- `SérénIATech_dev/COMPTA/` (charte, `_contexte/`) et ligne `compta` de son `zones.md` : créés, non commités dans ce projet.
+- `base_connaissances/ameliorations_create_agent.md` : retex de la création ; `AGENTS_REGISTRY.md` (local, hors git) : ligne ajoutée.
+
+## Hypothèses validées / invalidées
+- VALIDE : relais par horodatage, aucun message neuf depuis le 06/12.
+- INVALIDE : relais par nombre de lignes -> pivot vers l'horodatage.
+- EN ATTENTE : origine des modifications hors périmètre du 09/12 (`cv_general`, deux `signals.md`, `fin_presta.md`, quatre images WhatsApp) ; aucune n'a été lue.
+
+## Prochaine étape exacte
+Lancer `/start compta` dans `SérénIATech_dev` et cadrer le régime URSSAF ; en parallèle, valider les `/nuit` par rôle (roadmap phase 6).
+
+## Question bloquante pour la session suivante
+Aucune (alertes du 09/12 classées attendues par l'utilisateur).
