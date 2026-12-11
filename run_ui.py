@@ -5,7 +5,9 @@ Lecture seule : GET / et GET /api/quotas. Ecoute 127.0.0.1 uniquement (le tunnel
 Les donnees viennent de ~/.codex/quotas_etat.json, ecrit par scripts/releve_quotas.py (veille de VibeObs).
 """
 
+import argparse
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -145,7 +147,7 @@ def nuit() -> dict:
         valeurs = [r[cle] for r in releves if r.get(cle) is not None]
         quotas[cle.split("_")[0]] = ({"debut": valeurs[0], "fin": valeurs[-1], "pic": max(valeurs)} if valeurs else None)
     garde = lignes_garde(debut)
-    demandes = lire_jsonl(DEMANDES_CORRECTION)
+    demandes = lire_jsonl(LANCEMENT.parent / "demandes_correction.jsonl")
     traitees = {d.get("alerte_date") for d in demandes if d.get("categorie") not in ("amelioration", "nuit") and d.get("statut") != "en_attente"}
     en_attente = {d.get("alerte_date") for d in demandes if d.get("categorie") not in ("amelioration", "nuit") and d.get("statut") == "en_attente"}
     for g in garde:
@@ -154,7 +156,7 @@ def nuit() -> dict:
     garde = [g for g in garde if g["date"] not in traitees]
     notes = [n for n in lire_jsonl(NUIT_NOTES) if instant(n["date"]) >= debut]
     try:
-        synthese = json.loads((RACINE / "_contexte" / "nuit" / "synthese.json").read_text(encoding="utf-8"))
+        synthese = json.loads((LANCEMENT.parent / "synthese.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         synthese = None
     try:
@@ -204,6 +206,72 @@ def chronologie() -> dict:
     return {"actif": True, "debut": etat["debut"], "evenements": evenements}
 
 
+
+ROADMAP = RACINE / "roadmap_dynamique.md"
+FILE_DELEGATIONS = RACINE / "_codex" / "file"
+JOURNAL_DEMANDES = Path.home() / ".codex" / "journal_demandes.jsonl"
+BLOCAGE_DELEGATION = Path.home() / ".codex" / "delegation_bloquee.flag"
+STOP_VEILLE = RACINE / "scripts" / "STOP_VEILLE"
+DETECTEUR = RACINE / "_codex" / "runs" / "detecteur_securite.json"
+
+
+def roadmap() -> dict:
+    sections = {nom: [] for nom in ("Boîte d'entrée", "En cours", "À faire", "En attente de moi", "Terminé")}
+    courant = None
+    for ligne in ROADMAP.read_text(encoding="utf-8-sig").splitlines():
+        if ligne.startswith("## "):
+            titre = ligne[3:].strip()
+            courant = next((nom for nom in sections if titre == nom or titre.startswith(nom + " (")), None)
+            continue
+        if courant is None:
+            continue
+        item = re.match(r"^\s*(?:[-*]|\d+\.)\s+(.*)", ligne)
+        if item:
+            brut = item.group(1).strip()
+            if brut.startswith("("):
+                continue
+            gras = re.search(r"\*\*(.+?)\*\*", brut)
+            sections[courant].append({"titre": gras.group(1) if gras else brut, "texte": (brut[:gras.start()] + brut[gras.end():]).strip() if gras else "", "brut": ligne})
+        elif ligne.startswith("  ") and sections[courant] and ligne.strip():
+            sections[courant][-1]["texte"] += " " + ligne.strip()
+            sections[courant][-1]["brut"] += "\n" + ligne
+    return sections
+
+
+def delegations() -> dict:
+    en_file = [{"nom": p.name} for p in sorted(FILE_DELEGATIONS.glob("*.md"))]
+    en_cours = [{"nom": p.name} for p in sorted(FILE_DELEGATIONS.glob("*.lance")) if not p.with_suffix(".resultat").exists()]
+    fichiers = list(FILE_DELEGATIONS.glob("*.resultat")) + list((FILE_DELEGATIONS / "archives").glob("*.resultat"))
+    resultats = []
+    for p in sorted(fichiers, key=lambda x: x.stat().st_mtime, reverse=True)[:10]:
+        brut = p.read_text(encoding="utf-8-sig")
+        try:
+            data = json.loads(brut)
+            if not isinstance(data, dict):
+                data = {}
+        except ValueError:
+            data = dict(re.findall(r"(?m)^\s*([\w_]+)\s*[:=]\s*(.*?)\s*$", brut))
+        resultats.append({"nom": p.name, "executant": data.get("executant", data.get("exécutant")), "code": data.get("code", data.get("code_retour")), "duree": data.get("duree", data.get("durée")), "brut": brut})
+    try:
+        journal = JOURNAL_DEMANDES.read_text(encoding="utf-8").splitlines()[-20:]
+    except FileNotFoundError:
+        journal = []
+    return {"en_file": en_file, "en_cours": en_cours, "resultats": resultats, "journal": journal}
+
+
+def verrous() -> dict:
+    return {"delegation": BLOCAGE_DELEGATION.exists(), "opencode": BLOCAGE_OPENCODE.exists(), "veille": STOP_VEILLE.exists()}
+
+
+def securite() -> dict:
+    try:
+        contenu = json.loads(DETECTEUR.read_text(encoding="utf-8-sig"))
+        date = datetime.fromtimestamp(DETECTEUR.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+    except FileNotFoundError:
+        return {"contenu": None, "date": None}
+    return {"contenu": contenu, "date": date}
+
+
 class Gestionnaire(BaseHTTPRequestHandler):
     def repondre(self, code: int, type_contenu: str, corps: bytes) -> None:
         self.send_response(code)
@@ -233,6 +301,13 @@ class Gestionnaire(BaseHTTPRequestHandler):
             self.repondre(200, "text/html; charset=utf-8", PAGE_NUIT.read_bytes())
         elif chemin in ("/chronologie", "/chronologie/"):
             self.repondre(200, "text/html; charset=utf-8", PAGE_CHRONO.read_bytes())
+        elif chemin in ("/api/roadmap", "/api/delegations", "/api/verrous", "/api/securite"):
+            try:
+                fonctions = {"/api/roadmap": roadmap, "/api/delegations": delegations, "/api/verrous": verrous, "/api/securite": securite}
+                corps = json.dumps(fonctions[chemin](), ensure_ascii=False).encode("utf-8")
+                self.repondre(200, "application/json; charset=utf-8", corps)
+            except Exception as erreur:
+                self.repondre(503, "application/json; charset=utf-8", json.dumps({"erreur": type(erreur).__name__}).encode("utf-8"))
         elif chemin == "/api/chronologie":
             try:
                 self.repondre(200, "application/json; charset=utf-8", json.dumps(chronologie(), ensure_ascii=False).encode("utf-8"))
@@ -282,9 +357,26 @@ class Gestionnaire(BaseHTTPRequestHandler):
         pass
 
 
+def configurer_racine(racine: Path) -> None:
+    global ROADMAP, FILE_DELEGATIONS, DETECTEUR, STOP_VEILLE
+    global NUIT_NOTES, JOURNAL_SESSION, LANCEMENT
+    racine = racine.resolve()
+    ROADMAP = racine / "roadmap_dynamique.md"
+    FILE_DELEGATIONS = racine / "_codex" / "file"
+    DETECTEUR = racine / "_codex" / "runs" / "detecteur_securite.json"
+    STOP_VEILLE = racine / "scripts" / "STOP_VEILLE"
+    NUIT_NOTES = racine / "_contexte" / "nuit" / "notes.jsonl"
+    JOURNAL_SESSION = racine / "_contexte" / "journal_session.md"
+    LANCEMENT = racine / "_contexte" / "nuit" / "lancement.json"
+
+
 def main() -> None:
-    port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 5000
-    ThreadingHTTPServer(("127.0.0.1", port), Gestionnaire).serve_forever()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=5000)
+    parser.add_argument("--racine", type=Path, default=RACINE)
+    args = parser.parse_args()
+    configurer_racine(args.racine)
+    ThreadingHTTPServer(("127.0.0.1", args.port), Gestionnaire).serve_forever()
 
 
 if __name__ == "__main__":
