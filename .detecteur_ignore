@@ -1,0 +1,10 @@
+# Exceptions du détecteur : une exception par ligne, motif glob sur le chemin:REGLE.
+
+# Détecteur : définition du motif de clé privée, pas un secret réel.
+scripts/detecteur_securite.py:CONTENU
+
+# Contrôle qualité : exemple documenté du motif de clé privée, pas un secret réel.
+scripts/check_docs.py:CONTENU
+
+# Spécification : exemple documenté du motif de clé privée, pas un secret réel.
+DOCUMENTATION/40_specs/controle_qualite_base.md:CONTENU

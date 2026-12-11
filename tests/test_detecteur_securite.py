@@ -62,3 +62,39 @@ def test_hors_depot(tmp_path):
     dossier = tmp_path / "pasdepot"
     dossier.mkdir()
     assert run(dossier) == 2
+
+
+def test_exception_appliquee(repo, capsys):
+    track(repo, "config.txt", f"token={CLE_FACTICE}\n")
+    (repo / ".detecteur_ignore").write_text("config.txt:CONTENU\n", encoding="utf-8")
+    assert run(repo) == 0
+    sortie = capsys.readouterr().out
+    assert "CONTENU" not in sortie
+    assert "1 ignoré" in sortie
+
+
+def test_exception_glob(repo, capsys):
+    track(repo, "secrets/config.txt", f"token={CLE_FACTICE}\n")
+    (repo / ".detecteur_ignore").write_text("secrets/*.txt:CONTENU\n", encoding="utf-8")
+    assert run(repo) == 0
+    sortie = capsys.readouterr().out
+    assert "CONTENU" not in sortie
+    assert "1 ignoré" in sortie
+
+
+def test_commentaire(repo, capsys):
+    track(repo, "config.txt", f"token={CLE_FACTICE}\n")
+    (repo / ".detecteur_ignore").write_text("# commentaire\n\n", encoding="utf-8")
+    assert run(repo) == 1
+    sortie = capsys.readouterr().out
+    assert "CONTENU" in sortie
+    assert "0 ignoré" in sortie
+
+
+def test_fichier_absent(repo, capsys):
+    track(repo, "config.txt", f"token={CLE_FACTICE}\n")
+    assert not (repo / ".detecteur_ignore").exists()
+    assert run(repo) == 1
+    sortie = capsys.readouterr().out
+    assert "CONTENU" in sortie
+    assert "0 ignoré" in sortie

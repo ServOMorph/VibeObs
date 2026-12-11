@@ -98,6 +98,47 @@ def analyser(root):
     return sorted(uniques.values(), key=lambda item: (item["chemin"], item["ligne"], item["regle"]))
 
 
+def lire_ignores(root):
+    path = root / ".detecteur_ignore"
+    if not path.is_file():
+        return []
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    ignores = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        motif, sep, regle = line.rpartition(":")
+        if not sep:
+            continue
+        motif = motif.strip()
+        regle = regle.strip()
+        if motif and regle:
+            ignores.append((motif, regle))
+    return ignores
+
+
+def est_ignore(ecart, ignores):
+    for motif, regle in ignores:
+        if ecart["regle"] == regle and fnmatch.fnmatchcase(ecart["chemin"], motif):
+            return True
+    return False
+
+
+def separer_ignores(ecarts, ignores):
+    restants = []
+    nb = 0
+    for ecart in ecarts:
+        if est_ignore(ecart, ignores):
+            nb += 1
+        else:
+            restants.append(ecart)
+    return restants, nb
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Détecteur de secrets et fichiers sensibles.")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="racine du dépôt (défaut : racine du dépôt)")
@@ -109,13 +150,14 @@ def main(argv=None):
     except GitError as exc:
         print(f"ERREUR git : {exc}", file=sys.stderr)
         return 2
+    ecarts, nb_ignores = separer_ignores(ecarts, lire_ignores(root))
     if args.json:
         print(json.dumps(ecarts, ensure_ascii=False, indent=2))
     else:
         for ecart in ecarts:
             print(f"{ecart['chemin']}:{ecart['ligne']}: {ecart['regle']}")
         fichiers = len({ecart["chemin"] for ecart in ecarts})
-        print(f"Résumé : {len(ecarts)} écart(s) dans {fichiers} fichier(s).")
+        print(f"Résumé : {len(ecarts)} écart(s) dans {fichiers} fichier(s), {nb_ignores} ignoré(s).")
     return 1 if ecarts else 0
 
 
