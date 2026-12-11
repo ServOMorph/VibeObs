@@ -2,7 +2,7 @@
 
 Usage : python audit_contexte.py [--json | --phases]
 --phases : octets des phases [FAIT] par roadmap de VibeObs, candidates à l'archivage (rien n'est déplacé).
-Seuil indicatif : 1 octet de texte = environ 0,3 token. Alerte au-dessus des seuils de SEUILS.
+Seuil indicatif : 1 octet de texte = environ 0,3 token. Alerte au-dessus des seuils de SEUILS (octets) et SEUILS_LIGNES (lignes).
 """
 
 import json
@@ -11,16 +11,19 @@ from pathlib import Path
 
 RACINE = Path("D:/ServOMorph")
 PROJETS = {"VibeObs": RACINE / "VibeObs", "Atlas": RACINE / "Atlas", "VertIA": RACINE / "VertIA_v3"}
-SEUILS = {"CLAUDE.md": 12000, "memory.md": 8000, "signals.md": 10000, "contexte.md": 10000, "roadmap": 10000,
+SEUILS = {"CLAUDE.md": 12000, "memory.md": 8000, "signals.md": 10000, "contexte.md": 10000,
           "journal_session.md": 6000, "agent_role.md": 6000, "on_start.md": 4000}
+SEUIL_ROADMAP = 10000
+SEUILS_LIGNES = {"roadmap_dynamique.md": 150}
 CHARGES = [".claude/CLAUDE.md", ".claude/memory.md", "_contexte/signals.md", "_contexte/contexte.md", "_contexte/memory.md",
            "_contexte/journal_session.md", "_contexte/on_start.md", "agent_role.md"]
 
 
 def seuil(nom: str) -> int:
-    for cle, valeur in SEUILS.items():
-        if cle in nom:
-            return valeur
+    if nom in SEUILS:
+        return SEUILS[nom]
+    if "roadmap" in nom:
+        return SEUIL_ROADMAP
     return 10000
 
 
@@ -30,8 +33,11 @@ def auditer(dossier: Path) -> list:
     for f in fichiers:
         if f.is_file():
             taille = f.stat().st_size
+            nb_lignes = len(f.read_text(encoding="utf-8", errors="replace").splitlines())
+            plafond_lignes = SEUILS_LIGNES.get(f.name)
             lignes.append({"fichier": str(f.relative_to(dossier)).replace("\\", "/"), "octets": taille,
-                           "tokens": int(taille * 0.3), "alerte": taille > seuil(f.name)})
+                           "tokens": int(taille * 0.3), "alerte": taille > seuil(f.name), "lignes": nb_lignes,
+                           "alerte_lignes": plafond_lignes is not None and nb_lignes > plafond_lignes})
     return lignes
 
 
@@ -60,7 +66,7 @@ def main() -> None:
         total = sum(x["octets"] for x in lignes)
         print(f"{nom} : {total} octets, environ {int(total * 0.3)} tokens a chaque /start")
         for x in sorted(lignes, key=lambda x: -x["octets"]):
-            print(f"  {'!' if x['alerte'] else ' '} {x['octets']:>6}  {x['fichier']}")
+            print(f"  {'!' if x['alerte'] else ' '} {x['octets']:>6}o  {x['lignes']:>4}l{'!' if x['alerte_lignes'] else ' '}  {x['fichier']}")
 
 
 if __name__ == "__main__":
