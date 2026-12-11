@@ -215,7 +215,7 @@ DETECTEUR = RACINE / "_codex" / "runs" / "detecteur_securite.json"
 
 
 def roadmap() -> dict:
-    sections = {nom: [] for nom in ("Bo?te d'entr?e", "En cours", "? faire", "En attente de moi", "Termin?")}
+    sections = {nom: [] for nom in ("Boîte d'entrée", "En cours", "À faire", "En attente de moi", "Terminé")}
     courant = None
     for ligne in ROADMAP.read_text(encoding="utf-8-sig").splitlines():
         if ligne.startswith("## "):
@@ -249,8 +249,8 @@ def delegations() -> dict:
             if not isinstance(data, dict):
                 data = {}
         except ValueError:
-            data = dict(re.findall(r"(?m)^\s*([\w?_]+)\s*[:=]\s*(.*?)\s*$", brut))
-        resultats.append({"nom": p.name, "executant": data.get("executant", data.get("ex?cutant")), "code": data.get("code", data.get("code_retour")), "duree": data.get("duree", data.get("dur?e")), "brut": brut})
+            data = dict(re.findall(r"(?m)^\s*([\w_]+)\s*[:=]\s*(.*?)\s*$", brut))
+        resultats.append({"nom": p.name, "executant": data.get("executant", data.get("exécutant")), "code": data.get("code", data.get("code_retour")), "duree": data.get("duree", data.get("durée")), "brut": brut})
     try:
         journal = JOURNAL_DEMANDES.read_text(encoding="utf-8").splitlines()[-20:]
     except FileNotFoundError:

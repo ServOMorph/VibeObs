@@ -7,6 +7,15 @@ import pytest
 import run_ui
 
 
+def test_roadmap_toutes_sections(tmp_path, monkeypatch):
+    fichier = tmp_path / 'roadmap_dynamique.md'
+    fichier.write_text("## Boîte d'entrée\n- Entrée\n## En cours\n- En cours\n## À faire (par priorité)\n- À faire\n## En attente de moi\n- Attente\n## Terminé (archive)\n- Terminé\n", encoding='utf-8')
+    monkeypatch.setattr(run_ui, 'ROADMAP', fichier)
+    sections = run_ui.roadmap()
+    assert all(len(items) == 1 for items in sections.values())
+    assert len(sections) == 5
+
+
 @pytest.fixture
 def serveur(tmp_path, monkeypatch):
     roadmap = tmp_path / 'roadmap.md'
