@@ -31,6 +31,7 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/cherche_fonction <description>` — recherche une fonctionnalité déjà codée dans d'anciens projets à partir d'une description ; les dossiers cibles sont toujours redemandés à chaque appel (kit uniquement)
 - `/delegation [projet]` — active la délégation à Codex, OpenCode et Ollama comme sous-agents (template `delegation`), avec routage par type de tâche et journal `_codex/journal_delegation.md` pour mesurer l'économie de tokens Claude ; OpenCode ignoré tant que son drapeau de blocage existe (kit uniquement)
 - `/nuit [directives|rapport|stop]` — nuit, rôle contrôleur : départ donné aux sessions préparées, conformité des actions contrôlée sans lire les données, quotas et rapport du matin ; modèle par rôle dans `templates/nuit/` (kit uniquement)
+- `/battement` — relève les quotas Claude, Codex et OpenCode et demande aux sessions de ralentir, de faire une pause ou de reprendre ; kit uniquement, jamais copiée dans les projets cibles
 - `/stop [codex|veille|lever codex|lever veille]` — affiche, pose ou lève les verrous Codex et veille ; kit uniquement, jamais copiée dans les projets cibles
 - `/relais_telephone [stop]` — relais téléphone : démarre si besoin le pont `com_telephone` de Roberto, met VibeObs à l'écoute de son onglet et transmet mot pour mot aux sessions les réponses dictées par l'utilisateur (kit uniquement, lancement manuel)
 - `CLAUDE.md` — règles permanentes appliquées à toutes les conversations

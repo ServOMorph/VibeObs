@@ -38,6 +38,7 @@ Protocole destiné aux projets développés avec Claude Code sur de longues pér
 - `/telephone` : mode téléphone (réponses très courtes, un choix à la fois en un clic, chaque demande rangée dans le planning) ; copiée par défaut dans les projets par `/init_projet` et `/update`.
 - `/delegation [chemin]` : active la délégation à Codex, OpenCode et Ollama comme sous-agents pour économiser les tokens de Claude, avec journal de chaque délégation.
 - `/nuit` : ordre de nuit entre sessions, arbitrage des refus, surveillance des quotas, rapport du matin (kit uniquement)
+- `/battement` : relevé des quotas et ralentir, pause ou reprise des sessions (kit uniquement)
 - `/stop` : verrous Codex et veille des quotas (état, poser, lever sur demande écrite de l'utilisateur) (kit uniquement)
 - `scripts/boucle_delegation.py` : distribue les briefs de `_codex/file/` à Codex et OpenCode (worktrees `auto/<nom>`, quotas, verrous), sans tokens Claude (kit uniquement)
 - `/relais_telephone` : relais téléphone des sessions via le pont de Roberto, réponses de l'utilisateur transmises mot pour mot (lancement manuel).
