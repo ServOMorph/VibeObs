@@ -205,7 +205,7 @@ Projet : kit VibeObs (`D:\ServOMorph\VibeObs`).
 - Étape 0 : lire les `_contexte/maintenance_retours.md` des projets de `DEPLOYMENTS.md` (lecture seule,
   existence testée avant lecture).
 - Étape 1 : lancer `check_kit.py` et `check_docs.py` (dossier `scripts/` du kit), les tests du dossier
-  `tests/` avec `python -m pytest -q tests`, puis `git status --short`.
+  `tests/` avec `python -m pytest -q tests --ignore=tests/bench_llm`, puis `git status --short`.
 - Étape 3 : copies divergentes d'un template hors de `templates/` (`diff -rq`, sans ouvrir les fichiers
   de configuration sensibles) ; `AGENTS.md` et `GEMINI.md` identiques : vérifier qu'il s'agit de miroirs
   documentés.

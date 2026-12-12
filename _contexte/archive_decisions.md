@@ -291,3 +291,10 @@
 - 2026-11-22 : skill `chatgpt-orchestrateur` abandonné (quarantaine, purge validée à part après 30 jours) ; hook PreCompact validé en manuel ; backlog réduit à 6 entrées.
 
 - 2026-11-23 : règle d'IA locale de VertIA_v3 ajoutée aux `CLAUDE.md` du kit et du template (section `## IA locale et GPU`, trois validations) : portail `vertia_gen.py` pour image, musique, voix, vidéo et texte sous 20 appels ; un seul jeton GPU pour un lot de texte de 20 appels ou plus, jamais un jeton par appel ; diffusion par `/update` en attente.
+
+- 2026-11-24 : `/update` v8.1 reconnu par VertIA_v3 (section ajoutée à son `CLAUDE.md` par elle-même) ; `/update` complet à reproposer après son `/close`, sans écriture dans VertIA.
+- 2026-11-25 : chantier Roberto « commande du PC » mené depuis VibeObs (cas 5) puis intégré et remis à la session Roberto (cas 6 : intégration autonome) ; module, `/manette`, hook de lecture vocale et suivi vivent chez Roberto ; VibeObs ne garde que le registre et la roadmap.
+- 2026-11-29 : VibeObs ne relaie plus les demandes des sessions ; il gère leurs arrêts, reprises et rythme selon l'abonnement, avec des seuils validés (5 h et semaine) ; les règles ne changent que sur ordre de l'utilisateur ; OpenCode bloqué.
+- 2026-11-30 : Atlas gère organisation et timing des sessions, VibeObs leur architecture et les quotas ; « le quota prime » sur tout planning ; cible : Atlas seul interlocuteur, après réponse juste à « où en est VertIA_v3 » (phase 8 non appliquée).
+- 2026-11-30 (soir) : la limite hebdomadaire Claude ne freine ni n'arrête plus les sessions (limite atteinte : abonnement supérieur) ; la fenêtre 5 h reste tenue à 80 / 90 / 95 %. [remplacée le 2026-12-11 : Claude Max, semaine réactivée]
+- 2026-12-01 : abonnement OpenCode Go réservé à l'usage manuel de l'utilisateur, aucune session ne l'appelle ; VibeObs en suit le quota comme celui de Codex. [remplacée le 2026-12-11 : OpenCode ouvert à VibeObs, arrêt à 30 %]

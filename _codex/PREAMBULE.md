@@ -12,7 +12,7 @@ Tu es un exécutant délégué sur le projet VibeObs. Réponds en français.
 - Ne lance pas d'autre exécutant et ne travaille pas sur des fichiers déjà attribués à un autre exécutant.
 
 ## Vérifications
-python scripts/check_kit.py ; python -m pytest -q tests (si code touche).
+python scripts/check_kit.py ; python -m pytest -q -p no:cacheprovider tests (si code touche).
 
 ## Rapport final (dernier message, 15 lignes maximum, rien d'autre)
 STATUT: OK | PARTIEL | ECHEC

@@ -2194,3 +2194,27 @@ Lancer `/start compta` dans `SérénIATech_dev` et cadrer le régime URSSAF ; en
 
 ## Question bloquante pour la session suivante
 Aucune (alertes du 09/12 classées attendues par l'utilisateur).
+
+---
+
+# Session du 2026-12-11 (suite)
+
+## Décisions prises
+- Roadmap dynamique intégrée au kit après les trois validations : sous-section « Roadmap dynamique » de `CLAUDE.md` (kit et VibeObs), archivage à l'étape 6 de `close.md` ; elle s'applique si `roadmap_dynamique.md` existe, sinon les roadmaps en phases restent la règle.
+- VibeObs : les 6 roadmaps en phases remplacées par `roadmap_dynamique.md` (16 tâches) ; anciennes archivées dans `_docs/archives/`.
+- Panneau « Quotas IA » ajouté au tableau de bord (relevé à la demande, pas d'actualisation automatique) ; arrêt de VertIA_v3 seule à 95 % de la semaine Claude, moniteur de fond actif.
+
+## Livrables produits ou modifiés
+- `templates/roadmap_dynamique/` (4 fichiers), `templates/.claude/CLAUDE.md`, `.claude/CLAUDE.md`, les deux `close.md` : commités.
+- `roadmap_dynamique.md`, `_docs/archives/` (6 roadmaps, archive des tâches finies), `README.md`, `CHANGELOG.md` v8.10, `llms.txt`, `Protocole_start_close_context.md` : commités.
+- `D:\ServOMorph\TableauDeBord` (panneau Quotas IA) : non commité, dépôt avec fichiers modifiés étrangers.
+
+## Hypothèses validées / invalidées
+- EN ATTENTE : reformulations de VertIA_v3 et d'Atlas sur la diffusion de la règle.
+- EN ATTENTE : origine de `opencode.json` modifié, de `.opencode/`, de `scripts/maj_tableau_de_bord.py` et de `scripts/test_run_ui.py` (non lus, hors commit).
+
+## Prochaine étape exacte
+Traiter les reformulations de VertIA_v3 et d'Atlas (contrôler, renvoyer validées), puis relancer la garde AUTOMATISATION, lancer `/start compta` dans `SérénIATech_dev` et valider les `/nuit` par rôle (`roadmap_dynamique.md` tâches 1 et 2).
+
+## Question bloquante pour la session suivante
+Le seuil Claude semaine à 95 % pour arrêter VertIA_v3 contredit la décision du 30/11 (la semaine ne freine plus) : le confirmer ou l'écarter.

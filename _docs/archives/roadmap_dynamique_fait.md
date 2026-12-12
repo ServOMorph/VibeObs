@@ -4,3 +4,12 @@ Archivé ici par `/close` à partir de `roadmap_dynamique.md`. Rien n'est suppri
 Une ligne par tâche finie : `AAAA-MM-JJ · tâche · critère atteint · réf`.
 
 - 2026-12-11 · Migration vers la roadmap dynamique · 6 roadmaps en phases archivées dans `_docs/archives/` · roadmap_dynamique.md
+- 2026-12-11 · Template `templates/roadmap_dynamique/` · créé d'après VertIA_v3 · templates/roadmap_dynamique/
+- 2026-12-11 · Règle « Roadmap dynamique » intégrée au kit · CLAUDE.md et close.md, 3 validations · .claude/CLAUDE.md
+- 2026-12-11 · Passage à Claude Max (urgent, utilisateur) · semaine réactivée, seuils 80/88/92/98, budget 9 pts/jour, arrêt VertIA_v3 à 95 % retiré · ~/.codex/politique_delegation.json
+- 2026-12-11 · Boucle de sous-agents Codex/OpenCode · 4 lots fusionnés dans main (a4da36c) : quota Codex direct, verrous et /stop, seuils par fichier, détecteur de sécurité (planifié 09:00) · scripts/boucle_delegation.py
+- 2026-12-11 · Jeux_Claude créé et cadré · délégation installée, verrou Codex conservé, jalon jouable reçu · D:\ServOMorph\Jeux_Claude
+- 2026-12-11 · Refonte de l'interface VibeObs · fusionnée dans main (a559cc7), 105 tests, test téléphone en tests manuels · run_ui.py, ui/index.html
+- 2026-12-11 · Maintenance du kit (lots A à D) · A et B appliqués au /close, C abandonné, D appliqué · .claude/commands/maintenance.md
+- 2026-12-11 · Boucle de délégation : blocage stdin corrigé, audit OpenCode des scripts · 6 constats rendus, corrections sur accord · scripts/boucle_delegation.py
+- 2026-12-12 · Nuit boost Claude (11 au 12/12) · semaine finie à 39 %, aucune pause, règle d'origine rétablie à 17:05 · _codex/runs/quotas_nuit.jsonl

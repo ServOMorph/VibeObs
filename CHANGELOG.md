@@ -3,6 +3,19 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.11 — 2026-12-12
+
+### Ajouté
+- `scripts/boucle_delegation.py` : distribue les briefs de `_codex/file/` à Codex et OpenCode (worktrees `auto/<nom>`, verrous, quotas), sans tokens Claude.
+- `scripts/detecteur_securite.py`, `scripts/verrous.py` et `/stop` : détecteur sans tokens (planifié 09:00), verrous Codex et veille.
+- `scripts/maj_tableau_de_bord.py` et `.opencode/plugins/relais.js` : suivis par le dépôt.
+
+### Modifié
+- `run_ui.py` et `ui/` : interface refondue (tuiles dépliables, option `--racine`).
+- `templates/nuit/.claude/commands/nuit.md` : une exception aux limites ne vaut que écrite par l'utilisateur dans la session.
+- `.claude/commands/maintenance.md` : contrôle pytest avec `--ignore=tests/bench_llm`.
+- `scripts/releve_quotas.py`, `scripts/audit_contexte.py`, `_codex/PREAMBULE.md` : quota Codex en direct, seuils par fichier, commande de vérification.
+
 ## v8.10 — 2026-12-11
 
 ### Ajouté

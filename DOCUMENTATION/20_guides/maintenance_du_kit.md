@@ -104,7 +104,7 @@ Règles de validation (validées le 2026-11-22, `MAINTENANCE/regles_validation.m
 
 - Étape 0 : lecture, en lecture seule, des `_contexte/maintenance_retours.md` des projets de
   `DEPLOYMENTS.md` (existence testée avant lecture).
-- Étape 1 : `check_kit.py`, `check_docs.py`, `python -m pytest -q tests`, `git status --short`.
+- Étape 1 : `check_kit.py`, `check_docs.py`, `python -m pytest -q tests --ignore=tests/bench_llm`, `git status --short`.
 - Étape 4 : lecture des chemins de `DEPLOYMENTS.md` pour repérer les projets disparus ou en retard : texte
   avant `(github.com/`, tableaux de projets seulement (pas les lignes rclone, netlify, discord ni
   intercom), recherche d'un dossier de même nom sous `D:\ServOMorph` avant de conclure à une disparition.

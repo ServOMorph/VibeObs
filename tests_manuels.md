@@ -136,3 +136,9 @@ Observé : relevé de départ et signalement d'un nouveau fichier dans le périm
 ## Boutons de l’interface après sécurisation (2026-12-08)
 
 - Depuis le téléphone (par la passerelle) puis depuis le PC : un bouton d’envoi de l’onglet Nuit (par exemple « Lancer une nuit », à signaler comme essai) répond « Demande envoyée » ou « VibeObs activé », sans « Échec : 403 ».
+
+## Interface VibeObs refondue (2026-12-11)
+Sur le téléphone, ouvrir la passerelle Roberto puis `/vibeobs/`. Attendu :
+- tuiles lisibles sans défilement horizontal ;
+- chaque tuile s'ouvre au toucher et montre le détail, avec une seule « Donnée brute » ;
+- la tuile Roadmap affiche la tâche en cours.

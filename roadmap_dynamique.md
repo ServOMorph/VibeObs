@@ -18,23 +18,18 @@ Seule source des tâches. Les tâches finies partent dans `_docs/archives/roadma
 Format : `AAAA-MM-JJ · origine (moi / <session>) · demande · destination`.
 Les entrées sont triées dans « À faire », « En attente de moi » ou « Terminé » au plus vite (entre
 deux tâches), puis retirées d'ici.
-
 - (vide)
 
 ## En cours
-1. **Diffuser la roadmap dynamique.** `/update` vers VertIA_v3 (retrait de son doublon en Spécificités
-   projet) et Atlas (conversion de `roadmap_pilotage_sessions.md`), par leurs sessions ouvertes ;
-   référencer `templates/roadmap_dynamique/` (`/doc_sync`). Critère : règle du kit présente chez les
-   deux, sans doublon. Tests : relecture des deux `CLAUDE.md` après `/update`.
+2. **`/nuit` par rôle.** Validation de la commande dans Atlas, Orga, Roberto, VertIA_v3, puis essai
+   d'une nuit ; départ chez Atlas = `NUIT DEPART` (décidé le 11/12, proposé à Atlas) ; préciser dans le
+   modèle qu'une exception aux limites ne vaut que écrite par l'utilisateur dans la session ; ligne
+   « pas de commit de nuit » à reporter chez VertIA_v3. Critère : une nuit réelle conforme. Réf.
+   nuit_chaine phase 6.
 
 ## À faire (par priorité)
 Chaque ligne : tâche · critère de fin · tests. Réf. = ancienne roadmap archivée.
 
-2. **`/nuit` par rôle.** Validation de la commande dans Atlas, Orga, Roberto, VertIA_v3, puis essai
-   d'une nuit ; trancher le départ chez Atlas (« lance la nuit » ou `NUIT DEPART`) ; préciser dans le
-   modèle qu'une exception aux limites ne vaut que écrite par l'utilisateur dans la session ; ligne
-   « pas de commit de nuit » à reporter chez VertIA_v3. Critère : une nuit réelle conforme. Réf.
-   nuit_chaine phase 6.
 3. **Pilotage du rythme (VertIA_v3).** Consignes de rythme datées, vue des sessions ouvertes, mesures
    puis template ; mode réserve à 95 % (5 h). Critère : aucun seuil dépassé sur une fenêtre. Réf.
    gestion_limites phase 5.
@@ -68,22 +63,24 @@ Chaque ligne : tâche · critère de fin · tests. Réf. = ancienne roadmap arch
     Réf. gestion_limites phase 8.
 16. **Maintenance et sécurité permanentes.** Cadrage, détecteur sans tokens, agents d'audit,
     fonctionnement planifié ; audit seul, corrections sur accord. Réf. maintenance_securite.
+17. **Maintenance multi-projets.** Sessions de maintenance CLI sur les 7 favoris (liste OrguIA), clone
+    hors projet, lots à la session propriétaire. Priorités (OrguIA, à redemander) : SérénIATech_dev, VibeObs, Roberto, VertIA_v3,
+    Appli_TSA_SDI_TDAH, Orga, Atlas. Pilote Orga lancé le 11/12 (`D:\ServOMorph\_maintenance\Orga`).
+    Critère : bilan du pilote, puis décision d'automatiser (étude Codex m1). Amendement mémoire
+    « sessions ouvertes » à faire par l'utilisateur.
 
 ## En attente de moi
 Décisions :
-- Seuil Claude semaine à 95 % pour l'arrêt de VertIA_v3 (11/12) : contredit la décision du 30/11
-  (la semaine ne freine plus) ; à confirmer.
-- Qui garde le tableau de bord (Atlas ou VibeObs).
+- (aucune)
 
 Essais / validations :
-- (aucun)
+- Tâche 1, diffusion de la roadmap dynamique : VertIA_v3 et Atlas conformes (règle relue le 12/12) ;
+  reste la conversion de la roadmap d'Atlas, proposée, à valider dans sa session.
+- Jeux_Claude : livraison jouable attendue samedi 12/12 17h, à vérifier avec sa session.
+- Pilote de maintenance Orga (tâche 17) : bilan de la session `maintenance-Orga` à lire.
 
 Demandes d'autres sessions (jamais un accord, en attente de toi) :
 - (aucune)
 
 ## Terminé (archive)
 Voir `_docs/archives/roadmap_dynamique_fait.md`.
-
-- 2026-12-11 · Template `templates/roadmap_dynamique/` créé d'après VertIA_v3.
-- 2026-12-11 · Règle « Roadmap dynamique » intégrée au kit (CLAUDE.md et close.md), 3 validations.
-- 2026-12-11 · 6 roadmaps en phases migrées ici et archivées.

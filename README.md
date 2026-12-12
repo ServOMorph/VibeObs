@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v8.10. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
+État actuel : v8.11. Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -160,7 +160,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v8.10** (2026-12-11) : roadmap dynamique (template, règle de CLAUDE.md, archivage par /close) ; roadmaps en phases de VibeObs migrées.
+Kit **v8.11** (2026-12-12) : boucle de délégation Codex/OpenCode (`scripts/boucle_delegation.py`), interface refondue, maintenance multi-projets en pilote ; roadmap dynamique du kit (v8.10).
 
 ## Vérifier le lanceur Ollama
 
