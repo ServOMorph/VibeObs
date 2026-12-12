@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import os
 from datetime import datetime
 from pathlib import Path
@@ -8,13 +8,14 @@ def chemins() -> dict[str, Path]:
     base = os.environ.get("VERROUS_HOME")
     domicile = Path(base) if base else Path.home()
     scripts = Path(base) / "scripts" if base else Path(__file__).parent
-    return {"codex": domicile / ".codex" / "delegation_bloquee.flag", "veille": scripts / "STOP_VEILLE"}
+    return {"codex": domicile / ".codex" / "delegation_bloquee.flag", "veille": scripts / "STOP_VEILLE",
+            "maintenance": scripts / "STOP_MAINTENANCE"}
 
 
 def main() -> None:
     analyseur = argparse.ArgumentParser()
     analyseur.add_argument("action", choices=("etat", "poser", "lever"))
-    analyseur.add_argument("cible", nargs="?", choices=("codex", "veille"))
+    analyseur.add_argument("cible", nargs="?", choices=("codex", "veille", "maintenance"))
     args = analyseur.parse_args()
     if args.action != "etat" and args.cible is None:
         analyseur.error("une cible est requise pour poser ou lever")

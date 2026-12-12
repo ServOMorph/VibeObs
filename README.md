@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v8.11. Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
+État actuel : v8.12. Agents lancés et suivis par `/delegue_agents`, maintenance continue des favoris OrguIA (`scripts/maintenance_continue.py`), veille RAM (`scripts/veille_ram.py`). Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -32,6 +32,7 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/delegation [projet]` — active la délégation à Codex, OpenCode et Ollama comme sous-agents (template `delegation`), avec routage par type de tâche et journal `_codex/journal_delegation.md` pour mesurer l'économie de tokens Claude ; OpenCode ignoré tant que son drapeau de blocage existe (kit uniquement)
 - `/nuit [directives|rapport|stop]` — nuit, rôle contrôleur : départ donné aux sessions préparées, conformité des actions contrôlée sans lire les données, quotas et rapport du matin ; modèle par rôle dans `templates/nuit/` (kit uniquement)
 - `/battement` — relève les quotas Claude, Codex et OpenCode et demande aux sessions de ralentir, de faire une pause ou de reprendre ; kit uniquement, jamais copiée dans les projets cibles
+- `/delegue_agents [lancer|suivi|clore]` — lance des agents (sessions, sous-agents, Codex, OpenCode, Ollama), les inscrit au registre et les relance jusqu'au bilan ; organigramme dans l'interface (kit uniquement)
 - `/stop [codex|veille|lever codex|lever veille]` — affiche, pose ou lève les verrous Codex et veille ; kit uniquement, jamais copiée dans les projets cibles
 - `/relais_telephone [stop]` — relais téléphone : démarre si besoin le pont `com_telephone` de Roberto, met VibeObs à l'écoute de son onglet et transmet mot pour mot aux sessions les réponses dictées par l'utilisateur (kit uniquement, lancement manuel)
 - `CLAUDE.md` — règles permanentes appliquées à toutes les conversations
@@ -161,7 +162,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v8.11** (2026-12-12) : boucle de délégation Codex/OpenCode (`scripts/boucle_delegation.py`), interface refondue, maintenance multi-projets en pilote ; roadmap dynamique du kit (v8.10).
+Kit **v8.12** (2026-12-12) : `/delegue_agents` (registre et organigramme des agents), maintenance continue par scripts puis `claude -p` en lecture seule, veille RAM, interface en onglets Suivi et Nuit ; boucle de délégation Codex/OpenCode (v8.11).
 
 ## Vérifier le lanceur Ollama
 

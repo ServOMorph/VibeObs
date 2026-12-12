@@ -2,7 +2,7 @@
 
 > Kit de protocole Claude Code pour le vibecoding long : commandes /start, /close, /init_projet, /update, /create_memory qui persistent le contexte entre sessions. Zéro infrastructure, multi-zones, délégation locale Ollama optionnelle.
 
-Version : v8.11 (2026-12-12).
+Version : v8.12 (2026-12-12).
 
 ## Quoi
 
@@ -39,6 +39,7 @@ Protocole destiné aux projets développés avec Claude Code sur de longues pér
 - `/delegation [chemin]` : active la délégation à Codex, OpenCode et Ollama comme sous-agents pour économiser les tokens de Claude, avec journal de chaque délégation.
 - `/nuit` : ordre de nuit entre sessions, arbitrage des refus, surveillance des quotas, rapport du matin (kit uniquement)
 - `/battement` : relevé des quotas et ralentir, pause ou reprise des sessions (kit uniquement)
+- `/delegue_agents` : lancement, registre et suivi des agents, organigramme dans l'interface (kit uniquement)
 - `/stop` : verrous Codex et veille des quotas (état, poser, lever sur demande écrite de l'utilisateur) (kit uniquement)
 - `scripts/boucle_delegation.py` : distribue les briefs de `_codex/file/` à Codex et OpenCode (worktrees `auto/<nom>`, quotas, verrous), sans tokens Claude (kit uniquement)
 - `/relais_telephone` : relais téléphone des sessions via le pont de Roberto, réponses de l'utilisateur transmises mot pour mot (lancement manuel).

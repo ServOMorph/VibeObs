@@ -39,3 +39,22 @@ passage en force. Un relevé cité est daté ; toute autre valeur se relit par l
 6. Revue hebdomadaire Antigravity (décision du 08/12) : lancer `python scripts/revue_agy.py` et reporter sa
    ligne. S'il écrit un rapport, le lire, recouper chaque constat dans le code et ne rapporter que les défauts
    réels ; ne rien corriger sans accord.
+
+7. Agents lancés : exécuter `/delegue_agents suivi` (registre `_contexte/agents/registre.json`) ; relancer
+   tout agent inactif sans bilan, signaler les agents bloqués ou en attente de décision.
+
+8. Maintenance continue (décision du 2026-12-12) : lancer en tâche de fond
+   `python scripts/maintenance_continue.py cycle`. Un tour par jour des favoris d'OrguIA (base lue en
+   lecture seule, ordre relu à chaque cycle) : contrôles par scripts, puis analyse en lecture seule par une
+   session `claude -p` neuve (Sonnet, 30 min au plus) s'il y a des constats ; rapport dans
+   `_contexte/maintenance/rapports/`. Pause si le quota Claude 5 h ou semaine atteint 70 % ou si le relevé
+   manque ou est périmé. Arrêt : `/stop maintenance`. À chaque sortie, agir puis relancer la commande :
+
+| Sortie | Action |
+|--------|--------|
+| `PROJET_PRET <slug> <dossier>` | `ListAgents` : aucune session ouverte du projet → `feu_vert <slug>` ; session ouverte → lui demander `/close` puis sa fermeture, avec l'accord de l'utilisateur dans cette session ; fermée → `feu_vert <slug>` ; refus ou travail en cours → `sauter <slug> --note "<raison>"` |
+| `PROJET FAIT ...` | aucune (ligne intermédiaire) |
+| `TOUR FINI ...` | résumer à l'utilisateur les constats par projet, en une ligne chacun ; la relance attend le tour suivant (6 h) |
+| `DEJA EN COURS` | ne pas relancer |
+| `ARRET` | ne pas relancer avant `/stop lever maintenance` |
+

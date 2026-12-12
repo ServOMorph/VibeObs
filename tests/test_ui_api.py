@@ -29,7 +29,12 @@ def serveur(tmp_path, monkeypatch):
     detecteur.write_text('{"etat":"ok"}', encoding='utf-8')
     journal = tmp_path / 'journal.jsonl'
     journal.write_text('{"test":1}\n', encoding='utf-8')
-    for nom, valeur in {'ROADMAP': roadmap, 'FILE_DELEGATIONS': dossier, 'DETECTEUR': detecteur, 'JOURNAL_DEMANDES': journal, 'BLOCAGE_DELEGATION': tmp_path / 'blocage', 'BLOCAGE_OPENCODE': tmp_path / 'opencode', 'STOP_VEILLE': tmp_path / 'stop'}.items():
+    maintenance = tmp_path / 'maintenance'
+    maintenance.mkdir()
+    (maintenance / 'etat.json').write_text(json.dumps({'projets': {'kit': {'date': '2026-12-12', 'statut': 'fait', 'constats': 2, 'rapport': 'r.md'}, 'autre': {'feu_vert': '2026-12-12'}}, 'tour_fini': '2026-12-12'}), encoding='utf-8')
+    monkeypatch.setattr(run_ui.veille_ram, 'memoire', lambda: (16000, 2000))
+    monkeypatch.setattr(run_ui.veille_ram, 'processus', lambda: [(f'p{i}.exe', 1, 1000 - i) for i in range(12)])
+    for nom, valeur in {'DOSSIER_MAINTENANCE': maintenance, 'ROADMAP': roadmap, 'FILE_DELEGATIONS': dossier, 'DETECTEUR': detecteur, 'JOURNAL_DEMANDES': journal, 'BLOCAGE_DELEGATION': tmp_path / 'blocage', 'BLOCAGE_OPENCODE': tmp_path / 'opencode', 'STOP_VEILLE': tmp_path / 'stop'}.items():
         monkeypatch.setattr(run_ui, nom, valeur)
     serveur = ThreadingHTTPServer(('127.0.0.1', 0), run_ui.Gestionnaire)
     thread = threading.Thread(target=serveur.serve_forever, daemon=True)
@@ -40,7 +45,7 @@ def serveur(tmp_path, monkeypatch):
     serveur.server_close()
 
 
-@pytest.mark.parametrize('route,cle', [('roadmap', 'En cours'), ('delegations', 'en_file'), ('verrous', 'delegation'), ('securite', 'contenu')])
+@pytest.mark.parametrize('route,cle', [('roadmap', 'En cours'), ('delegations', 'en_file'), ('verrous', 'delegation'), ('securite', 'contenu'), ('ram', 'programmes'), ('maintenance', 'projets')])
 def test_routes(serveur, route, cle):
     connexion = HTTPConnection('127.0.0.1', serveur)
     connexion.request('GET', '/api/' + route, headers={'Host': 'localhost'})
@@ -54,6 +59,14 @@ def test_routes(serveur, route, cle):
         assert len(data['en_file']) == len(data['en_cours']) == len(data['resultats']) == len(data['journal']) == 1
     elif route == 'securite':
         assert data['contenu'] == {'etat': 'ok'} and data['date']
+    elif route == 'ram':
+        assert (data['total_mo'], data['disponible_mo'], data['seuil_mo'], data['etat']) == (16000, 2000, 3200, 'alerte')
+        assert data['pourcent_utilise'] == 87.5 and len(data['programmes']) == 10
+        assert data['programmes'][0] == {'nom': 'p0.exe', 'instances': 1, 'mo': 1000}
+    elif route == 'maintenance':
+        assert data['tour_fini'] == '2026-12-12'
+        assert data['projets'][0] == {'projet': 'kit', 'date': '2026-12-12', 'statut': 'fait', 'constats': 2, 'rapport': 'r.md'}
+        assert data['projets'][1]['statut'] is None
     connexion.close()
     connexion = HTTPConnection('127.0.0.1', serveur)
     connexion.request('GET', '/api/' + route, headers={'Host': 'exemple.fr'})

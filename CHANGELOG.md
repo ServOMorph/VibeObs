@@ -3,6 +3,17 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v8.12 — 2026-12-12
+
+### Ajouté
+- `/delegue_agents` et `scripts/agents.py` : lancement, registre `_contexte/agents/registre.json`, relance au plus deux fois et suivi des agents au `/start` (étape 7).
+- `scripts/maintenance_continue.py` : un tour par jour des favoris OrguIA, contrôles par scripts puis analyse `claude -p` en lecture seule, verrou, reprise, pause à 70 % ; étape 8 de `on_start.md`.
+- `scripts/veille_ram.py` : veille RAM, alerte sous 20 % avec les programmes à fermer.
+
+### Modifié
+- `run_ui.py` et `ui/index.html` : onglets Suivi et Nuit, `/api/agents`, `/api/ram`, `/api/maintenance`, organigramme des agents.
+- `scripts/verrous.py` et `/stop` : cible `maintenance` (`STOP_MAINTENANCE`).
+
 ## v8.11 — 2026-12-12
 
 ### Ajouté

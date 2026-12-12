@@ -13,3 +13,4 @@ Une ligne par tâche finie : `AAAA-MM-JJ · tâche · critère atteint · réf`.
 - 2026-12-11 · Maintenance du kit (lots A à D) · A et B appliqués au /close, C abandonné, D appliqué · .claude/commands/maintenance.md
 - 2026-12-11 · Boucle de délégation : blocage stdin corrigé, audit OpenCode des scripts · 6 constats rendus, corrections sur accord · scripts/boucle_delegation.py
 - 2026-12-12 · Nuit boost Claude (11 au 12/12) · semaine finie à 39 %, aucune pause, règle d'origine rétablie à 17:05 · _codex/runs/quotas_nuit.jsonl
+2026-12-12 · Tâche 1, diffusion de la roadmap dynamique · VertIA_v3 et Atlas conformes, roadmap d'Atlas relue · templates/roadmap_dynamique/

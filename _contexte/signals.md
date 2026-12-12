@@ -1,12 +1,9 @@
-# Signals — VibeObs (MAJ 2026-12-12)
+# Signals — VibeObs (MAJ 2026-12-12 soir)
 
 ## Actions ouvertes — pilotage
 
 ### P1 — à traiter avant le backlog
-- Diffuser la roadmap dynamique du kit (v8.10, règle validée le 2026-12-11) : demandes envoyées le 11/12 à VertIA_v3 [87c714] (`/update`, retrait de son doublon en Spécificités projet et de son complément de `close.md`) et à Atlas [03aa24] (`/update`, conversion de `roadmap_pilotage_sessions.md`, retrait de sa règle de `_contexte/memory.md`) ; VertIA_v3 : appliquée le 11/12 (3 validations, non commitée), relue par VibeObs, conforme ; Atlas : règle écrite le 12/12 après les trois validations de l'utilisateur (insertion directe), relue par VibeObs (sous-section identique au modèle, complément d'étape 6 présent, règle du 05/12 retirée de `memory.md`) ; reste sa conversion en `roadmap_dynamique.md`, proposée. Chaque session valide chez elle, jamais de passage en force.
-  - fait quand: Atlas a converti sa roadmap en `roadmap_dynamique.md` (VertIA_v3 et la règle d'Atlas sont conformes), ou son refus est tracé.
-  - réf: `roadmap_dynamique.md` tâche 1 ; `templates/roadmap_dynamique/` ; `DEPLOYMENTS.md`.
-- `/nuit` par rôle : faire valider la commande dans Atlas, Orga, Roberto et VertIA_v3 ; départ chez Atlas tranché le 11/12 (`NUIT DEPART`, proposé à Atlas) ; règle « une exception ne vaut que écrite par l'utilisateur dans la session » ajoutée au modèle (`templates/nuit/.claude/commands/nuit.md`) ; « pas de commit de nuit » proposé à VertIA_v3 (validation dans sa session). Reste aussi A6 (numpy et librosa chez VertIA, par l'utilisateur) et E1 à E3, seulement si cochées.
+- `/nuit` par rôle : faire valider la commande dans Atlas, Orga, Roberto et VertIA_v3 ; 12/12 : Roberto fait (rôle autonome) ; Orga reporté par l'utilisateur (rôle non choisi) ; VertIA_v3 (règle d'exception) et Atlas (`NUIT DEPART`) attendent l'utilisateur dans leurs sessions ; départ chez Atlas tranché le 11/12 (`NUIT DEPART`, proposé à Atlas) ; règle « une exception ne vaut que écrite par l'utilisateur dans la session » ajoutée au modèle (`templates/nuit/.claude/commands/nuit.md`) ; « pas de commit de nuit » proposé à VertIA_v3 (validation dans sa session). Reste aussi A6 (numpy et librosa chez VertIA, par l'utilisateur) et E1 à E3, seulement si cochées.
   - fait quand: les commandes sont validées, une nuit les a exercées et ces points sont tranchés.
   - réf: `_docs/archives/roadmap_nuit_chaine.md` phase 6 ; `templates/nuit/` ; `_contexte/nuit/synthese.json`.
 - Revue hebdomadaire par Antigravity au `/start` : l'appel réel n'est pas essayé (quota épuisé le 08/12, retour le 15/12 18:46) ; carte Antigravity et boutons de l'interface sécurisée à contrôler à l'écran.
@@ -52,9 +49,9 @@
 - IA gratuite pour la délégation : Antigravity installé le 08/12 et limité à la revue hebdomadaire (pas de délégation) ; le reste de l'étude sans décision.
   - fait quand: un autre service est choisi et essayé, ou la phase 7 est abandonnée.
   - réf: `DOCUMENTATION/40_specs/delegation_ia_gratuites.md` ; `_docs/archives/roadmap_gestion_limites.md` phase 7.
-- Maintenance et sécurité permanentes (audit seul) : détecteur sans tokens livré et planifié (quotidien 09:00) ; audit OpenCode des scripts rendu le 11/12 (6 constats, surtout des chemins en dur ; corrections sur accord) ; maintenance multi-projets : étude Codex rendue, pilote lancé sur Orga (clone `D:\ServOMorph\_maintenance\Orga`, session CLI `maintenance-Orga`, bilan attendu), 7 favoris classés par OrguIA (priorités à redemander à OrguIA) ; amendement de la règle « sessions ouvertes » de `.claude/memory.md` à décider par l'utilisateur.
-  - fait quand: bilan du pilote Orga lu, automatisation décidée ou écartée, amendement tranché.
-  - réf: `_docs/archives/roadmap_maintenance_securite.md` ; `roadmap_dynamique.md` tâche 17 ; `_codex/runs/`.
+- Maintenance continue (12/12) : `scripts/maintenance_continue.py` lancé au `/start` (étape 8 de `on_start.md`), un tour par jour des 7 favoris OrguIA, contrôles par scripts puis `claude -p` Sonnet en lecture seule (30 min), pause à 70 % ; tour du 12/12 : SérénIATech_dev et VibeObs faits, en pause sur Roberto ; `STOP_MAINTENANCE` posé la nuit du 12/12 pour réserver le quota à Jeux_Claude. Rapport SérénIATech_dev : lots A et B proposés (à transmettre à sa session). Pilote Orga : lot A appliqué par Orga (non commité), lots B à E à décider. Amendement « sessions ouvertes » de `.claude/memory.md` toujours à trancher.
+  - fait quand: STOP levé, tour complet des 7 favoris rendu, lots de SérénIATech_dev transmis, lots B à E d'Orga tranchés.
+  - réf: `scripts/maintenance_continue.py` ; `_contexte/maintenance/rapports/` ; `roadmap_dynamique.md` tâche 17 ; `_codex/runs/20261212_201530_883_m2_maintenance_continue_8c3beeba/rapport.md`.
 - Proposer la règle d'orchestration (orchestrateur et agents) pour `CLAUDE.md`, avec les trois validations.
   - fait quand: règle écrite après les trois validations, ou proposition écartée.
   - réf: `pilotage.md` § Règles.
@@ -78,35 +75,34 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- 12/12 (daté) : dépôt sur main, rien poussé. Tâches de fond : veille des quotas, garde AUTOMATISATION, session CLI `maintenance-Orga` (pilote). Jeux_Claude (`D:\ServOMorph\Jeux_Claude`) : sa session livre sa version jouable avant samedi 12/12 17h, sans push. Tâche planifiée « VibeObs retablir budget semaine » le 12/12 17:05 (remet `seuil_7j_budget_jour` 9 et `semaine_ignoree` false ; sauvegarde `~/.codex/politique_delegation.avant_20261212.json`).
-- Passerelle sur 5000 (`D:/ServOMorph/Roberto/PASSERELLE/`), interface VibeObs sur 5101 (refonte du 11/12, relancée).
+- 12/12 22:30 (daté) : dépôt sur main, rien poussé. Tâches de fond liées à la session : veille des quotas, garde AUTOMATISATION, veille RAM (`scripts/veille_ram.py --sortir`, alerte sous 20 % soit 9,8 Go), surveillance du seuil de 12 % de la semaine Claude (semaine à 10 % à 22:24). Consigne de la nuit du 12/12 : à 12 %, demander l'arrêt à toutes les sessions sauf VibeObs, Notes (gérée par l'utilisateur), Jeux_Claude (tourne toute la nuit, démo le 13/12 au matin, consommation à mesurer) et Atlas (reste ouvert, ne dirige plus que Jeux_Claude). Budget semaine : 9 points par jour (`seuil_7j_budget_jour`).
+- Passerelle sur 5000 (`D:/ServOMorph/Roberto/PASSERELLE/`), interface VibeObs sur 5101 (onglets Suivi et Nuit, relancée le 12/12 22:15).
 - Promesse à VertIA_v3 : la prévenir si OpenCode passe à SEUIL ou BLOQUE, ou Codex à SEUIL ou ECHEC répété. Flags de blocage (`~/.codex/*.flag`) : aucun posé le 11/12 ; levée par l'utilisateur seul.
-- `opencode.json` et `scripts/test_run_ui.py` (modifiés) : origine inconnue, laissés hors commit. `scripts/maj_tableau_de_bord.py` et `.opencode/plugins/relais.js` suivis depuis le 12/12 (décision du 11/12).
+- `opencode.json` (permissions élargies : `D:\ServOMorph\*`, git add/commit, gh repo create), `scripts/boucle_delegation.py` et `.claude/commands/relais_telephone.md` (modifiés) : origine inconnue, laissés hors commit. `scripts/maj_tableau_de_bord.py` et `.opencode/plugins/relais.js` suivis depuis le 12/12 (décision du 11/12).
 - `D:/essai_agy/` : livrables d'Antigravity non repris (revues, tests) ; son changement de `garde_vram.py` retire une exception, à ne pas reprendre sans décision.
 
 ## Dernière session
 
-# Session du 2026-12-12 (journée du 11 au 12/12)
+# Session du 2026-12-12 (soirée)
 
 ## Décisions prises
-- Boucle de sous-agents Codex/OpenCode (`scripts/boucle_delegation.py`) ; OpenCode ouvert à VibeObs, arrêt à 30 % ; main fusionnée sur accord, sans push.
-- Tableau de bord gardé par VibeObs ; départ de nuit chez Atlas = `NUIT DEPART` ; exception aux limites écrite par l'utilisateur seul.
-- Jeux_Claude créé (session dédiée, OpenCode en parallèle, Codex sérialisé) ; maintenance multi-projets : pilote sur Orga par clone hors projet, lots à la session propriétaire.
-- Nuit du 11 au 12/12 : semaine Claude non freinée, sessions gérées par VibeObs ; semaine finie à 39 %, aucune pause.
-- Maintenance du kit : lot A (action P1 vers le backlog) et lot B (suivre trois fichiers) appliqués à ce `/close`, lot C abandonné, lot D appliqué.
+- Tout agent lancé passe par `/delegue_agents` (registre, relance au plus deux fois, organigramme dans l'interface).
+- Maintenance continue : scripts puis session `claude -p` neuve par projet, `/close` et fermeture de la session du projet avant ; 7 favoris OrguIA relus à chaque cycle ; un tour par jour, 30 min par projet, pause à 70 %.
+- Veille RAM permanente, alerte sous 20 % avec candidats à fermer (urgence VertIA bloqué sur une cinématique).
+- Interface : onglets « Suivi » (accueil : quotas, RAM, maintenance, agents…) et « Nuit » (alertes comprises).
+- Nuit du 12/12 : à 12 % de la semaine, arrêt de toutes les sessions sauf VibeObs, Notes, Jeux_Claude et Atlas ; maintenance en pause.
 
 ## Livrables produits ou modifiés
-- Commités à ce `/close` : `scripts/boucle_delegation.py`, `scripts/maj_tableau_de_bord.py`, `.opencode/plugins/relais.js`, `templates/nuit/.claude/commands/nuit.md`, `.claude/commands/maintenance.md`, `_codex/PREAMBULE.md`, `.gitignore`, `tests_manuels.md`, `roadmap_dynamique.md`, CHANGELOG v8.11.
-- Déjà dans main : sécurité, verrous, `/stop`, quota Codex direct (a4da36c) ; refonte de l'interface (a559cc7).
-- `DEPLOYMENTS.md` (gitignoré) : lignes Jeux_Claude et délégation ajoutées.
+- Nouveaux : `/delegue_agents`, `scripts/agents.py`, `scripts/maintenance_continue.py`, `scripts/veille_ram.py` et leurs tests (5 et 7 OK).
+- Modifiés : `run_ui.py` (`/api/agents`, `/api/ram`, `/api/maintenance`), `ui/index.html`, `scripts/verrous.py` et `/stop` (cible maintenance), `_contexte/on_start.md` (étapes 7 et 8).
 
 ## Hypothèses validées / invalidées
-- VALIDE : la boucle tourne sans tokens Claude (7 lots) ; l'interface refondue tient à 360 px sur données réelles.
-- INVALIDE : Codex lancé par la boucle sans `stdin` fermé bloque le verrou global (corrigé).
-- EN ATTENTE : accord d'Atlas et réponse de VertIA_v3 sur `/nuit` ; bilan du pilote Orga ; livraison de Jeux_Claude (samedi 17h).
+- VALIDE : analyse en lecture seule par `claude -p` (rapport SérénIATech_dev utile, Bash refusé et non contourné).
+- INVALIDE : « la boucle de délégation tourne en permanence » -> lancement ponctuel, à relancer après chaque dépôt de brief.
+- EN ATTENTE : consommation de Jeux_Claude sur la nuit ; `/nuit` chez Atlas, VertIA_v3 et Orga.
 
 ## Prochaine étape exacte
-Lire le bilan de la session `maintenance-Orga`, vérifier la livraison de Jeux_Claude, puis relancer la garde AUTOMATISATION et reprendre `/nuit` par rôle (`roadmap_dynamique.md` tâches 1 et 2).
+Au matin : relever la consommation de la semaine pour Jeux_Claude, puis lever `STOP_MAINTENANCE` et reprendre le tour à Roberto ; transmettre les lots A et B à SérénIATech_dev.
 
 ## Question bloquante pour la session suivante
 Aucune.

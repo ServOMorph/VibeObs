@@ -50,5 +50,24 @@ class Controles(unittest.TestCase):
         self.assertFalse(self.demandes.exists())
 
 
+class Suivis(unittest.TestCase):
+    def test_ram_normale(self):
+        with mock.patch.object(run_ui.veille_ram, "memoire", return_value=(10000, 2000)), \
+                mock.patch.object(run_ui.veille_ram, "processus", return_value=[("a.exe", 2, 500)]):
+            data = run_ui.ram()
+        self.assertEqual((data["seuil_mo"], data["etat"], data["pourcent_utilise"]), (2000, "normal", 80.0))
+        self.assertEqual(data["programmes"], [{"nom": "a.exe", "instances": 2, "mo": 500}])
+
+    def test_ram_alerte(self):
+        with mock.patch.object(run_ui.veille_ram, "memoire", return_value=(10000, 1999)), \
+                mock.patch.object(run_ui.veille_ram, "processus", return_value=[]):
+            self.assertEqual(run_ui.ram()["etat"], "alerte")
+
+    def test_maintenance_sans_fichier(self):
+        with tempfile.TemporaryDirectory() as dossier, \
+                mock.patch.object(run_ui, "DOSSIER_MAINTENANCE", Path(dossier)):
+            self.assertEqual(run_ui.maintenance(), {"tour_fini": None, "projets": []})
+
+
 if __name__ == "__main__":
     unittest.main()

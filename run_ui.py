@@ -1,7 +1,7 @@
 """Interface VibeObs, port 5000 : suivi des quotas Claude, Codex, OpenCode et Antigravity.
 
 Usage : python run_ui.py [--port 5000]
-Lecture seule : GET / et GET /api/quotas. Ecoute 127.0.0.1 uniquement (le tunnel Cloudflare reste devant).
+Lecture seule : GET /, /api/quotas, /api/ram, /api/maintenance et les autres suivis. Ecoute 127.0.0.1 uniquement (le tunnel Cloudflare reste devant).
 Les donnees viennent de ~/.codex/quotas_etat.json, ecrit par scripts/releve_quotas.py (veille de VibeObs).
 """
 
@@ -18,8 +18,10 @@ from urllib.parse import urlsplit
 RACINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RACINE / "scripts"))
 import audit_contexte
+import maintenance_continue
 import releve_quotas
 import veille_opencode
+import veille_ram
 
 ETAT = Path.home() / ".codex" / "quotas_etat.json"
 HISTORIQUE = Path.home() / ".codex" / "quotas_historique.jsonl"
@@ -213,6 +215,34 @@ JOURNAL_DEMANDES = Path.home() / ".codex" / "journal_demandes.jsonl"
 BLOCAGE_DELEGATION = Path.home() / ".codex" / "delegation_bloquee.flag"
 STOP_VEILLE = RACINE / "scripts" / "STOP_VEILLE"
 DETECTEUR = RACINE / "_codex" / "runs" / "detecteur_securite.json"
+REGISTRE_AGENTS = RACINE / "_contexte" / "agents" / "registre.json"
+DOSSIER_MAINTENANCE = RACINE / "_contexte" / "maintenance"
+SEUIL_RAM_PCT = 20
+
+
+def ram() -> dict:
+    total, dispo = veille_ram.memoire()
+    seuil = int(total * SEUIL_RAM_PCT / 100)
+    return {"total_mo": total, "disponible_mo": dispo,
+            "pourcent_utilise": round((total - dispo) * 100 / total, 1) if total else None,
+            "seuil_mo": seuil, "etat": "alerte" if dispo < seuil else "normal",
+            "programmes": [{"nom": n, "instances": c, "mo": mo} for n, c, mo in veille_ram.processus()[:10]]}
+
+
+def maintenance() -> dict:
+    etat = maintenance_continue.charger_etat(maintenance_continue.chemins(DOSSIER_MAINTENANCE)["etat"])
+    return {"tour_fini": etat.get("tour_fini"),
+            "projets": [{"projet": slug, "date": v.get("date"), "statut": v.get("statut"), "constats": v.get("constats"),
+                         "rapport": v.get("rapport")} for slug, v in etat.get("projets", {}).items()]}
+
+
+def agents() -> dict:
+    try:
+        registre = json.loads(REGISTRE_AGENTS.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        registre = {"agents": []}
+    champs = ("id", "nom", "type", "parent", "objectif", "critere", "statut", "lance", "maj", "relances", "bilan", "note")
+    return {"agents": [{c: a.get(c) for c in champs} for a in registre.get("agents", [])]}
 
 
 def roadmap() -> dict:
@@ -301,9 +331,10 @@ class Gestionnaire(BaseHTTPRequestHandler):
             self.repondre(200, "text/html; charset=utf-8", PAGE_NUIT.read_bytes())
         elif chemin in ("/chronologie", "/chronologie/"):
             self.repondre(200, "text/html; charset=utf-8", PAGE_CHRONO.read_bytes())
-        elif chemin in ("/api/roadmap", "/api/delegations", "/api/verrous", "/api/securite"):
+        elif chemin in ("/api/roadmap", "/api/delegations", "/api/verrous", "/api/securite", "/api/agents", "/api/ram", "/api/maintenance"):
             try:
-                fonctions = {"/api/roadmap": roadmap, "/api/delegations": delegations, "/api/verrous": verrous, "/api/securite": securite}
+                fonctions = {"/api/roadmap": roadmap, "/api/delegations": delegations, "/api/verrous": verrous, "/api/securite": securite,
+                             "/api/agents": agents, "/api/ram": ram, "/api/maintenance": maintenance}
                 corps = json.dumps(fonctions[chemin](), ensure_ascii=False).encode("utf-8")
                 self.repondre(200, "application/json; charset=utf-8", corps)
             except Exception as erreur:
@@ -359,8 +390,10 @@ class Gestionnaire(BaseHTTPRequestHandler):
 
 def configurer_racine(racine: Path) -> None:
     global ROADMAP, FILE_DELEGATIONS, DETECTEUR, STOP_VEILLE
-    global NUIT_NOTES, JOURNAL_SESSION, LANCEMENT
+    global NUIT_NOTES, JOURNAL_SESSION, LANCEMENT, REGISTRE_AGENTS, DOSSIER_MAINTENANCE
     racine = racine.resolve()
+    DOSSIER_MAINTENANCE = racine / "_contexte" / "maintenance"
+    REGISTRE_AGENTS = racine / "_contexte" / "agents" / "registre.json"
     ROADMAP = racine / "roadmap_dynamique.md"
     FILE_DELEGATIONS = racine / "_codex" / "file"
     DETECTEUR = racine / "_codex" / "runs" / "detecteur_securite.json"

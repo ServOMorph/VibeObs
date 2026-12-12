@@ -2218,3 +2218,30 @@ Traiter les reformulations de VertIA_v3 et d'Atlas (contrôler, renvoyer validé
 
 ## Question bloquante pour la session suivante
 Le seuil Claude semaine à 95 % pour arrêter VertIA_v3 contredit la décision du 30/11 (la semaine ne freine plus) : le confirmer ou l'écarter.
+
+---
+
+# Session du 2026-12-12 (journée du 11 au 12/12)
+
+## Décisions prises
+- Boucle de sous-agents Codex/OpenCode (`scripts/boucle_delegation.py`) ; OpenCode ouvert à VibeObs, arrêt à 30 % ; main fusionnée sur accord, sans push.
+- Tableau de bord gardé par VibeObs ; départ de nuit chez Atlas = `NUIT DEPART` ; exception aux limites écrite par l'utilisateur seul.
+- Jeux_Claude créé (session dédiée, OpenCode en parallèle, Codex sérialisé) ; maintenance multi-projets : pilote sur Orga par clone hors projet, lots à la session propriétaire.
+- Nuit du 11 au 12/12 : semaine Claude non freinée, sessions gérées par VibeObs ; semaine finie à 39 %, aucune pause.
+- Maintenance du kit : lot A (action P1 vers le backlog) et lot B (suivre trois fichiers) appliqués à ce `/close`, lot C abandonné, lot D appliqué.
+
+## Livrables produits ou modifiés
+- Commités à ce `/close` : `scripts/boucle_delegation.py`, `scripts/maj_tableau_de_bord.py`, `.opencode/plugins/relais.js`, `templates/nuit/.claude/commands/nuit.md`, `.claude/commands/maintenance.md`, `_codex/PREAMBULE.md`, `.gitignore`, `tests_manuels.md`, `roadmap_dynamique.md`, CHANGELOG v8.11.
+- Déjà dans main : sécurité, verrous, `/stop`, quota Codex direct (a4da36c) ; refonte de l'interface (a559cc7).
+- `DEPLOYMENTS.md` (gitignoré) : lignes Jeux_Claude et délégation ajoutées.
+
+## Hypothèses validées / invalidées
+- VALIDE : la boucle tourne sans tokens Claude (7 lots) ; l'interface refondue tient à 360 px sur données réelles.
+- INVALIDE : Codex lancé par la boucle sans `stdin` fermé bloque le verrou global (corrigé).
+- EN ATTENTE : accord d'Atlas et réponse de VertIA_v3 sur `/nuit` ; bilan du pilote Orga ; livraison de Jeux_Claude (samedi 17h).
+
+## Prochaine étape exacte
+Lire le bilan de la session `maintenance-Orga`, vérifier la livraison de Jeux_Claude, puis relancer la garde AUTOMATISATION et reprendre `/nuit` par rôle (`roadmap_dynamique.md` tâches 1 et 2).
+
+## Question bloquante pour la session suivante
+Aucune.

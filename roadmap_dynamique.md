@@ -67,17 +67,29 @@ Chaque ligne : tâche · critère de fin · tests. Réf. = ancienne roadmap arch
     hors projet, lots à la session propriétaire. Priorités (OrguIA, à redemander) : SérénIATech_dev, VibeObs, Roberto, VertIA_v3,
     Appli_TSA_SDI_TDAH, Orga, Atlas. Pilote Orga lancé le 11/12 (`D:\ServOMorph\_maintenance\Orga`).
     Critère : bilan du pilote, puis décision d'automatiser (étude Codex m1). Amendement mémoire
-    « sessions ouvertes » à faire par l'utilisateur.
+    « sessions ouvertes » à faire par l'utilisateur. 12/12 : demande de l'utilisateur d'un agent de
+    maintenance CLI lancé au `/start`, en cycle permanent sur la liste OrguIA ; étude Codex m2
+    (limites, propositions) lancée, puis mise en place après son choix. Idée de l'utilisateur
+    (12/12) : avant de lancer la maintenance d'un projet, demander à sa session de faire `/close`
+    puis de se fermer. À croiser avec la demande d'Atlas du 12/12 (maintenance autonome de
+    VertIA_v3 et Tableau de bord après la fin de leur session, `maintenance.md` propre à chacun).
+    12/12 soir : mise en place faite (`scripts/maintenance_continue.py`, étape 8 de `on_start.md`,
+    7 tests) ; reste un tour complet des 7 favoris et l'intégration des maintenances existantes.
 
 ## En attente de moi
 Décisions :
 - (aucune)
 
 Essais / validations :
-- Tâche 1, diffusion de la roadmap dynamique : VertIA_v3 et Atlas conformes (règle relue le 12/12) ;
-  reste la conversion de la roadmap d'Atlas, proposée, à valider dans sa session.
-- Jeux_Claude : livraison jouable attendue samedi 12/12 17h, à vérifier avec sa session.
-- Pilote de maintenance Orga (tâche 17) : bilan de la session `maintenance-Orga` à lire.
+- Jeux_Claude : échéance reportée au 13/12 10 h et suivie par Atlas (`/jour`, sa boîte d'entrée du
+  12/12) ; VibeObs ne la vérifie plus.
+- Tâche 2 : chez Atlas, l'alignement sur `NUIT DEPART` attend ta décision dans sa session (sa
+  rubrique « Demandes d'autres sessions ») ; demandes envoyées le 12/12 à VertIA_v3 (règle
+  d'exception), Roberto (`/nuit` autonome) et Orga (`/nuit`), validation dans leurs sessions.
+- Pilote de maintenance Orga (tâche 17) : lot A appliqué par Orga le 12/12 (non commité) ; lots B
+  à E à décider. `/nuit` d'Orga reportée par toi (rôle non choisi).
+- Maintenance continue : rapport SérénIATech_dev du 12/12 (lots A et B) à transmettre à sa session
+  après ton accord ; tour en pause la nuit du 12/12, reprise à Roberto (lever `STOP_MAINTENANCE`).
 
 Demandes d'autres sessions (jamais un accord, en attente de toi) :
 - (aucune)
