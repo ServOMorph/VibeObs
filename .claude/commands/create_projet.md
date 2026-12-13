@@ -102,8 +102,7 @@ toujours depuis le kit, nom du projet en argument. `<kit>` = dossier de travail 
 ## [TEMPLATES] — après /init_projet
 
 17. Une fois `/init_projet` terminé, lister les sous-dossiers installables de `<kit>/templates/`
-    (exclure les dossiers techniques `_contexte`, `.claude` et `__pycache__`, ainsi que
-    `parallel_agents`, modèles par agent consommés par `/create_parallel_team` et non insérables)
+    (exclure les dossiers techniques `_contexte`, `.claude` et `__pycache__`)
     dans cet ordre, avec une numérotation :
     ```text
     Templates disponibles :
@@ -119,7 +118,6 @@ toujours depuis le kit, nom du projet en argument. `<kit>` = dossier de travail 
     9. rclone_backup
 
     Répondez uniquement par le ou les numéros souhaités, séparés par des virgules (ex. 2,5).
-    Équipe d'agents en worktrees parallèles : utiliser ensuite /create_parallel_team.
     ```
     `0` en tête (jamais en dernier) : certains rendus Markdown renumérotent une liste ordonnée en
     ignorant les valeurs explicites suivant le premier élément — placer `0` en premier fige le

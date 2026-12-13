@@ -1,4 +1,6 @@
 # Roadmap — Communication agent ↔ orchestrateur (`create_com_agents`)
+
+**Abandonnée le 2026-12-12** (décision de l'utilisateur, tri de la roadmap dynamique) : développement arrêté, phases ouvertes non poursuivies.
 Objectif : commande `create_com_agents` installant un mécanisme de communication en étoile (agent↔orchestrateur) dans un projet cible, unifiant les 3 mécanismes existants non propagés (`roadmap_messages_zones.md` conçu non implémenté, `statut.md` ad hoc de Roberto2/MASCOTTE, `synthese_agents.md` expérimental de jeu_zombies).
 Créée le : 2026-08-12
 
@@ -35,7 +37,7 @@ Créée le : 2026-08-12
 
 ---
 
-## Phase 2 — Pilote sur Meuniers [EN COURS]
+## Phase 2 — Pilote sur Meuniers [ABANDONNÉ]
 
 **Changement de pilote (2026-08-30)** : `D:\ServOMorph\Roberto2` définitivement supprimé du disque — l'installation pilote et les 3 tests réels qui y avaient été menés/prévus sont perdus. Nouveau pilote désigné par l'utilisateur : `D:\ServOMorph\Meuniers` (multi-zones : équipe COMMUNICATION + agent DOCUMENTATION). Pas de `statut.md` ad hoc à convertir sur ce projet — la branche « conversion d'un `statut.md` non conforme » restera non exercée par ce pilote. Les tests ci-dessous sont à refaire intégralement sur Meuniers.
 
@@ -52,7 +54,7 @@ Créée le : 2026-08-12
 
 ---
 
-## Phase 3 — Bilan et propagation (si validé) [TODO]
+## Phase 3 — Bilan et propagation (si validé) [ABANDONNÉ]
 - [ ] Décider du sort de `roadmap_messages_zones.md` (design kit→zone superseded par ce mécanisme) et de `roadmap_synthese_agents.md` de jeu_zombies (mécanisme concurrent, jamais testé en Phase 2 de sa propre roadmap).
 - [ ] Si retenu : propager dans `templates/.claude/commands/start.md`, `templates/.claude/commands/close.md`.
 - [ ] `/doc_sync` : `CHANGELOG.md`, `README.md`, `Protocole_start_close_context.md`.

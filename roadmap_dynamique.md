@@ -55,8 +55,6 @@ Chaque ligne : tâche · critère de fin · tests. Réf. = ancienne roadmap arch
     nuit_chaine phase 4.
 12. **Tests manuels par Roberto.** Envoi de `_contexte/nuit/note_roberto_tests_manuels.md`. Réf.
     nuit_chaine phase 5.
-13. **Suivi et audit des agents.** Artefact commun avec VertIA_v3 : agents, délégations, état,
-    accès au travail. Réf. gestion_limites phase 6.
 14. **Modèles gratuits.** Recherche comparative, choix de l'utilisateur, essai d'un seul service.
     Réf. gestion_limites phase 7.
 15. **Répartition Atlas / VibeObs.** Bascule quand Atlas répond seul à « où en est VertIA_v3 ».

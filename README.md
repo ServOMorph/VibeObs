@@ -17,8 +17,6 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/update` — met à jour les fichiers de protocole dans un projet déjà initialisé, sans toucher aux données projet
 - `/create_memory [alias_zone] [contenu]` — ajoute une entrée dans la mémoire projet persistante (`.claude/memory.md`) ou, si un alias de zone est reconnu, dans la mémoire de cette zone (`<dossier_zone>/_contexte/memory.md`, chargée par `/start`)
 - `/create_agent <chemin_projet_cible> <dossier> [rôle]` — crée un agent (zone à rôle : charte `agent_role.md` + `_contexte/` propre, pilotable par `/start`/`/close`) dans un projet cible ; s'exécute toujours depuis le kit, n'est jamais copiée dans les projets cibles
-- `/create_parallel_team <chemin_projet_cible> <dossier_equipe> [description ou fichier]` — crée une équipe dont chaque membre travaille dans son worktree Git et sa branche isolée ; le coordinateur propose les intégrations, jamais automatiques ; kit uniquement
-- `/create_com_agents <chemin_projet_cible>` — installe un mécanisme de communication hiérarchique (`_contexte/statut.md` mis à jour à chaque `/close`, messages relevés sans effacer une arrivée concurrente) dans un projet cible déjà initialisé ; s'exécute toujours depuis le kit, ne modifie que `start.md`/`close.md` du projet cible
 - `/insert_template <chemin_projet_cible> <nom_template> [dossier_destination]` — insère un template (`templates/<nom>/`) dans un projet cible, résout les placeholders génériques (`{{NOM_PROJET}}`/`{{ALIAS_PROJET}}`/`{{DATE}}`) et ne jamais écraser un fichier déjà présent ; s'exécute toujours depuis le kit, jamais copiée dans les projets cibles
 - `/init_discord_mode <chemin_projet_cible>` — insère le template `discord_com` dans un projet cible et guide la configuration jusqu'à un bot opérationnel (token, channel_id, invitation OAuth2, Message Content Intent, dépendances) ; kit uniquement, s'exécute toujours depuis le kit
 - `/init_intercom <chemin_projet_cible>` — installe la messagerie locale append-only Intercom dans un projet déjà initialisé ; kit uniquement
@@ -86,7 +84,6 @@ VibeObs/
 │   ├── CLAUDE.md                         # règles permanentes
 │   └── commands/                         # /start /close /update /init_projet /create_memory /telephone
 │       │                                 #   + kit uniquement : /create_agent
-│       │                                 #                     /create_parallel_team /create_com_agents
 │       └───────────────────────────────  #                     /cherche_meilleure_action /doc_sync
 │                                          #                     /cherche_fonction /delegation /relais_telephone /nuit
 ├── _contexte/                            # contexte du kit (contexte, signals, archive_decisions)
@@ -140,7 +137,7 @@ VibeObs/
     └── notification/                     # notification systray (icône + bulle Windows), alternative à overlay
 ```
 
-Les commandes `/create_agent`, `/create_parallel_team`, `/create_com_agents`, `/insert_template`, `/cherche_meilleure_action`
+Les commandes `/create_agent`, `/insert_template`, `/cherche_meilleure_action`
 et `/doc_sync` vivent uniquement dans `.claude/commands/` du kit : elles s'exécutent depuis le kit
 et ne sont jamais copiées dans les projets cibles, donc absentes de `templates/`.
 
@@ -162,7 +159,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v8.12** (2026-12-12) : `/delegue_agents` (registre et organigramme des agents), maintenance continue par scripts puis `claude -p` en lecture seule, veille RAM, interface en onglets Suivi et Nuit ; boucle de délégation Codex/OpenCode (v8.11).
+Kit **v9.0** (2026-12-13) : `/create_com_agents` et `/create_parallel_team` retirés ; optimisation RAM (`scripts/optimiser_ram.py`) au lancement de la veille, toutes les 30 min et sous le seuil ; roadmap dynamique triée. Avant : `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 

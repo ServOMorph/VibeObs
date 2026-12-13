@@ -1,4 +1,6 @@
 # Roadmap — Messages entrants par zone (kit → projet cible, sens unique)
+
+**Abandonnée le 2026-12-12** (décision de l'utilisateur, tri de la roadmap dynamique) : développement arrêté, phases ouvertes non poursuivies.
 Objectif : permettre d'écrire, depuis une session du kit, un message immédiat (pas d'attente de `/close`) à destination d'une zone (agent ou racine) d'un projet cible, lu automatiquement à son prochain `/start`.
 Créée le : 2026-08-12
 
@@ -36,7 +38,7 @@ Créée le : 2026-08-12
 
 **Stratégie de déploiement** : implémentation d'abord en pilote isolé sur `Roberto2` (`D:\ServOMorph\Roberto2`, alias `roberto2`, un seul zone racine actuellement), pas dans les templates du kit. Propagation au kit (templates + `.claude/` du kit + autres projets) seulement après validation en conditions réelles.
 
-## Phase 1 — Pilote sur Roberto2 [TODO]
+## Phase 1 — Pilote sur Roberto2 [ABANDONNÉ]
 
 **⚠ Bloqueur (2026-08-30)** : `D:\ServOMorph\Roberto2` définitivement supprimé du disque. Aucune implémentation n'avait commencé, rien de perdu. Choix du pilote de remplacement reporté par l'utilisateur (« on le traitera plus tard »). Phase 1 en pause jusqu'à désignation d'un pilote (projet à zone racine simple, isolé du template). À noter : `roadmap_com_agents.md` se pose explicitement en superseding de ce design — trancher fusion vs maintien avant de relancer.
 
@@ -48,7 +50,7 @@ Créée le : 2026-08-12
 
 ---
 
-## Phase 2 — Validation en conditions réelles [TODO]
+## Phase 2 — Validation en conditions réelles [ABANDONNÉ]
 - [ ] Depuis une session du kit, écrire un message réel dans `messages.md` (niveau normal) de Roberto2, lancer `/start roberto2` dans le projet cible, vérifier affichage + purge.
 - [ ] Depuis une session du kit, écrire un message réel dans `urgent.md` (niveau urgent) pendant qu'une session tourne dans Roberto2, vérifier qu'il est capté avant l'action significative suivante.
 - [ ] Bilan : garder tel quel, ajuster (format, fréquence de check, position dans les fichiers), ou écarter.
@@ -57,7 +59,7 @@ Créée le : 2026-08-12
 
 ---
 
-## Phase 3 — Déploiement kit (si validé) [TODO]
+## Phase 3 — Déploiement kit (si validé) [ABANDONNÉ]
 - [ ] Retirer le pilote du bloc "Spécificités projet" de Roberto2, promouvoir en étape/section native dans `templates/.claude/commands/start.md` et `templates/.claude/CLAUDE.md`.
 - [ ] Répercuter dans `.claude/commands/start.md` et `.claude/CLAUDE.md` (kit).
 - [ ] `/doc_sync` : `CHANGELOG.md`, `README.md`, `Protocole_start_close_context.md`.

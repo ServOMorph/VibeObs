@@ -30,7 +30,7 @@ Créée le : 2026-08-15
 
 ---
 
-## Phase 2 — Conception de la commande d'insertion de template [EN COURS]
+## Phase 2 — Conception de la commande d'insertion de template [FAIT]
 - [x] Trancher le nom et la portée de la commande : `/insert_template <chemin_projet_cible> <nom_template> [dossier_destination]`, généraliste (validé par l'utilisateur).
 - [x] Définir le mécanisme de placeholders : résolution à l'insertion, vocabulaire générique `{{NOM_PROJET}}`/`{{ALIAS_PROJET}}`/`{{DATE}}`, tout token hors de cette liste bloque le fichier concerné (validé par l'utilisateur).
 - [x] Définir la détection d'installation déjà présente (idempotence) : jamais d'écrasement silencieux, fichiers déjà présents listés et laissés intacts (validé par l'utilisateur).

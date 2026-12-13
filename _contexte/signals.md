@@ -1,4 +1,4 @@
-# Signals — VibeObs (MAJ 2026-12-12 soir)
+# Signals — VibeObs (MAJ 2026-12-13 matin)
 
 ## Actions ouvertes — pilotage
 
@@ -12,9 +12,9 @@
 - Surveiller l'agent AUTOMATISATION de `SérénIATech_dev` comme Atlas (ordre du 06/12) : envois externes en brouillon puis accord, fichier `STOP`, registre et journal dans sa charte (consignes, pas de blocage technique). La garde est une tâche de fond liée à la session VibeObs, à relancer à chaque `/start`. Moteur d'e-mails de campagne en mode test (relevé du 06/12), liens sur `localhost`. 09/12 puis 11/12 : alertes hors périmètre classées attendues par l'utilisateur (le 11/12 : `.gitignore`, `Communication/mail/.env.example`, `agenda_reader.py`) ; garde relancée le 11/12, à relancer au prochain `/start`.
   - fait quand: les cas de `tests_manuels.md` (garde) sont exercés et la relance de la garde est automatique ou écartée.
   - réf: `scripts/garde_automatisation.py` ; `tests_manuels.md` ; `C:\Users\raph6\Documents\SerenIATech\SérénIATech_dev\AUTOMATISATION\agent_role.md`.
-- Travaux n°2 (modèle d'organisation réutilisable), n°3 (relecture du suivi des agents, lignes 401-838) et n°4 (onglet Sessions) : sans décision. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
+- Travaux n°2 (modèle d'organisation réutilisable) et n°4 (onglet Sessions) : sans décision ; n°3 (suivi des agents) abandonné le 12/12. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
   - fait quand: les travaux 2, 3 et 4 sont faits ou écartés.
-  - réf: `pilotage.md` ; `_docs/archives/roadmap_gestion_limites.md` phases 2, 4, 5 et 6.
+  - réf: `pilotage.md` ; `_docs/archives/roadmap_gestion_limites.md` phases 2, 4 et 5.
 - Demande du 30/11 22:24 (relancer de nuit les sessions qui en ont besoin) : feu vert GPU donné à VertIA_v3 le 30/11 23:50 ; VertIA_v3 et Atlas accompagnées jusqu'au 01/12 ; aucune décision pour les autres sessions liées à la formation. Retrait proposé à l'utilisateur.
   - fait quand: les relances restantes sont faites ou écartées, ou le retrait est accepté.
   - réf: `pilotage.md` demandes 16 à 23.
@@ -43,6 +43,9 @@
   - fait quand: les projets de `DEPLOYMENTS.md` reçoivent `init_projet` et la section `IA locale et GPU` à jour par `/update` (sessions ouvertes proposées une par une), ou le report à la prochaine diffusion est décidé par l'utilisateur. 2026-11-24 : `/update` v8.1 diffusé à 23 projets sans session (actions classées « Plus tard ») ; VertIA_v3 refuse provisoirement (à reproposer après son `/close`), Creation llm sans réponse ; restent les projets à session ouverte et Nettoyage_PC (sans git). 2026-11-25 : les fichiers diffusés n'ont pas changé entre v8.1 et v8.3 hors en-tête de version du protocole. 2026-11-30 : v8.5 ajoute à `telephone.md` la règle « commande à taper en bloc de code », non diffusée.
   - réf: `templates/.claude/commands/init_projet.md` ; `templates/.claude/CLAUDE.md` ; `DEPLOYMENTS.md` ; `CHANGELOG.md` v8.0 et v8.1 ; `D:\ServOMorph\VertIA_v3\_docs\benchmark_texte_methodes.md`.
 ### P2 — suite identifiée
+- Protocole RAM ComfyUI (12/12) : message envoyé à VertIA_v3 (arrêt, note de la génération, relance à la demande de VibeObs sous 10 % de RAM libre) et tâche de recherche « éviter la saturation RAM par ComfyUI » à inscrire dans sa roadmap ; validation par l'utilisateur dans sa session. VibeObs n'arrête jamais ComfyUI lui-même.
+  - fait quand: VertIA_v3 confirme les deux points, et un premier arrêt-relance a eu lieu ou la tâche de recherche est close.
+  - réf: `scripts/veille_ram.py` ; `scripts/optimiser_ram.py` ; `_contexte/on_start.md` étape 9.
 - Atlas : répartition validée le 05/12 (`DOCUMENTATION/30_decisions/responsabilites_atlas_vibeobs.md`) ; antérieurement, répartition rapportée par Atlas (VibeObs garde quotas et journal du tableau, Atlas reprend le classement des sessions), à confirmer par l'utilisateur ; relevé et actions envoyés le 30/11 23:51 ; bascule de la phase 8 à décider.
   - fait quand: la répartition est confirmée ou écartée, et la phase 8 appliquée ou écartée.
   - réf: `_docs/archives/roadmap_gestion_limites.md` phase 8 ; `pilotage.md` demandes 7, 12, 13 et 18.
@@ -75,7 +78,7 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- 12/12 22:30 (daté) : dépôt sur main, rien poussé. Tâches de fond liées à la session : veille des quotas, garde AUTOMATISATION, veille RAM (`scripts/veille_ram.py --sortir`, alerte sous 20 % soit 9,8 Go), surveillance du seuil de 12 % de la semaine Claude (semaine à 10 % à 22:24). Consigne de la nuit du 12/12 : à 12 %, demander l'arrêt à toutes les sessions sauf VibeObs, Notes (gérée par l'utilisateur), Jeux_Claude (tourne toute la nuit, démo le 13/12 au matin, consommation à mesurer) et Atlas (reste ouvert, ne dirige plus que Jeux_Claude). Budget semaine : 9 points par jour (`seuil_7j_budget_jour`).
+- 13/12 08:45 (daté) : semaine Claude à 12 % (relevé 08:42), seuil de nuit atteint le 12/12 à 23:33 ; arrêts demandés : OrguIA close (236d3c8), vibeobs-a3 sans retour, VertIA_v3 a refusé (mandat direct jusqu'à 10 h sur Jeux_Claude), Atlas hors ligne (message en file). Veille RAM de la nuit au seuil de 10 % ; `on_start.md` relance à 20 %.
 - Passerelle sur 5000 (`D:/ServOMorph/Roberto/PASSERELLE/`), interface VibeObs sur 5101 (onglets Suivi et Nuit, relancée le 12/12 22:15).
 - Promesse à VertIA_v3 : la prévenir si OpenCode passe à SEUIL ou BLOQUE, ou Codex à SEUIL ou ECHEC répété. Flags de blocage (`~/.codex/*.flag`) : aucun posé le 11/12 ; levée par l'utilisateur seul.
 - `opencode.json` (permissions élargies : `D:\ServOMorph\*`, git add/commit, gh repo create), `scripts/boucle_delegation.py` et `.claude/commands/relais_telephone.md` (modifiés) : origine inconnue, laissés hors commit. `scripts/maj_tableau_de_bord.py` et `.opencode/plugins/relais.js` suivis depuis le 12/12 (décision du 11/12).
@@ -83,26 +86,27 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 
 ## Dernière session
 
-# Session du 2026-12-12 (soirée)
+# Session du 2026-12-12 (nuit)
 
 ## Décisions prises
-- Tout agent lancé passe par `/delegue_agents` (registre, relance au plus deux fois, organigramme dans l'interface).
-- Maintenance continue : scripts puis session `claude -p` neuve par projet, `/close` et fermeture de la session du projet avant ; 7 favoris OrguIA relus à chaque cycle ; un tour par jour, 30 min par projet, pause à 70 %.
-- Veille RAM permanente, alerte sous 20 % avec candidats à fermer (urgence VertIA bloqué sur une cinématique).
-- Interface : onglets « Suivi » (accueil : quotas, RAM, maintenance, agents…) et « Nuit » (alertes comprises).
-- Nuit du 12/12 : à 12 % de la semaine, arrêt de toutes les sessions sauf VibeObs, Notes, Jeux_Claude et Atlas ; maintenance en pause.
+- Optimisation RAM (portage de TableauDeBord) : au lancement de la veille, toutes les 30 min et sous le seuil ; ComfyUI et VertIA exclus.
+- Roadmap dynamique triée par l'utilisateur : tâches 13, 18, 19 abandonnées ; 4 roadmaps archivées marquées ABANDONNÉ.
+- `/create_com_agents` et `/create_parallel_team` supprimés du kit (bump majeur v9.0).
+- Protocole RAM ComfyUI : à l'alerte sous 10 %, VibeObs demande à VertIA_v3 d'arrêter ComfyUI, de noter la génération et de relancer.
+- Nuit du 12/12 : rien de la roadmap lancé ; seuil de la veille RAM abaissé à 10 % pour la nuit.
 
 ## Livrables produits ou modifiés
-- Nouveaux : `/delegue_agents`, `scripts/agents.py`, `scripts/maintenance_continue.py`, `scripts/veille_ram.py` et leurs tests (5 et 7 OK).
-- Modifiés : `run_ui.py` (`/api/agents`, `/api/ram`, `/api/maintenance`), `ui/index.html`, `scripts/verrous.py` et `/stop` (cible maintenance), `_contexte/on_start.md` (étapes 7 et 8).
+- Nouveaux : `scripts/optimiser_ram.py`, `scripts/test_optimiser_ram.py` (7 OK).
+- Modifiés : `scripts/veille_ram.py`, `_contexte/on_start.md` (étape 9), `roadmap_dynamique.md`, `pilotage.md`, README, `llms.txt`, DOCUMENTATION (INDEX, protocole), `create_projet.md`, `check_kit.py`.
+- Supprimés : 2 commandes, `templates/parallel_agents/`, guide `equipes_paralleles.md`, `tests/test_parallel_team_assets.py`.
 
 ## Hypothèses validées / invalidées
-- VALIDE : analyse en lecture seule par `claude -p` (rapport SérénIATech_dev utile, Bash refusé et non contourné).
-- INVALIDE : « la boucle de délégation tourne en permanence » -> lancement ponctuel, à relancer après chaque dépôt de brief.
-- EN ATTENTE : consommation de Jeux_Claude sur la nuit ; `/nuit` chez Atlas, VertIA_v3 et Orga.
+- VALIDE : exclusion par ligne de commande (le chemin seul a laissé vider ComfyUI au premier essai).
+- INVALIDE : « l'optimisation suffit sous ComfyUI » -> gain de 66 Mo pour 23,6 Go pris ; arrêt-relance par VertIA_v3.
+- EN ATTENTE : validation par l'utilisateur, dans la session VertIA_v3, du protocole RAM et de la tâche de recherche.
 
 ## Prochaine étape exacte
-Au matin : relever la consommation de la semaine pour Jeux_Claude, puis lever `STOP_MAINTENANCE` et reprendre le tour à Roberto ; transmettre les lots A et B à SérénIATech_dev.
+Lever `STOP_MAINTENANCE` et reprendre le tour à Roberto ; transmettre les lots A et B à SérénIATech_dev après accord ; vérifier la confirmation de VertIA_v3 sur le protocole RAM.
 
 ## Question bloquante pour la session suivante
 Aucune.

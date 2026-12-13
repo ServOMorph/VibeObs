@@ -299,3 +299,4 @@
 - 2026-11-30 (soir) : la limite hebdomadaire Claude ne freine ni n'arrête plus les sessions (limite atteinte : abonnement supérieur) ; la fenêtre 5 h reste tenue à 80 / 90 / 95 %. [remplacée le 2026-12-11 : Claude Max, semaine réactivée]
 - 2026-12-01 : abonnement OpenCode Go réservé à l'usage manuel de l'utilisateur, aucune session ne l'appelle ; VibeObs en suit le quota comme celui de Codex. [remplacée le 2026-12-11 : OpenCode ouvert à VibeObs, arrêt à 30 %]
 - 2026-12-06 : chaîne de nuit VibeObs → Atlas → VertIA_v3 (ordres valables comme consignes, garde-fous maintenus, seule VertIA_v3 libère la VRAM) ; interface locale derrière la passerelle à la place de l'artifact ; agent AUTOMATISATION surveillé, tout envoi externe en brouillon puis accord.
+- 2026-12-07 : nuit refondue : Atlas orchestre et détient mission et données ; VibeObs contrôle la conformité sans les lire ; une commande `/nuit` par rôle ; aucune session ne doit pouvoir prendre le contrôle de toutes.

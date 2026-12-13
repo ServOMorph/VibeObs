@@ -97,7 +97,9 @@ l'utilisateur. Environ 8 points de fenêtre 5 h pour 1 point de semaine.
 **⏸ Checkpoint** — Demander à l'utilisateur de faire `/compact` avant de continuer.
 Attendre sa réponse écrite. Ne pas commencer la phase suivante sans confirmation.
 
-## Phase 6 — Suivi et audit des agents (artefact commun avec VertIA_v3) [TODO]
+## Phase 6 — Suivi et audit des agents (artefact commun avec VertIA_v3) [ABANDONNÉ]
+
+Abandonnée le 2026-12-12 (décision de l'utilisateur, tri de la roadmap dynamique, ex-tâche 13).
 
 Demande de l'utilisateur du 2026-11-29 : VertIA_v3 crée un artefact de suivi des sessions
 orchestrateur-agents ; VertIA_v3 et VibeObs le font évoluer ensemble.

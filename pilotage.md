@@ -24,7 +24,7 @@ La session principale est l'orchestrateur : elle seule questionne l'utilisateur 
 | 2 | Organisation orchestrateur et agents, échanges avec VertIA_v3 | en cours | essai, retours à VertIA_v3 | `pilotage.md` | limites, ph. 5 |
 | 3 | Tableau de bord complet, lisible, mis à jour régulièrement | livré non vérifié (version 28, 30/11 : travaux classés par urgence en tête d'accueil) | onglet Sessions encore noté sur les réponses du 28/11 ; rythme de mise à jour | artefact Dashboard | limites, ph. 4 |
 | 4 | Seuils validés et mode réserve (notes sur Haiku) | seuils en service | mode réserve appliqué à la main | `scripts/veille_limite.py` | limites, ph. 5 |
-| 5 | Suivi et audit des agents, page commune avec VertIA_v3 | relecture partielle envoyée le 30/11 (6 remarques) | retour de VertIA_v3 ; reste de la page à relire | page tenue par VertIA_v3 | limites, ph. 6 |
+| 5 | Suivi et audit des agents, page commune avec VertIA_v3 | abandonné le 12/12 (décision de l'utilisateur, tri de la roadmap) | aucune | page tenue par VertIA_v3 | limites, ph. 6 (abandonnée) |
 | 6 | OpenCode arrêté, surveillance de son quota | bloqué dans les scripts de VibeObs (flag), testé | lire son quota ; copies des autres projets et modèle du kit inchangés | `_codex/`, `delegation.md` | limites, ph. 2 |
 | 7 | Agent collecteur Atlas, toutes les sessions (nouveau projet) | projet créé, session ouverte le 30/11, agent à concevoir | session Atlas (`atlas-82`) : conception et roadmap ; déclarer Atlas à `vram_lock.py` | | à créer dans le projet |
 | 8 | Déléguer à Antigravity | écarté selon l'étude (FAQ Google, offres grand public) | information à l'utilisateur | | limites, ph. 7 |

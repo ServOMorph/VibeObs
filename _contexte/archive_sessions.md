@@ -2245,3 +2245,27 @@ Lire le bilan de la session `maintenance-Orga`, vérifier la livraison de Jeux_C
 
 ## Question bloquante pour la session suivante
 Aucune.
+---
+# Session du 2026-12-12 (soirée)
+
+## Décisions prises
+- Tout agent lancé passe par `/delegue_agents` (registre, relance au plus deux fois, organigramme dans l'interface).
+- Maintenance continue : scripts puis session `claude -p` neuve par projet, `/close` et fermeture de la session du projet avant ; 7 favoris OrguIA relus à chaque cycle ; un tour par jour, 30 min par projet, pause à 70 %.
+- Veille RAM permanente, alerte sous 20 % avec candidats à fermer (urgence VertIA bloqué sur une cinématique).
+- Interface : onglets « Suivi » (accueil : quotas, RAM, maintenance, agents…) et « Nuit » (alertes comprises).
+- Nuit du 12/12 : à 12 % de la semaine, arrêt de toutes les sessions sauf VibeObs, Notes, Jeux_Claude et Atlas ; maintenance en pause.
+
+## Livrables produits ou modifiés
+- Nouveaux : `/delegue_agents`, `scripts/agents.py`, `scripts/maintenance_continue.py`, `scripts/veille_ram.py` et leurs tests (5 et 7 OK).
+- Modifiés : `run_ui.py` (`/api/agents`, `/api/ram`, `/api/maintenance`), `ui/index.html`, `scripts/verrous.py` et `/stop` (cible maintenance), `_contexte/on_start.md` (étapes 7 et 8).
+
+## Hypothèses validées / invalidées
+- VALIDE : analyse en lecture seule par `claude -p` (rapport SérénIATech_dev utile, Bash refusé et non contourné).
+- INVALIDE : « la boucle de délégation tourne en permanence » -> lancement ponctuel, à relancer après chaque dépôt de brief.
+- EN ATTENTE : consommation de Jeux_Claude sur la nuit ; `/nuit` chez Atlas, VertIA_v3 et Orga.
+
+## Prochaine étape exacte
+Au matin : relever la consommation de la semaine pour Jeux_Claude, puis lever `STOP_MAINTENANCE` et reprendre le tour à Roberto ; transmettre les lots A et B à SérénIATech_dev.
+
+## Question bloquante pour la session suivante
+Aucune.

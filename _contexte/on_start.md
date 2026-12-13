@@ -58,3 +58,9 @@ passage en force. Un relevé cité est daté ; toute autre valeur se relit par l
 | `DEJA EN COURS` | ne pas relancer |
 | `ARRET` | ne pas relancer avant `/stop lever maintenance` |
 
+9. Veille et optimisation RAM (décision du 2026-12-12) : lancer en tâche de fond
+   `python scripts/veille_ram.py --sortir --optimiser --periode-optim 1800`. Optimisation au lancement,
+   puis toutes les 30 min, et dès que la RAM disponible passe sous 20 % (pause de 5 min entre deux) ;
+   ComfyUI et VertIA exclus (`scripts/optimiser_ram.py`). Sortie code 2 (alerte persistante après
+   optimisation) : prévenir l'utilisateur avec les candidats à fermer, puis relancer la commande.
+

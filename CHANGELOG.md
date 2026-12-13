@@ -3,6 +3,18 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.0 — 2026-12-13
+
+### Supprimé
+- `/create_com_agents` et `/create_parallel_team` (décision de l'utilisateur du 2026-12-12 : développement arrêté), avec `templates/parallel_agents/`, le guide `DOCUMENTATION/20_guides/equipes_paralleles.md` et `tests/test_parallel_team_assets.py` ; références retirées de README, `llms.txt`, `INDEX.md`, `protocole_vibecoding.md`, `/create_projet` et `check_kit.py`.
+
+### Ajouté
+- `scripts/optimiser_ram.py` (portage amélioré de TableauDeBord) : vidage de la mémoire de travail des processus de plus de 250 Mo, exclusion de ComfyUI et VertIA par ligne de commande, mode simulation ; 7 tests.
+- `scripts/veille_ram.py` : `--optimiser`, `--pause-optim`, `--periode-optim` ; étape 9 de `on_start.md` (optimisation au lancement, toutes les 30 min et sous 20 %).
+
+### Modifié
+- `roadmap_dynamique.md` triée : tâches 13 (suivi et audit des agents), 18 et 19 abandonnées ; roadmaps archivées correspondantes marquées ABANDONNÉ ; `roadmap_template_roberto.md` marquée terminée.
+
 ## v8.12 — 2026-12-12
 
 ### Ajouté

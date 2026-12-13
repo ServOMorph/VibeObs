@@ -1,6 +1,9 @@
 # Signals — documentation   (MAJ 2026-11-22)
 
 ## Actions ouvertes
+- [P2|ouvert|source=kit] Constater le retrait du guide `20_guides/equipes_paralleles.md` et des mentions de `/create_parallel_team` et `/create_com_agents` (INDEX, `protocole_vibecoding.md`), fait par le kit le 2026-12-12 sur décision de l'utilisateur, et vérifier qu'aucun autre document ne les cite
+  - fait quand: la zone documentation a relu INDEX et `10_concepts/` et clos ou corrigé
+  - réf: `DOCUMENTATION/INDEX.md` ; `CHANGELOG.md` v9.0
 - [P2|ouvert|source=kit] Actualiser l'étude des IA gratuites (« rien testé » : Antigravity essayé le 08/12) et l'INDEX de `prises_de_controle.md` (cas 9 et 10)
   - fait quand: document et lignes d'INDEX à jour, ou décision de les laisser.
   - réf: DOCUMENTATION/40_specs/delegation_ia_gratuites.md, DOCUMENTATION/30_decisions/prises_de_controle.md

@@ -65,7 +65,15 @@ def main():
     p.add_argument("--intervalle", type=int, default=10)
     p.add_argument("--sortir", action="store_true")
     p.add_argument("--etat", action="store_true")
+    p.add_argument("--optimiser", action="store_true")
+    p.add_argument("--pause-optim", type=int, default=300)
+    p.add_argument("--periode-optim", type=int, default=0)
     a = p.parse_args()
+    derniere_optim = 0.0
+    if a.periode_optim:
+        from optimiser_ram import optimiser, resume
+        derniere_optim = time.monotonic()
+        print(datetime.now().strftime("%Y-%m-%d %H:%M:%S ") + resume(optimiser()), flush=True)
     total, dispo = memoire()
     seuil = a.seuil_mo or int(total * a.seuil_pct / 100)
     if a.etat:
@@ -75,6 +83,17 @@ def main():
     en_alerte = False
     while True:
         total, dispo = memoire()
+        if a.periode_optim and time.monotonic() - derniere_optim >= a.periode_optim:
+            from optimiser_ram import optimiser, resume
+            derniere_optim = time.monotonic()
+            print(datetime.now().strftime("%Y-%m-%d %H:%M:%S ") + resume(optimiser()), flush=True)
+            total, dispo = memoire()
+        if dispo < seuil and not en_alerte and a.optimiser and \
+                time.monotonic() - derniere_optim >= a.pause_optim:
+            from optimiser_ram import optimiser, resume
+            derniere_optim = time.monotonic()
+            print(datetime.now().strftime("%Y-%m-%d %H:%M:%S ") + resume(optimiser()), flush=True)
+            total, dispo = memoire()
         if dispo < seuil and not en_alerte:
             print(rapport(total, dispo, seuil), flush=True)
             if a.sortir:

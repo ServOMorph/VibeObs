@@ -2,7 +2,7 @@
 
 > Kit de protocole Claude Code pour le vibecoding long : commandes /start, /close, /init_projet, /update, /create_memory qui persistent le contexte entre sessions. Zéro infrastructure, multi-zones, délégation locale Ollama optionnelle.
 
-Version : v8.12 (2026-12-12).
+Version : v9.0 (2026-12-13).
 
 ## Quoi
 
@@ -23,8 +23,6 @@ Protocole destiné aux projets développés avec Claude Code sur de longues pér
 - `/update` : met à jour les fichiers du protocole dans un projet déjà initialisé, sans toucher aux données projet.
 - `/create_memory` : ajoute une entrée dans la mémoire projet persistante.
 - `/create_agent <chemin_projet_cible> <dossier> [rôle]` : crée un agent (zone à rôle) dans un projet cible (kit uniquement).
-- `/create_parallel_team <chemin_projet_cible> <dossier_equipe> [description]` : crée une équipe d'agents avec branches et worktrees Git isolés (kit uniquement).
-- `/create_com_agents <chemin_projet_cible>` : installe une communication hiérarchique avec statuts et messages sans perte à la relève (kit uniquement).
 - `/cherche_meilleure_action [décision]` : aide à la décision basée sur le contexte de la zone (kit uniquement).
 - `/doc_sync` : synchronise la documentation du kit (kit uniquement).
 - `/create_projet <nom_projet>` : crée un projet vierge (Git local ou dépôt GitHub), puis `/init_projet` et templates optionnels (kit uniquement).
@@ -54,7 +52,7 @@ Protocole destiné aux projets développés avec Claude Code sur de longues pér
 - `Protocole_start_close_context.md` : documentation complète (stratégie de contexte, modèles, formats canoniques, intégration Ollama).
 - `CHANGELOG.md` : historique des versions.
 - `scripts/` : scripts utilitaires du kit (`backup_file.py`, `deploy_create_memory.py`, `check_kit.py`, `check_docs.py`).
-- `templates/` : patron complet à copier dans un projet cible (`.claude/commands/`, `_contexte/`, `ollama_call.py`, `roadmap_TEMPLATE.md`) et templates insérables (`control_PC`, `delegation`, `discord_com`, `intercom`, `netlify`, `notification`, `ollama`, `overlay`, `rclone_backup`) ; `parallel_agents` : modèles consommés par `/create_parallel_team`, non insérable.
+- `templates/` : patron complet à copier dans un projet cible (`.claude/commands/`, `_contexte/`, `ollama_call.py`, `roadmap_TEMPLATE.md`) et templates insérables (`control_PC`, `delegation`, `discord_com`, `intercom`, `netlify`, `notification`, `ollama`, `overlay`, `rclone_backup`).
 - `DOCUMENTATION/` : base de connaissance interne (agent dédié), à consulter via `DOCUMENTATION/INDEX.md`.
 - `base_connaissances/` : audit reproductible des projets déployés (frictions terrain, patterns, propositions d'amélioration).
 - `_archives/` : fichiers archivés (rien n'est supprimé).
