@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import veille_limite as veille
@@ -78,6 +79,15 @@ class Regles(unittest.TestCase):
         self.ecrire({**VALIDES, "semaine_ignoree": "oui"})
         with self.assertRaises(veille.ReglesInvalides):
             veille.charger_regles(self.chemin)
+
+    def test_lecture_fable_et_remise_a_zero(self):
+        texte = ("Current session: 21% used \u00b7 2h 26m of 5h \u00b7 resets Dec 13, 1:40pm\n"
+                 "Current week (all models): 15% used \u00b7 day 1 of 7 \u00b7 resets Dec 19, 5pm\n"
+                 "Current week (Fable): 4% used \u00b7 resets Dec 19, 5pm\n")
+        sortie = mock.Mock(stdout=json.dumps({"result": texte}))
+        with mock.patch.object(veille.subprocess, "run", return_value=sortie):
+            self.assertEqual(veille.lire(), {"5h": (21, "Dec 13, 1:40pm"), "semaine": (15, "Dec 19, 5pm"),
+                                             "fable": (4, "Dec 19, 5pm")})
 
     def test_intervalle(self):
         for a, attendu in ((69, veille.INTERVALLE), (70, veille.INTERVALLE_PROCHE)):

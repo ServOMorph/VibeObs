@@ -30,8 +30,9 @@ CLES = {
     "semaine": ("seuil_7j_ralentir", "seuil_7j_arreter", "seuil_7j_reserve", "seuil_7j_arret_total"),
 }
 MOTIFS = {
-    "5h": r"Current session: (\d+)% used(?: · resets ([^\n]+))?",
-    "semaine": r"Current week \(all models\): (\d+)% used(?: · resets ([^\n]+))?",
+    "5h": r"Current session: (\d+)% used(?:[^\n]*?· resets ([^\n]+))?",
+    "semaine": r"Current week \(all models\): (\d+)% used(?:[^\n]*?· resets ([^\n]+))?",
+    "fable": r"Current week \(Fable\): (\d+)% used(?:[^\n]*?· resets ([^\n]+))?",
 }
 NIVEAUX = ("NORMAL", "RALENTIR", "ARRETER", "RESERVE", "ARRET_TOTAL")
 VERROU = Path(__file__).with_name("STOP_VEILLE")
