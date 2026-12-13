@@ -142,3 +142,12 @@ Sur le téléphone, ouvrir la passerelle Roberto puis `/vibeobs/`. Attendu :
 - tuiles lisibles sans défilement horizontal ;
 - chaque tuile s'ouvre au toucher et montre le détail, avec une seule « Donnée brute » ;
 - la tuile Roadmap affiche la tâche en cours.
+
+## Restauration des fenêtres après redémarrage
+
+Fermer la session Windows ou redémarrer le PC, puis attendre 3 minutes après l'ouverture de session :
+- Chrome et VS Code se rouvrent ;
+- chaque fenêtre retrouve son écran, sa taille, son état (agrandie ou non) et son bureau virtuel ;
+- Chrome reste affiché sur tous les bureaux ;
+- le fichier `_contexte/fenetres/demarrage.log` indique « fenêtres replacées : N sur M ».
+Les consoles (Terminal, PowerShell, sessions Claude) et les dossiers de l'Explorateur ne sont pas relancés : s'ils sont ouverts, ils sont seulement replacés.
