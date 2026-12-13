@@ -55,4 +55,4 @@ Tâches répétitives / templated / sensibles : `python ollama_call.py "<prompt>
 
 ## Commandes du kit
 
-`/start`, `/close`, `/init_projet`, `/update`, `/create_memory` (déployées dans les projets) ; kit uniquement : `/create_agent`, `/insert_template`, `/init_discord_mode`, `/init_intercom`, `/cherche_meilleure_action`, `/doc_sync`, `/cherche_fonction`. Les équipes utilisent `team.md`. Intercom relie des projets distincts via des boîtes de réception locales. Détails : README et guides 20_.
+`/start`, `/close`, `/init_projet`, `/update`, `/create_memory` (déployées dans les projets) ; kit uniquement : `/create_agent`, `/insert_template`, `/init_intercom`, `/cherche_meilleure_action`, `/doc_sync`, `/cherche_fonction`. Les équipes utilisent `team.md`. Intercom relie des projets distincts via des boîtes de réception locales. Détails : README et guides 20_.

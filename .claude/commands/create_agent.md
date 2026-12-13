@@ -110,12 +110,6 @@ elle s'exécute toujours depuis le kit, projet cible en premier argument.
     les données sensibles déclarées dans <fichier lu> (section « Données
     sensibles ») : <liste>, ainsi que tout fichier .env`. Aucun de ces fichiers,
     section absente ou vide : `- Ne jamais lire ni écrire de fichier .env`.
-   - **Agent Discord** (dossier nommé `DISCORD` ou rôle mentionnant Discord/bot) :
-     demander si l'utilisateur veut insérer le template `templates/discord_com/`
-     dans le dossier de l'agent (`<dossier>/discord_com/`). Par défaut oui.
-     Refus → aucune insertion. Accord → l'insertion est faite en [ECRITURE] ;
-     la configuration (token, channel_id, invitation OAuth2, Message Content
-     Intent) reste à faire ensuite via `/init_discord_mode <projet_cible>`.
 
 6. Analyse du projet cible pour `{{STACK}}` — **uniquement si le résultat sera
    utilisé** (mode création, ou mode conversion avec `contexte.md` absent ou
@@ -191,17 +185,6 @@ elle s'exécute toujours depuis le kit, projet cible en premier argument.
      Report accepté : créer l'agent avec la casse actuelle et ajouter dans
      son `signals.md` une action P2 de renommage listant les références
      fonctionnelles à aligner.
-
-   Template Discord (les deux modes) — si l'insertion a été acceptée en
-   [COLLECTE] : copier `templates/discord_com/` (récursif, hors `analysis/`,
-   copie brute) vers `<projet_cible>/<dossier>/discord_com/`, sans écraser un
-   fichier déjà présent ; créer `config_bot_discord.json` depuis
-   `config_bot_discord.example.json` (`enabled: false`) et `.env` depuis
-   `.env.example` (jamais construire son contenu). Ne pas configurer ni lancer
-   le bot ici — renvoyer à `/init_discord_mode`. Signaler que la commande
-   `/discord_loop` livrée dans le template n'est active que copiée dans
-   `<projet_cible>/.claude/commands/` (hors périmètre agent) — laisser
-   l'utilisateur trancher.
 
 8. Ajouter une ligne à `<racine du kit>/AGENTS_REGISTRY.md` (créer le fichier
    avec son en-tête standard s'il n'existe pas) :

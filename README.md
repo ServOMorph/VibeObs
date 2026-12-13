@@ -18,7 +18,6 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/create_memory [alias_zone] [contenu]` — ajoute une entrée dans la mémoire projet persistante (`.claude/memory.md`) ou, si un alias de zone est reconnu, dans la mémoire de cette zone (`<dossier_zone>/_contexte/memory.md`, chargée par `/start`)
 - `/create_agent <chemin_projet_cible> <dossier> [rôle]` — crée un agent (zone à rôle : charte `agent_role.md` + `_contexte/` propre, pilotable par `/start`/`/close`) dans un projet cible ; s'exécute toujours depuis le kit, n'est jamais copiée dans les projets cibles
 - `/insert_template <chemin_projet_cible> <nom_template> [dossier_destination]` — insère un template (`templates/<nom>/`) dans un projet cible, résout les placeholders génériques (`{{NOM_PROJET}}`/`{{ALIAS_PROJET}}`/`{{DATE}}`) et ne jamais écraser un fichier déjà présent ; s'exécute toujours depuis le kit, jamais copiée dans les projets cibles
-- `/init_discord_mode <chemin_projet_cible>` — insère le template `discord_com` dans un projet cible et guide la configuration jusqu'à un bot opérationnel (token, channel_id, invitation OAuth2, Message Content Intent, dépendances) ; kit uniquement, s'exécute toujours depuis le kit
 - `/init_intercom <chemin_projet_cible>` — installe la messagerie locale append-only Intercom dans un projet déjà initialisé ; kit uniquement
 - `/intercom_inbox` — lit la boîte Intercom ; disponible dans le kit et copiée par `/init_intercom` dans le projet cible
 - `/intercom_listen` — surveille la boîte Intercom dans un terminal persistant ; disponible dans le kit et copiée par `/init_intercom` dans le projet cible
@@ -131,7 +130,6 @@ VibeObs/
     ├── AGENTS.md                         # équivalent CLAUDE.md pour agents non-Claude (Codex, ChatGPT...), sur confirmation
     └── GEMINI.md                         # équivalent CLAUDE.md spécifique à Gemini, sur confirmation
     ├── control_PC/                       # template local de contrôle visuel, macros et workflows par application
-    ├── discord_com/                      # intégration Discord ↔ Claude Code, généricisée depuis Agents_IA_V2
     ├── netlify/                          # déploiement Netlify : CLI, API REST générique et CI Git
     ├── overlay/                          # overlay néon plein écran, signal de fin de tâche d'agent
     └── notification/                     # notification systray (icône + bulle Windows), alternative à overlay
@@ -159,7 +157,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v9.0** (2026-12-13) : `/create_com_agents` et `/create_parallel_team` retirés ; optimisation RAM (`scripts/optimiser_ram.py`) au lancement de la veille, toutes les 30 min et sous le seuil ; roadmap dynamique triée. Avant : `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
+Kit **v9.1** (2026-12-13) : template `discord_com` et `/init_discord_mode` retirés. Avant : `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 

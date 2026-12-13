@@ -3,6 +3,11 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.1 — 2026-12-13
+
+### Supprimé
+- Template `templates/discord_com/` et commande `/init_discord_mode` (décision de l'utilisateur du 2026-12-13) ; branche « Agent Discord » de `/create_agent`, entrée de la liste de `/create_projet`, références de README, `llms.txt`, `protocole_vibecoding.md`, `DEPLOYMENTS.md`, `check_kit.py` et `tests_manuels.md` retirées. Copies déjà installées (Appli_TSA_SDI_TDAH, SérénIATech_dev) et protections associées (`.gitignore`, sondes `check_kit.py`, chemins sensibles de `/maintenance`) conservées.
+
 ## v9.0 — 2026-12-13
 
 ### Supprimé

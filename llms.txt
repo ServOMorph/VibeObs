@@ -2,7 +2,7 @@
 
 > Kit de protocole Claude Code pour le vibecoding long : commandes /start, /close, /init_projet, /update, /create_memory qui persistent le contexte entre sessions. Zéro infrastructure, multi-zones, délégation locale Ollama optionnelle.
 
-Version : v9.0 (2026-12-13).
+Version : v9.1 (2026-12-13).
 
 ## Quoi
 
@@ -27,7 +27,6 @@ Protocole destiné aux projets développés avec Claude Code sur de longues pér
 - `/doc_sync` : synchronise la documentation du kit (kit uniquement).
 - `/create_projet <nom_projet>` : crée un projet vierge (Git local ou dépôt GitHub), puis `/init_projet` et templates optionnels (kit uniquement).
 - `/insert_template <chemin_projet_cible> <nom_template> [dossier_destination]` : insère un template de `templates/` dans un projet cible (kit uniquement).
-- `/init_discord_mode <chemin_projet_cible>` : insère et configure le template `discord_com` jusqu'à un bot opérationnel (kit uniquement).
 - `/init_intercom <chemin_projet_cible>` : installe une messagerie inter-projets à file d'attente et gestion d'urgence.
 - `/intercom_inbox` : lit et traite la boîte Intercom.
 - `/intercom_listen` : surveille les messages inter-projets entrants.
