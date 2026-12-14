@@ -3,6 +3,12 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.2 — 2026-12-14
+
+### Ajouté
+- `scripts/environnement_fenetres.py` (enregistrer, restaurer, veille, demarrage, etat) et 11 tests : restauration des fenêtres, de leur bureau virtuel (VirtualDesktopAccessor) et de leur position affichée après redémarrage ; relance des applications absentes hors consoles et lignes de commande sensibles ; raccourci de démarrage local.
+- `scripts/veille_limite.py` : lecture du quota Claude Fable et des remises à zéro « day 1 of 7 ».
+
 ## v9.1 — 2026-12-13
 
 ### Supprimé

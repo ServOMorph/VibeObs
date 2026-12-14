@@ -17,3 +17,6 @@ Une ligne par tâche finie : `AAAA-MM-JJ · tâche · critère atteint · réf`.
 - 2026-12-12 · Tâche 13, suivi et audit des agents · abandonnée par l'utilisateur · _docs/archives/roadmap_gestion_limites.md phase 6
 - 2026-12-12 · Tâche 18, agents parallèles · abandonnée par l'utilisateur · _archives/roadmap_agents_paralleles.md
 - 2026-12-12 · Tâche 19, communication agent ↔ orchestrateur et messages par zone · abandonnée par l'utilisateur · _archives/roadmap_com_agents.md, _archives/roadmap_messages_zones.md
+- 2026-12-13 · Nettoyage du démarrage du PC et restauration des fenêtres · modifications validées une à une, script commité (cb796c9), test au redémarrage en attente · scripts/environnement_fenetres.py, tests_manuels.md
+- 2026-12-13 · Commit quota Fable (demande Tableau de bord) · commit d832e9a avec accord · scripts/veille_limite.py
+- 2026-12-13 · /init_projet Gestion_MS (demande Atlas) · commit 0e0a6cf avec accord · DEPLOYMENTS.md

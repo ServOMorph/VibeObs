@@ -300,3 +300,6 @@
 - 2026-12-01 : abonnement OpenCode Go réservé à l'usage manuel de l'utilisateur, aucune session ne l'appelle ; VibeObs en suit le quota comme celui de Codex. [remplacée le 2026-12-11 : OpenCode ouvert à VibeObs, arrêt à 30 %]
 - 2026-12-06 : chaîne de nuit VibeObs → Atlas → VertIA_v3 (ordres valables comme consignes, garde-fous maintenus, seule VertIA_v3 libère la VRAM) ; interface locale derrière la passerelle à la place de l'artifact ; agent AUTOMATISATION surveillé, tout envoi externe en brouillon puis accord.
 - 2026-12-07 : nuit refondue : Atlas orchestre et détient mission et données ; VibeObs contrôle la conformité sans les lire ; une commande `/nuit` par rôle ; aucune session ne doit pouvoir prendre le contrôle de toutes.
+
+- 2026-12-08 : Antigravity limité à une revue de code hebdomadaire (quota hebdomadaire épuisé en 43 petites tâches), sans délégation ; alertes à 50 % (Antigravity) et 80 / 50 / 50 % (OpenCode).
+- 2026-12-09 : agent `compta` créé dans `SérénIATech_dev` (écrit `COMPTA/`, lit `Administratif/Comptabilité` et `Impots`) ; il prépare les déclarations URSSAF, l'utilisateur les soumet.

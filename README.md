@@ -157,7 +157,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v9.1** (2026-12-13) : template `discord_com` et `/init_discord_mode` retirés. Avant : `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
+Kit **v9.2** (2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 

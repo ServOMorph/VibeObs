@@ -2269,3 +2269,29 @@ Au matin : relever la consommation de la semaine pour Jeux_Claude, puis lever `S
 
 ## Question bloquante pour la session suivante
 Aucune.
+
+---
+# Session du 2026-12-12 (nuit)
+
+## Décisions prises
+- Optimisation RAM (portage de TableauDeBord) : au lancement de la veille, toutes les 30 min et sous le seuil ; ComfyUI et VertIA exclus.
+- Roadmap dynamique triée par l'utilisateur : tâches 13, 18, 19 abandonnées ; 4 roadmaps archivées marquées ABANDONNÉ.
+- `/create_com_agents` et `/create_parallel_team` supprimés du kit (bump majeur v9.0).
+- Protocole RAM ComfyUI : à l'alerte sous 10 %, VibeObs demande à VertIA_v3 d'arrêter ComfyUI, de noter la génération et de relancer.
+- Nuit du 12/12 : rien de la roadmap lancé ; seuil de la veille RAM abaissé à 10 % pour la nuit.
+
+## Livrables produits ou modifiés
+- Nouveaux : `scripts/optimiser_ram.py`, `scripts/test_optimiser_ram.py` (7 OK).
+- Modifiés : `scripts/veille_ram.py`, `_contexte/on_start.md` (étape 9), `roadmap_dynamique.md`, `pilotage.md`, README, `llms.txt`, DOCUMENTATION (INDEX, protocole), `create_projet.md`, `check_kit.py`.
+- Supprimés : 2 commandes, `templates/parallel_agents/`, guide `equipes_paralleles.md`, `tests/test_parallel_team_assets.py`.
+
+## Hypothèses validées / invalidées
+- VALIDE : exclusion par ligne de commande (le chemin seul a laissé vider ComfyUI au premier essai).
+- INVALIDE : « l'optimisation suffit sous ComfyUI » -> gain de 66 Mo pour 23,6 Go pris ; arrêt-relance par VertIA_v3.
+- EN ATTENTE : validation par l'utilisateur, dans la session VertIA_v3, du protocole RAM et de la tâche de recherche.
+
+## Prochaine étape exacte
+Lever `STOP_MAINTENANCE` et reprendre le tour à Roberto ; transmettre les lots A et B à SérénIATech_dev après accord ; vérifier la confirmation de VertIA_v3 sur le protocole RAM.
+
+## Question bloquante pour la session suivante
+Aucune.

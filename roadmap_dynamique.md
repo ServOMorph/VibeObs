@@ -18,7 +18,8 @@ Seule source des tâches. Les tâches finies partent dans `_docs/archives/roadma
 Format : `AAAA-MM-JJ · origine (moi / <session>) · demande · destination`.
 Les entrées sont triées dans « À faire », « En attente de moi » ou « Terminé » au plus vite (entre
 deux tâches), puis retirées d'ici.
-- (vide)
+- 2026-12-13 · moi · optimisation RAM : ajouter le vidage de la mémoire en attente (repris de Wise Memory Optimizer ; exige un lancement en administrateur) · à trier
+- 2026-12-14 · moi · boîte de consignes D:\Consignes\vibeobs : attente relancée à chaque /start · règle permanente (signals.md § Garde-fous)
 
 ## En cours
 2. **`/nuit` par rôle.** Validation de la commande dans Atlas, Orga, Roberto, VertIA_v3, puis essai
