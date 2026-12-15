@@ -101,7 +101,9 @@ toujours depuis le kit, nom du projet en argument. `<kit>` = dossier de travail 
 
 ## [TEMPLATES] — après /init_projet
 
-17. Une fois `/init_projet` terminé, lister les sous-dossiers installables de `<kit>/templates/`
+17. Une fois `/init_projet` terminé, insérer d'office `maintenance` et `roadmap_dynamique` par
+    `/insert_template <cible> <nom_template>`, sauf si le fichier cible existe déjà (dans ce cas,
+    le signaler et demander). Puis lister les sous-dossiers installables de `<kit>/templates/`
     (exclure les dossiers techniques `_contexte`, `.claude` et `__pycache__`)
     dans cet ordre, avec une numérotation :
     ```text
