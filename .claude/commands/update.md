@@ -140,6 +140,10 @@ Pour chacun des fichiers suivants, copier tel quel depuis le kit (aucune substit
 | `templates/roadmap_dynamique/_docs/regles_roadmap_dynamique.md` | `<cible>/_docs/regles_roadmap_dynamique.md` (si absent) |
 | `<kit>/Protocole_start_close_context.md` | `<cible>/_docs/protocole_vibecoding.md` |
 
+Délégation : si `<cible>/_codex/run_codex.ps1` est absent, exécuter
+`templates/delegation/install.ps1 -Projet '<cible>'` (paramètres par défaut). Le script n'écrase
+aucun fichier existant (`_codex/`, `opencode.json`, `.gitignore`).
+
 Créer `<cible>/_docs/` si absent avant la copie.
 
 Pour `start.md` et `close.md`, relever aussi, avant d'écraser, les permissions de la ligne
