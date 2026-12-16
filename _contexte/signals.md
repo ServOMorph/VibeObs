@@ -1,4 +1,4 @@
-# Signals — VibeObs (MAJ 2026-12-14 soir)
+# Signals — VibeObs (MAJ 2026-12-16)
 
 ## Actions ouvertes — pilotage
 
@@ -42,7 +42,7 @@
 - Diffuser par `/update` aux projets déployés (dont `run_codex.ps1` modifié les 05 et 06/12, et vérifier la ligne 48 du README de `templates/delegation` sur `-m`) : le template `init_projet` modifié (question 9 limitée à `/create_agent`, étape 6 réécrite ; `/create_team` n'était pas déployée, seul `init_projet` l'est) et la section `## IA locale et GPU` ajoutée le 2026-11-23, après les trois validations, aux `CLAUDE.md` du kit et du template. Réserves de la règle : le portail refuse les sessions non déclarées dans `vram_lock.py`, seuil de 20 appels non mesuré, chemins propres à cette machine, fonctionnement de `vertia_gen.py` non relu.
   - fait quand: les projets de `DEPLOYMENTS.md` reçoivent `init_projet` et la section `IA locale et GPU` à jour par `/update` (sessions ouvertes proposées une par une), ou le report à la prochaine diffusion est décidé par l'utilisateur. 2026-11-24 : `/update` v8.1 diffusé à 23 projets sans session (actions classées « Plus tard ») ; VertIA_v3 refuse provisoirement (à reproposer après son `/close`), Creation llm sans réponse ; restent les projets à session ouverte et Nettoyage_PC (sans git). 2026-11-25 : les fichiers diffusés n'ont pas changé entre v8.1 et v8.3 hors en-tête de version du protocole. 2026-11-30 : v8.5 ajoute à `telephone.md` la règle « commande à taper en bloc de code », non diffusée.
   - réf: `templates/.claude/commands/init_projet.md` ; `templates/.claude/CLAUDE.md` ; `DEPLOYMENTS.md` ; `CHANGELOG.md` v8.0 et v8.1 ; `D:\ServOMorph\VertIA_v3\_docs\benchmark_texte_methodes.md`.
-- Pause quota Claude (ordre de l'utilisateur du 13/12 18:00, redonné le 14/12 20:15) : toutes les sessions Claude, leurs sous-agents, boucles et réveils en pause ; Codex et OpenCode délégués continuent sans surveillance Claude. 14/12 : confirmée par Tableau de bord, Atlas et VertIA_v3 (369M arrêté au pas 102180/113000 par le redémarrage, non relancé) ; Roberto sans réponse ; Notes refuse les messages (consigne à taper par l'utilisateur). Seules les veilles ont été relancées sur ordre écrit le 14/12. Consigne 0001 (canal fichiers) : la gestion des quotas n'est plus à la charge de VibeObs.
+- Pause quota Claude (ordre de l'utilisateur du 13/12 18:00, redonné le 14/12 20:15) : toutes les sessions Claude, leurs sous-agents, boucles et réveils en pause ; Codex et OpenCode délégués continuent sans surveillance Claude. 14/12 : confirmée par Tableau de bord, Atlas et VertIA_v3 (369M arrêté au pas 102180/113000 par le redémarrage, non relancé) ; Roberto sans réponse ; Notes refuse les messages (consigne à taper par l'utilisateur). Seules les veilles ont été relancées sur ordre écrit le 14/12. Consigne 0001 (canal fichiers) : la gestion des quotas n'est plus à la charge de VibeObs. 15/12 : l'utilisateur a répondu « rester en pause » à la question de la reprise ; mission Fable studio_jeux lancée par l'utilisateur le 16/12.
   - fait quand: l'utilisateur donne l'ordre écrit de reprise ; alors : annoncer la reprise aux sessions, mettre Codex à jour (npm 0.154.0 vers 0.177.4, approuvé le 13/12), essayer `gpt-6.1-terra` (sinon faire choisir un modèle à l'utilisateur) et répondre à Jeux_Claude.
   - réf: `_contexte/journal_session.md` (vidé, reporté ici) ; `~/.codex/politique_delegation.json`.
 - Restauration des fenêtres après redémarrage : premier redémarrage réel le 14/12 vers 19:09, restauration lancée par le raccourci de démarrage (pythonw `environnement_fenetres.py demarrage`) ; résultat à confirmer par l'utilisateur.
@@ -70,6 +70,15 @@
 - Dépôt GitHub public : commits du 06/12 et du 08/12 poussés le 09/12 ; des fichiers déjà publiés citent des adresses ou comptes personnels.
   - fait quand: l'utilisateur décide de retirer ou de laisser ces adresses.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
+- Projets créés ou mis à jour le 15/12 (BD_IA_V2, Anim3D, studio_jeux) : fichiers non commités dans chacun (templates maintenance, roadmap_dynamique, delegation, agent DESIGN de studio_jeux, CLAUDE.md fusionné de BD_IA_V2) ; commits `048d357`/`0f07a9c` (Anim3D) et `aa0d8f1` (studio_jeux) non poussés. Anim3D et studio_jeux sont des dépôts publics dont les CLAUDE.md citent des chemins locaux : aucun push sans ordre de l'utilisateur.
+  - fait quand: l'utilisateur commite les trois projets (ou leur `/close`), et décide du push d'Anim3D et studio_jeux.
+  - réf: `D:\ServOMorph\BD_IA_V2` ; `D:\ServOMorph\Anim3D` ; `D:\ServOMorph\studio_jeux` ; `DEPLOYMENTS.md`.
+- Brancher `_docs/regles_roadmap_dynamique.md` dans le `CLAUDE.md` d'Anim3D et de studio_jeux (trois validations successives de l'utilisateur).
+  - fait quand: le renvoi est écrit après les trois validations dans chaque projet, ou écarté.
+  - réf: `D:\ServOMorph\Anim3D\CLAUDE.md` ; `D:\ServOMorph\studio_jeux\CLAUDE.md` ; `templates/roadmap_dynamique/_docs/regles_roadmap_dynamique.md`.
+- `/lancement_fable` : version enrichie le 16/12 (questions 7 à 11, quatre clauses, relevé de quota transmis par message, essai réel des outils), commits locaux `15700c7`, `8ab83b5`, `8102082`, `5f114f8`. Restent : point 8 du bilan de Studio Jeux (piège Godot sous Windows) demandé à sa session, réponse non reçue ; le producteur de `D:\Consignes\tableaudebord\pilotage\etat.json` est introuvable, donc la page Pilotage ne se met pas à jour en direct ; la surveillance du quota Fable n'a pas tourné pendant la mission.
+  - fait quand: la session Studio Jeux a noté le piège Godot dans studio_jeux, et le producteur d'`etat.json` est identifié ou écarté.
+  - réf: `.claude/commands/lancement_fable.md` ; `D:\ServOMorph\studio_jeux\_docs\compte_rendu_mission_fable_2026-12-16.md` ; `roadmap_dynamique.md` § Demandes d'autres sessions.
 Backlog : 13 entrées (finding 1, amélioration 7, piste 4, telephone 1) — `_contexte/backlog.md`
 
 ### Backlog P2
@@ -85,7 +94,7 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- 14/12 20:14 (daté) : Claude 5 h 2 %, semaine 33 %, Fable 23 % ; Codex semaine 28 % ; OpenCode mois 30 % ; Antigravity BLOQUE jusqu'au 15/12 18:46.
+- 16/12 00:34 (daté) : Claude 5 h 24 %, semaine 46 %, Fable 37 % ; Codex semaine 36 % ; OpenCode mois 30 % ; Antigravity NORMAL (semaine 0 %). Aucun relevé depuis : la mission Fable studio_jeux (16/12) n'a pas été surveillée, à la demande de l'utilisateur.
 - Les veilles des quotas (`releve_quotas.py --veille`) et de la RAM (`veille_ram.py --sortir --optimiser --periode-optim 1800`) relancées le 14/12 sont des tâches de la session : elles s'arrêtent à la fermeture de la fenêtre. Restent actifs sans session : veille des fenêtres (pythonw, raccourci de démarrage), `D:\DcNo\quotas\releve.py --veille`, `export_tableau.py --veille`, `sentinelle.py --veille`, OrguIA, passerelle. Interface 5101 arrêtée depuis le redémarrage du 14/12.
 - Nettoyage du démarrage du PC fait le 13/12 (sauvegarde `D:\Sauvegardes\demarrage_20261213`) ; tâche SoftLanding du compte -1003 restée active (accès refusé).
 - `opencode.json` (permissions élargies : `D:\ServOMorph\*`, git add/commit, gh repo create) et `.claude/commands/relais_telephone.md` (modifiés) : origine inconnue, laissés hors commit.
@@ -94,26 +103,26 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 
 ## Dernière session
 
-# Session du 2026-12-13 / 2026-12-14
+# Session du 2026-12-15 / 2026-12-16
 
 ## Décisions prises
-- Nettoyage du démarrage du PC (accord à chaque étape) : Wise Memory Optimizer et Google Play Games désinstallés, 12 entrées mortes supprimées, etMonitor et RustDesk.lnk désactivés, 3 services en manuel, 7 tâches désactivées.
-- Restauration des fenêtres par script maison + VirtualDesktopAccessor ; position affichée retenue après l'incident des fenêtres collées.
-- `discord_com` et `/init_discord_mode` retirés du kit (v9.1) ; projet Gestion_MS initialisé.
-- Pause quota Claude (13/12 puis 14/12) ; boîte de consignes par fichiers mise en service le 14/12.
+- Pause quota Claude maintenue (« rester en pause », 15/12) ; veilles quotas et boîte de consignes relancées au `/start`.
+- Kit : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office par `/create_projet` et, si absents, par `/update` (commits `7231d9a`, `2327d7d`, `158c213`).
+- Projets : BD_IA_V2 mis à jour (CLAUDE.md fusionné après trois validations), Anim3D et studio_jeux créés (GitHub publics, agent DESIGN dans studio_jeux), sans push.
+- `/lancement_fable` créé (consigne 0002) puis enrichi des points 1 à 7 du bilan de Studio Jeux (commits `15700c7`, `8ab83b5`, `8102082`, `5f114f8`) ; point 8 confié à la session Studio Jeux.
 
 ## Livrables produits ou modifiés
-- `scripts/environnement_fenetres.py` + test (11 OK), `.gitignore`, `tests_manuels.md` : commit cb796c9.
-- `scripts/veille_limite.py` + test (quota Fable) : commit d832e9a. Retrait discord_com : commit d1aa53c.
-- `CHANGELOG.md` v9.2, README, `llms.txt`, protocole ; `roadmap_dynamique.md` ; `_contexte/`.
+- `.claude/commands/create_projet.md`, `.claude/commands/update.md`, `.claude/commands/lancement_fable.md` (nouveau) : commités en local.
+- `roadmap_dynamique.md` (deux demandes d'autres sessions), `DEPLOYMENTS.md` et `AGENTS_REGISTRY.md` (locaux), `base_connaissances/ameliorations_create_agent.md`.
+- Hors VibeObs, non commités : BD_IA_V2, Anim3D, studio_jeux.
 
 ## Hypothèses validées / invalidées
-- VALIDE : VirtualDesktopAccessor fonctionne sous Windows 11 25H2 (build 26200).
-- INVALIDE : `rcNormalPosition` suffit -> pivot vers `GetWindowRect` + `SetWindowPos`.
-- EN ATTENTE : restauration réelle au redémarrage du 14/12 (confirmation utilisateur).
+- VALIDE : la mission Fable a livré un duel PvP 3D Godot 4.5, 59 tests de règles réussis (compte rendu de Studio Jeux, non relu par VibeObs).
+- INVALIDE : Unreal Engine comme moteur, remplacé par Godot par la mission Fable ; critère « duel entre deux joueurs distants » non constaté.
+- EN ATTENTE : piège Godot à noter dans studio_jeux ; demandes OrguIA et Studio Jeux à trancher par l'utilisateur.
 
 ## Prochaine étape exacte
-Relancer l'attente de la boîte de consignes ; rester en pause jusqu'à l'ordre écrit de reprise ; faire confirmer la restauration des fenêtres.
+Faire confirmer la restauration des fenêtres (14/12) ; relancer l'attente de la boîte de consignes ; trancher les deux demandes d'autres sessions de `roadmap_dynamique.md`.
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?

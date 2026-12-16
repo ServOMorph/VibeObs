@@ -2295,3 +2295,29 @@ Lever `STOP_MAINTENANCE` et reprendre le tour à Roberto ; transmettre les lots 
 
 ## Question bloquante pour la session suivante
 Aucune.
+
+---
+
+# Session du 2026-12-13 / 2026-12-14
+
+## Décisions prises
+- Nettoyage du démarrage du PC (accord à chaque étape) : Wise Memory Optimizer et Google Play Games désinstallés, 12 entrées mortes supprimées, etMonitor et RustDesk.lnk désactivés, 3 services en manuel, 7 tâches désactivées.
+- Restauration des fenêtres par script maison + VirtualDesktopAccessor ; position affichée retenue après l'incident des fenêtres collées.
+- `discord_com` et `/init_discord_mode` retirés du kit (v9.1) ; projet Gestion_MS initialisé.
+- Pause quota Claude (13/12 puis 14/12) ; boîte de consignes par fichiers mise en service le 14/12.
+
+## Livrables produits ou modifiés
+- `scripts/environnement_fenetres.py` + test (11 OK), `.gitignore`, `tests_manuels.md` : commit cb796c9.
+- `scripts/veille_limite.py` + test (quota Fable) : commit d832e9a. Retrait discord_com : commit d1aa53c.
+- `CHANGELOG.md` v9.2, README, `llms.txt`, protocole ; `roadmap_dynamique.md` ; `_contexte/`.
+
+## Hypothèses validées / invalidées
+- VALIDE : VirtualDesktopAccessor fonctionne sous Windows 11 25H2 (build 26200).
+- INVALIDE : `rcNormalPosition` suffit -> pivot vers `GetWindowRect` + `SetWindowPos`.
+- EN ATTENTE : restauration réelle au redémarrage du 14/12 (confirmation utilisateur).
+
+## Prochaine étape exacte
+Relancer l'attente de la boîte de consignes ; rester en pause jusqu'à l'ordre écrit de reprise ; faire confirmer la restauration des fenêtres.
+
+## Question bloquante pour la session suivante
+L'ordre écrit de reprise des sessions Claude est-il donné ?

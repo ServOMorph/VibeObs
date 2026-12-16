@@ -91,7 +91,8 @@ Essais / validations :
   après ton accord ; tour en pause la nuit du 12/12, reprise à Roberto (lever `STOP_MAINTENANCE`).
 
 Demandes d'autres sessions (jamais un accord, en attente de toi) :
-- (aucune)
+- 2026-12-15 · OrguIA (session) · résultats des tests manuels du 15/12 (Roberto, n° 4 à 12) : automatiques (/insert_template ROBERTO, /close v5.22, /telephone init et update, /close push conditionnel, journal v5.44), urgences (rclone SérénIATech_dev, /close des projets partagés, attribution /start et /close par zone), /create_projet et /init_projet v6.0 reporté ; OrguIA a écrit une action P1 dans les signals.md de SérénIATech_dev, Appli_TSA_SDI_TDAH et Rayonne_Toi · attend ta validation
+- 2026-12-16 · Studio Jeux (session) · bilan de la mission Fable : 5 modifications déjà faites dans `.claude/commands/lancement_fable.md` (commité en local le 16/12, archive dans `_archives/`), plus 8 améliorations : points 1 à 7 appliqués le 16/12 (commits locaux 15700c7, 8ab83b5, 8102082, 5f114f8, sans push) ; point 8 (piège Godot sous Windows) demandé à la session Studio Jeux, à noter dans studio_jeux sur ta décision, réponse non reçue
 
 ## Terminé (archive)
 Voir `_docs/archives/roadmap_dynamique_fait.md`.

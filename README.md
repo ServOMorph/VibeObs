@@ -32,6 +32,7 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/delegue_agents [lancer|suivi|clore]` — lance des agents (sessions, sous-agents, Codex, OpenCode, Ollama), les inscrit au registre et les relance jusqu'au bilan ; organigramme dans l'interface (kit uniquement)
 - `/stop [codex|veille|lever codex|lever veille]` — affiche, pose ou lève les verrous Codex et veille ; kit uniquement, jamais copiée dans les projets cibles
 - `/relais_telephone [stop]` — relais téléphone : démarre si besoin le pont `com_telephone` de Roberto, met VibeObs à l'écoute de son onglet et transmet mot pour mot aux sessions les réponses dictées par l'utilisateur (kit uniquement, lancement manuel)
+- `/lancement_fable [sujet]` — formule le prompt d'une mission Fable avec l'utilisateur (onze questions, essai réel des outils, réserve de quota), puis cadre la surveillance du quota, le compte rendu et l'auto-amélioration de la commande (kit uniquement)
 - `CLAUDE.md` — règles permanentes appliquées à toutes les conversations
 - `AGENTS.md` / `GEMINI.md` (optionnels, sur confirmation) — équivalents `CLAUDE.md` pour les agents non-Claude (Codex, ChatGPT, Gemini...)
 - Base de connaissances `DOCUMENTATION/` (optionnelle, via agent dédié créé par `/create_agent`) — documentation métier du projet en `.md`, consultée par tous les agents (`INDEX.md` catalogue + progressive disclosure)
@@ -84,7 +85,7 @@ VibeObs/
 │   └── commands/                         # /start /close /update /init_projet /create_memory /telephone
 │       │                                 #   + kit uniquement : /create_agent
 │       └───────────────────────────────  #                     /cherche_meilleure_action /doc_sync
-│                                          #                     /cherche_fonction /delegation /relais_telephone /nuit
+│                                          #                     /cherche_fonction /delegation /relais_telephone /nuit /lancement_fable
 ├── _contexte/                            # contexte du kit (contexte, signals, archive_decisions)
 ├── scripts/
 │   ├── backup_file.py                    # sauvegarde horodatée d'un fichier vers Google Drive (rclone)
@@ -157,7 +158,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v9.2** (2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
+Kit **v9.3** (2026-12-16) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 

@@ -3,6 +3,15 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.3 — 2026-12-16
+
+### Ajouté
+- `/lancement_fable` : formule le prompt d'une mission Fable (onze questions, cinq clauses, essai réel des outils avant la rédaction), cadre la surveillance du quota (relevé transmis à Fable par message, réserve fixée par l'utilisateur, clôture comprise dans la réserve), le compte rendu et l'auto-amélioration de la commande (archive dans `_archives/`).
+
+### Modifié
+- `/create_projet` (étape 17) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office, sans installation immédiate dans les projets existants.
+- `/update` : installe ces trois templates s'ils sont absents (`maintenance_retours.md` exclu : `_contexte/` n'est pas touché) ; la délégation passe par `templates/delegation/install.ps1`, qui n'écrase rien.
+
 ## v9.2 — 2026-12-14
 
 ### Ajouté

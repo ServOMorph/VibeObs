@@ -133,7 +133,16 @@ Pour chacun des fichiers suivants, copier tel quel depuis le kit (aucune substit
 | `templates/.claude/commands/create_memory.md` | `<cible>/.claude/commands/create_memory.md` |
 | `templates/.claude/commands/telephone.md` | `<cible>/.claude/commands/telephone.md` |
 | `templates/ollama_call.py` | `<cible>/ollama_call.py` |
+| `templates/maintenance/maintenance.md` | `<cible>/.claude/commands/maintenance.md` (si absent) |
+| `templates/maintenance/regles_validation.md` | `<cible>/regles_validation.md` (si absent) |
+| `templates/roadmap_dynamique/roadmap_dynamique.md` | `<cible>/roadmap_dynamique.md` (si absent) |
+| `templates/roadmap_dynamique/_docs/archives/roadmap_dynamique_fait.md` | `<cible>/_docs/archives/roadmap_dynamique_fait.md` (si absent) |
+| `templates/roadmap_dynamique/_docs/regles_roadmap_dynamique.md` | `<cible>/_docs/regles_roadmap_dynamique.md` (si absent) |
 | `<kit>/Protocole_start_close_context.md` | `<cible>/_docs/protocole_vibecoding.md` |
+
+Délégation : si `<cible>/_codex/run_codex.ps1` est absent, exécuter
+`templates/delegation/install.ps1 -Projet '<cible>'` (paramètres par défaut). Le script n'écrase
+aucun fichier existant (`_codex/`, `opencode.json`, `.gitignore`).
 
 Créer `<cible>/_docs/` si absent avant la copie.
 

@@ -17,16 +17,15 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-12-14 : kit v9.2 ; `discord_com` retiré (v9.1) ; restauration des fenêtres au démarrage (`scripts/environnement_fenetres.py`), en attente de confirmation après le premier redémarrage réel.
-- Pause quota Claude en cours depuis le 13/12 (reprise sur ordre écrit) ; seules les veilles Python tournent ; gestion des quotas retirée à VibeObs (consigne 0001).
-- Boîte de consignes par fichiers `D:\Consignes\vibeobs`, attente relancée à chaque `/start`.
-- Roadmap : `roadmap_dynamique.md` seule liste (en cours : `/nuit` par rôle) ; maintenance continue en pause.
-- En attente : mise à jour Codex et réponse à Jeux_Claude (à la reprise) ; vidage de la mémoire en attente (boîte d'entrée).
+- 2026-12-16 : kit v9.3 ; `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; `/lancement_fable` ajouté puis enrichi.
+- Projets créés le 15/12 : Anim3D et studio_jeux (GitHub publics, sans push) ; BD_IA_V2 mis à jour ; mission Fable studio_jeux terminée (Godot 4.5).
+- Pause quota Claude maintenue (reprise sur ordre écrit) ; boîte de consignes `D:\Consignes\vibeobs`, attente relancée à chaque `/start`.
+- Roadmap : `roadmap_dynamique.md` (en cours : `/nuit` par rôle) ; deux demandes d'autres sessions en attente (OrguIA, Studio Jeux).
+- Restauration des fenêtres au démarrage : confirmation de l'utilisateur toujours attendue.
 
 ## Décisions structurantes
 _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisions.md`._
 
-- 2026-12-11 : roadmap dynamique du kit (règle de `CLAUDE.md`, statuts tenus en séance, archive par `/close`) ; VibeObs migre ses 6 roadmaps ; diffusion à VertIA_v3 et Atlas via leurs sessions ; panneau Quotas IA au tableau de bord, arrêt de VertIA_v3 seule à 95 % de la semaine Claude (retiré le même jour avec le passage à Claude Max).
 - 2026-12-11 : sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, file `_codex/file/`, branches `auto/<nom>`), économie maximale de tokens Claude ; main fusionnée sur accord, jamais poussée.
 - 2026-12-11 : tableau de bord gardé par VibeObs ; départ de nuit chez Atlas = `NUIT DEPART` ; une exception aux limites ne vaut que écrite par l'utilisateur dans la session.
 - 2026-12-11 : Jeux_Claude (test de l'abonnement) : session dédiée, OpenCode en parallèle, Codex sérialisé par le verrou global, pause à 60 % du 5 h, livraison avant samedi 12/12 17h.
@@ -36,3 +35,4 @@ _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisi
 - 2026-12-12 (nuit) : roadmap dynamique triée par l'utilisateur (tâches 13, 18, 19 abandonnées) ; `/create_com_agents` et `/create_parallel_team` supprimés (v9.0) ; optimisation RAM au lancement et toutes les 30 min ; ComfyUI : arrêt-relance demandé à VertIA_v3, jamais par VibeObs.
 - 2026-12-13 : restauration des fenêtres par script maison et VirtualDesktopAccessor (DLL non signée, `D:\Outils\VirtualDesktopAccessor`) ; position affichée (`GetWindowRect`) retenue, fenêtre déjà en place jamais touchée ; démarrage du PC nettoyé avec accord à chaque étape.
 - 2026-12-13 / 14 : `discord_com` retiré (v9.1) ; pause quota Claude sur ordre écrit, reprise sur ordre écrit seulement ; boîte de consignes par fichiers (canal non authentifié, jamais d'accord pour push, suppression, réglages, secrets).
+- 2026-12-15 / 16 : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office par `/create_projet` et `/update` (sans installation immédiate dans les projets existants) ; `/lancement_fable` : réserve de quota fixée par l'utilisateur, clôture de Fable comprise dans la réserve ; Anim3D et studio_jeux jamais poussés sans ordre.

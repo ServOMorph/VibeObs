@@ -27,6 +27,10 @@ Sortie concrète de l'étape [ECRITURE] de la commande et des rétrospectives de
 
 ## Historique
 
+## 2026-12-15 — agent design (D:\ServOMorph\studio_jeux)
+Bien : start.md du projet charge la charte ; zone racine unique, alias dérivé sans ambiguïté ; périmètre par défaut accepté.
+Clarification manuelle : dossier non fourni par /create_projet (question 9 = oui sans nom ni rôle), demandé en deux tours ; rôle proposé en options car le nom DESIGN était ambigu (game design ou direction artistique). Projet vierge : stack « hérite du parent ».
+
 ## 2026-10-30 — agent marion-pargade (SérénIATech_dev)
 - A bien fonctionné : le précédent `espace_l-invariable` (charte, `_contexte/`) a servi de modèle direct ; parent `gestion-clients` résolu sans ambiguïté ; migration d'actions sans objet (aucune citation du dossier).
 - Détournement de la procédure : l'utilisateur a demandé une commande projet réutilisable (`Gestion clients/_commands/nouveau_client.md` + `creer_client.py`) plutôt qu'une création unique ; la création a été faite par cette commande, pas par `/create_agent`. Étapes registre et journal initialement oubliées, rattrapées sur demande.
