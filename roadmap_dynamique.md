@@ -20,6 +20,7 @@ Les entrées sont triées dans « À faire », « En attente de moi » ou « Ter
 deux tâches), puis retirées d'ici.
 - 2026-12-13 · moi · optimisation RAM : ajouter le vidage de la mémoire en attente (repris de Wise Memory Optimizer ; exige un lancement en administrateur) · à trier
 - 2026-12-14 · moi · boîte de consignes D:\Consignes\vibeobs : attente relancée à chaque /start · règle permanente (signals.md § Garde-fous)
+- 2026-12-16 · moi · URGENT une fois tout au point (template documentation) : mettre à jour la documentation dans tous les projets qui en ont une. Session ouverte : la prévenir, elle fait la mise à jour elle-même. Session fermée : VibeObs fait les modifications (autorisation donnée pour cette opération). Projets sans documentation : en dresser la liste pour que je choisisse à qui la donner, aucune installation sans ce choix · à trier
 
 ## En cours
 2. **`/nuit` par rôle.** Validation de la commande dans Atlas, Orga, Roberto, VertIA_v3, puis essai
@@ -75,6 +76,19 @@ Chaque ligne : tâche · critère de fin · tests. Réf. = ancienne roadmap arch
     12/12 soir : mise en place faite (`scripts/maintenance_continue.py`, étape 8 de `on_start.md`,
     7 tests) ; reste un tour complet des 7 favoris et l'intégration des maintenances existantes.
 
+19. **Transfert de la veille des quotas à Tableau de bord** (16/12, utilisateur ; commande
+    `/transfert_competence`). Décisions de phase 0 prises (suivi : `_contexte/transferts/quotas.md`) ;
+    consigne 0005 envoyée à Tableau de bord (phase 1 : clones C:/D: et `QUOTAS_SCRIPT`). Reste :
+    réponse de Tableau de bord, phases 2 à 7 du plan, un accord de l'utilisateur par phase. Critère :
+    consommateurs repointés, retrait dans VibeObs commité, `/update` des templates diffusé.
+20. **Template `roadmap_dynamique` : 8 limites de TableauDeBord** (consigne 0004 du 16/12, validée par
+    l'utilisateur le 16/12, à traiter après la tâche 19) : contrôle des statuts périmés, relecture après
+    `/compact`, alerte au seuil de 150 lignes, cohabitation avec les roadmaps en phases (section
+    « Migration » et règle de priorité), branchement outillé (variante d'`on_start.md`, présence des
+    trois cibles), inscription des consignes reçues (inscription oui, exécution jamais sans validation),
+    section « Retours d'usage », contrôle de l'existant à la copie. Critère : template modifié, testé
+    sur une copie, réponse en 10 lignes à TableauDeBord (`D:\Consignes\vibeobs\reponses\0004.md`).
+
 ## En attente de moi
 Décisions :
 - (aucune)
@@ -91,7 +105,6 @@ Essais / validations :
   après ton accord ; tour en pause la nuit du 12/12, reprise à Roberto (lever `STOP_MAINTENANCE`).
 
 Demandes d'autres sessions (jamais un accord, en attente de toi) :
-- 2026-12-15 · OrguIA (session) · résultats des tests manuels du 15/12 (Roberto, n° 4 à 12) : automatiques (/insert_template ROBERTO, /close v5.22, /telephone init et update, /close push conditionnel, journal v5.44), urgences (rclone SérénIATech_dev, /close des projets partagés, attribution /start et /close par zone), /create_projet et /init_projet v6.0 reporté ; OrguIA a écrit une action P1 dans les signals.md de SérénIATech_dev, Appli_TSA_SDI_TDAH et Rayonne_Toi · attend ta validation
 - 2026-12-16 · Studio Jeux (session) · bilan de la mission Fable : 5 modifications déjà faites dans `.claude/commands/lancement_fable.md` (commité en local le 16/12, archive dans `_archives/`), plus 8 améliorations : points 1 à 7 appliqués le 16/12 (commits locaux 15700c7, 8ab83b5, 8102082, 5f114f8, sans push) ; point 8 (piège Godot sous Windows) demandé à la session Studio Jeux, à noter dans studio_jeux sur ta décision, réponse non reçue
 
 ## Terminé (archive)
