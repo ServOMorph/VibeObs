@@ -24,14 +24,16 @@ Poser des questions courtes, une à la fois, en attendant chaque réponse. Argum
 7. Outils, comptes et connexions dont la tâche dépend (moteur, navigateur connecté, autre agent, modèle nommé). Pour chacun : qui l'installe ou le connecte, et qui le vérifie.
 8. Délégation : Fable peut-il confier du travail à d'autres agents ou services, lesquels, avec quels plafonds de quota. Sans réponse : aucune délégation.
 9. Absence : si le prompt prévoit des questions en cours de route et que l'utilisateur n'est plus là pour y répondre, Fable s'arrête-t-il ou continue-t-il. Sans réponse : il s'arrête et attend.
+10. Fin de mission : que fait Fable quand le livrable passe ses contrôles automatiques mais que le critère de réussite attend un humain. L'utilisateur fournit une liste ordonnée de travaux de repli. Sans réponse : Fable s'arrête et le dit.
 
-Avant de rédiger le prompt, essayer réellement chaque outil du point 7 par un appel minimal, sans achat, sans publication et sans écriture hors de la zone de travail : modèle appelable avec le binaire qui sera utilisé, niveau d'effort existant pour ce modèle, modèle présent dans `modeles_autorises` de la politique de délégation, navigateur connecté au bon compte. Le prompt ne cite que des outils dont l'essai a réussi ; un outil en échec est signalé à l'utilisateur, qui tranche avant la rédaction.
+Avant de rédiger le prompt, essayer réellement chaque outil du point 7 par un appel minimal, sans achat, sans publication et sans écriture hors de la zone de travail : modèle appelable avec le binaire qui sera utilisé, niveau d'effort existant pour ce modèle, modèle présent dans `modeles_autorises` de la politique de délégation, navigateur connecté au bon compte. Le prompt ne cite que des outils dont l'essai a réussi ; un outil en échec est signalé à l'utilisateur, qui tranche avant la rédaction. Un modèle absent de `modeles_autorises` est signalé avant la rédaction : l'utilisateur tranche (autoriser ce modèle lui-même dans la politique, ou en choisir un autre). La commande ne modifie jamais la politique de délégation.
 
-Puis rédiger un prompt autonome (compréhensible sans cette conversation) qui reprend ces neuf points, les clauses des points 2, 3 et 5 ci-dessous, et l'exigence de signaler tout écart plutôt que de le combler par une hypothèse. Le prompt contient aussi ces trois clauses :
+Puis rédiger un prompt autonome (compréhensible sans cette conversation) qui reprend ces dix points, les clauses des points 2, 3 et 5 ci-dessous, et l'exigence de signaler tout écart plutôt que de le combler par une hypothèse. Le prompt contient aussi ces quatre clauses :
 
 - avant tout autre travail, Fable teste chaque outil du point 7 par un essai réel et minimal, puis rend compte du résultat ; un outil qui échoue arrête la mission jusqu'à la décision de l'utilisateur ;
 - tout changement d'outil ou de technologie par rapport au prompt (moteur, modèle, source d'assets) demande l'accord de l'utilisateur avant d'être appliqué ;
 - si Fable continue en l'absence de l'utilisateur (point 9), chaque choix qu'il fait à sa place est consigné dans une liste « à valider », jamais présenté comme acquis.
+- Fable ne lance la clôture que si la liste de travaux de repli (point 10) est épuisée ou si la réserve de quota est atteinte ; tant que l'écart de quota dépasse la réserve et qu'un travail de repli reste faisable, il continue ; il écrit laquelle des deux raisons déclenche la clôture.
 
 Les chemins cités dans le prompt sont absolus. Le présenter à l'utilisateur. Ne rien lancer avant son accord explicite sur le texte exact ; toute correction redemande un accord.
 
