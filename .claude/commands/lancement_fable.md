@@ -25,6 +25,8 @@ Poser des questions courtes, une à la fois, en attendant chaque réponse. Argum
 8. Délégation : Fable peut-il confier du travail à d'autres agents ou services, lesquels, avec quels plafonds de quota. Sans réponse : aucune délégation.
 9. Absence : si le prompt prévoit des questions en cours de route et que l'utilisateur n'est plus là pour y répondre, Fable s'arrête-t-il ou continue-t-il. Sans réponse : il s'arrête et attend.
 
+Avant de rédiger le prompt, essayer réellement chaque outil du point 7 par un appel minimal, sans achat, sans publication et sans écriture hors de la zone de travail : modèle appelable avec le binaire qui sera utilisé, niveau d'effort existant pour ce modèle, modèle présent dans `modeles_autorises` de la politique de délégation, navigateur connecté au bon compte. Le prompt ne cite que des outils dont l'essai a réussi ; un outil en échec est signalé à l'utilisateur, qui tranche avant la rédaction.
+
 Puis rédiger un prompt autonome (compréhensible sans cette conversation) qui reprend ces neuf points, les clauses des points 2, 3 et 5 ci-dessous, et l'exigence de signaler tout écart plutôt que de le combler par une hypothèse. Le prompt contient aussi ces trois clauses :
 
 - avant tout autre travail, Fable teste chaque outil du point 7 par un essai réel et minimal, puis rend compte du résultat ; un outil qui échoue arrête la mission jusqu'à la décision de l'utilisateur ;
@@ -55,7 +57,7 @@ Mécanisme de la mission « Fable sous quota » du 14/12, repris tel quel (calcu
 - Écart = repère - jauge, en points. La session qui a lancé Fable relève et calcule toutes les 3 minutes (cadence des mesures du 14/12), du lancement à la fin.
 - Avant le lancement : faire fixer par l'utilisateur la réserve, en points, qui correspond à un lot utile ; ne jamais la deviner. L'écrire dans le prompt validé.
 - Arrêt propre : dès que l'écart est inférieur ou égal à la réserve, demander à Fable de finir l'étape en cours sans en commencer une autre, puis de rendre le compte rendu (point 2).
-- Relevés transmis : à chaque relevé, la session envoie à Fable une ligne « relevé HH:MM, jauge X %, repère Y %, écart Z points ». Fable ne dispose d'aucune autre mesure fiable : s'il ne reçoit aucun relevé pendant la mission, il l'écrit dans le compte rendu.
+- Relevés transmis : à chaque relevé, la session envoie à Fable, par message inter-sessions, une ligne « relevé HH:MM (heure de la mesure), jauge X %, repère Y %, écart Z points » et constate que l'envoi a abouti ; un échec d'envoi est signalé à l'utilisateur. Fable ne lit aucun fichier de relevé. Un relevé de plus de 10 minutes est périmé : Fable n'en tient pas compte, ne commence aucune nouvelle étape et attend un relevé frais. S'il ne reçoit aucun relevé pendant la mission, il l'écrit dans le compte rendu.
 - Autres quotas : si le point 8 fixe un plafond pour un autre service, le prompt donne le plafond et la mesure à consulter avant chaque appel à ce service.
 - Affichage : la page Pilotage du tableau de bord lit `D:\Consignes\tableaudebord\pilotage\etat.json` (champs `fable` et `mesures` : `releve`, `fable`, `blanc`, `ecart`). Cette commande n'écrit ni dans le tableau de bord ni dans ce fichier.
 
