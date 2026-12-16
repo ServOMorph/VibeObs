@@ -33,6 +33,9 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/stop [codex|veille|lever codex|lever veille]` — affiche, pose ou lève les verrous Codex et veille ; kit uniquement, jamais copiée dans les projets cibles
 - `/relais_telephone [stop]` — relais téléphone : démarre si besoin le pont `com_telephone` de Roberto, met VibeObs à l'écoute de son onglet et transmet mot pour mot aux sessions les réponses dictées par l'utilisateur (kit uniquement, lancement manuel)
 - `/lancement_fable [sujet]` — formule le prompt d'une mission Fable avec l'utilisateur (onze questions, essai réel des outils, réserve de quota), puis cadre la surveillance du quota, le compte rendu et l'auto-amélioration de la commande (kit uniquement)
+- `/audit_commandes [tout|recoupe]` — audit en lecture seule des commandes du kit par lots délégués à Codex, constats recoupés avant présentation (kit uniquement)
+- `/echange_sessions <session> <objet>` — échange cadré avec une autre session, puis analyse automatique et règles apprises (kit uniquement)
+- `/transfert_competence` — transfère une compétence de VibeObs vers un autre projet, sans coupure de service, un accord par phase (kit uniquement)
 - `CLAUDE.md` — règles permanentes appliquées à toutes les conversations
 - `AGENTS.md` / `GEMINI.md` (optionnels, sur confirmation) — équivalents `CLAUDE.md` pour les agents non-Claude (Codex, ChatGPT, Gemini...)
 - Base de connaissances `DOCUMENTATION/` (optionnelle, via agent dédié créé par `/create_agent`) — documentation métier du projet en `.md`, consultée par tous les agents (`INDEX.md` catalogue + progressive disclosure)
@@ -125,6 +128,7 @@ VibeObs/
     ├── ollama/                           # template d'usage d'Ollama local : lanceur ollama_call.py et section de consignes pour le CLAUDE.md
     ├── agent_role_TEMPLATE.md            # template de charte pour /create_agent
     ├── roadmap_TEMPLATE.md               # template pour chantiers multi-phases
+    ├── documentation/                    # base DOCUMENTATION indexée (INDEX, glossaire, règles, journal, check_docs.py), tenue par /close
     ├── roadmap_dynamique/                # liste de tâches vivante (boîte d'entrée, une tâche en cours, archive), règle « Roadmap dynamique » de CLAUDE.md
     ├── on_start_TEMPLATE.md              # contrat des sections du hook de zone _contexte/on_start.md
     ├── on_close_TEMPLATE.md              # contrat des sections du hook de zone _contexte/on_close.md
@@ -158,7 +162,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v9.3** (2026-12-16) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
+Kit **v9.4** (2026-12-16) : template `documentation` et `/close` qui tient la base sans zone dédiée ; commandes `/audit_commandes`, `/echange_sessions` et `/transfert_competence` ; corrections de l'audit des commandes. Avant (v9.3) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 

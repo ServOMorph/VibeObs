@@ -105,7 +105,7 @@ Essais / validations :
   après ton accord ; tour en pause la nuit du 12/12, reprise à Roberto (lever `STOP_MAINTENANCE`).
 
 Demandes d'autres sessions (jamais un accord, en attente de toi) :
-- 2026-12-16 · Studio Jeux (session) · bilan de la mission Fable : 5 modifications déjà faites dans `.claude/commands/lancement_fable.md` (commité en local le 16/12, archive dans `_archives/`), plus 8 améliorations : points 1 à 7 appliqués le 16/12 (commits locaux 15700c7, 8ab83b5, 8102082, 5f114f8, sans push) ; point 8 (piège Godot sous Windows) demandé à la session Studio Jeux, à noter dans studio_jeux sur ta décision, réponse non reçue
+- (aucune)
 
 ## Terminé (archive)
 Voir `_docs/archives/roadmap_dynamique_fait.md`.

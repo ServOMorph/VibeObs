@@ -3,6 +3,16 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.4 — 2026-12-16
+
+### Ajouté
+- Template `documentation` (base `DOCUMENTATION/` indexée, `check_docs.py`) ; `/close` étape 7 : sans zone documentation, un document et sa ligne d'`INDEX.md` après confirmation.
+- `/audit_commandes`, `/echange_sessions`, `/transfert_competence`.
+- `/close` étape 9-ter : améliorations proposées traitées avant le commit.
+
+### Corrigé
+- Audit des commandes : renvois d'étapes (`update`, `doc_sync`), droits d'écriture (`close`, `create_agent`, `transfert_competence`), roadmap dynamique (`telephone`), trois validations (`init_intercom`), modèle Codex (`delegation`), ordre des étapes (`start`, `close`), `relais_telephone`, `maintenance`.
+
 ## v9.3 — 2026-12-16
 
 ### Ajouté

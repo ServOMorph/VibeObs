@@ -70,16 +70,25 @@
 - Dépôt GitHub public : commits du 06/12 et du 08/12 poussés le 09/12 ; des fichiers déjà publiés citent des adresses ou comptes personnels.
   - fait quand: l'utilisateur décide de retirer ou de laisser ces adresses.
   - réf: `tests_manuels.md` ; `_contexte/signals.md` § Garde-fous permanents.
-- Projets créés ou mis à jour le 15/12 (BD_IA_V2, Anim3D, studio_jeux) : fichiers non commités dans chacun (templates maintenance, roadmap_dynamique, delegation, agent DESIGN de studio_jeux, CLAUDE.md fusionné de BD_IA_V2) ; commits `048d357`/`0f07a9c` (Anim3D) et `aa0d8f1` (studio_jeux) non poussés. Anim3D et studio_jeux sont des dépôts publics dont les CLAUDE.md citent des chemins locaux : aucun push sans ordre de l'utilisateur.
+- Projets créés ou mis à jour les 15 et 16/12 (BD_IA_V2, Anim3D, studio_jeux, Appli_TSA_SDI_TDAH) : fichiers non commités dans chacun (templates maintenance, roadmap_dynamique, delegation, documentation chez studio_jeux, agent DESIGN de studio_jeux, CLAUDE.md fusionné de BD_IA_V2) ; studio_jeux est en v9.3 (commit `713c807`) ; commits `048d357`/`0f07a9c` (Anim3D) et `aa0d8f1` (studio_jeux) non poussés. Anim3D et studio_jeux sont des dépôts publics dont les CLAUDE.md citent des chemins locaux : aucun push sans ordre de l'utilisateur.
   - fait quand: l'utilisateur commite les trois projets (ou leur `/close`), et décide du push d'Anim3D et studio_jeux.
   - réf: `D:\ServOMorph\BD_IA_V2` ; `D:\ServOMorph\Anim3D` ; `D:\ServOMorph\studio_jeux` ; `DEPLOYMENTS.md`.
-- Brancher `_docs/regles_roadmap_dynamique.md` dans le `CLAUDE.md` d'Anim3D et de studio_jeux (trois validations successives de l'utilisateur).
+- Brancher `_docs/regles_roadmap_dynamique.md` dans le `CLAUDE.md` d'Anim3D, de studio_jeux et d'Appli_TSA_SDI_TDAH (installé le 16/12, branchement proposé par la session Appli Marie) ; trois validations successives de l'utilisateur.
   - fait quand: le renvoi est écrit après les trois validations dans chaque projet, ou écarté.
   - réf: `D:\ServOMorph\Anim3D\CLAUDE.md` ; `D:\ServOMorph\studio_jeux\CLAUDE.md` ; `templates/roadmap_dynamique/_docs/regles_roadmap_dynamique.md`.
-- `/lancement_fable` : version enrichie le 16/12 (questions 7 à 11, quatre clauses, relevé de quota transmis par message, essai réel des outils), commits locaux `15700c7`, `8ab83b5`, `8102082`, `5f114f8`. Restent : point 8 du bilan de Studio Jeux (piège Godot sous Windows) demandé à sa session, réponse non reçue ; le producteur de `D:\Consignes\tableaudebord\pilotage\etat.json` est introuvable, donc la page Pilotage ne se met pas à jour en direct ; la surveillance du quota Fable n'a pas tourné pendant la mission.
-  - fait quand: la session Studio Jeux a noté le piège Godot dans studio_jeux, et le producteur d'`etat.json` est identifié ou écarté.
-  - réf: `.claude/commands/lancement_fable.md` ; `D:\ServOMorph\studio_jeux\_docs\compte_rendu_mission_fable_2026-12-16.md` ; `roadmap_dynamique.md` § Demandes d'autres sessions.
-Backlog : 13 entrées (finding 1, amélioration 7, piste 4, telephone 1) — `_contexte/backlog.md`
+- `/lancement_fable` : version enrichie le 16/12, commits locaux ; point 8 (piège Godot) noté par Studio Jeux dans sa base `DOCUMENTATION/`. Restent : le producteur de `D:\Consignes\tableaudebord\pilotage\etat.json` est introuvable, donc la page Pilotage ne se met pas à jour en direct ; la surveillance du quota Fable n'a pas tourné pendant la mission.
+  - fait quand: le producteur d'`etat.json` est identifié ou écarté.
+  - réf: `.claude/commands/lancement_fable.md` ; `D:\ServOMorph\studio_jeux\_docs\compte_rendu_mission_fable_2026-12-16.md`.
+- [P1] Mise à jour urgente de la documentation (décision du 16/12), une fois le template au point : projets qui ont une documentation, session ouverte = elle le fait elle-même, session fermée = VibeObs ; liste des projets sans documentation à soumettre à l'utilisateur, aucune installation sans son choix. Premier essai réel de l'étape 7 de `/close` sans zone attendu chez Studio Jeux (v9.3).
+  - fait quand: un `/close` réel en mode sans zone est constaté, les projets avec documentation sont à jour et la liste des autres est remise et tranchée.
+  - réf: `roadmap_dynamique.md` § Boîte d'entrée ; `templates/documentation/` ; `.claude/commands/close.md` étape 7.
+- [P1] Transfert de la veille des quotas à Tableau de bord : phase 0 décidée, consigne 0006 envoyée, réponse non reçue au dernier contrôle de la séance ; puis phases 2 à 7, un accord par phase. Ensuite les 8 limites de `roadmap_dynamique` (tâche 20).
+  - fait quand: consommateurs repointés, retrait dans VibeObs commité, `/update` des templates diffusé.
+  - réf: `_contexte/transferts/quotas.md` ; `roadmap_dynamique.md` tâches 19 et 20.
+- [P2] Trancher les 4 correctifs proposés par la revue Antigravity (`scripts/boucle_delegation.py`, `scripts/optimiser_ram.py`, `run_ui.py`, `ui/index.html`) : appliquer ou mettre au backlog.
+  - fait quand: décision de l'utilisateur, appliquée ou tracée.
+  - réf: `_contexte/revues_agy/`.
+Backlog : 15 entrées (finding 3, amélioration 7, piste 4, telephone 1) — `_contexte/backlog.md`
 
 ### Backlog P2
 Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validations secondaires, décisions de conception, maintenance et contexte historique.
@@ -94,35 +103,36 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
+- Écarts `check_kit.py` acceptés au `/close` du 16/12 : `close.md` kit et template divergent sur la reprise à l'étape 9bis (propre au kit, depuis `b0f4482`) ; 3 « fichiers introuvables » cités comme exemples dans des commandes ; 28 actions ouvertes pour un plafond de 20 (tri refusé ce jour).
 - 16/12 00:34 (daté) : Claude 5 h 24 %, semaine 46 %, Fable 37 % ; Codex semaine 36 % ; OpenCode mois 30 % ; Antigravity NORMAL (semaine 0 %). Aucun relevé depuis : la mission Fable studio_jeux (16/12) n'a pas été surveillée, à la demande de l'utilisateur.
 - Les veilles des quotas (`releve_quotas.py --veille`) et de la RAM (`veille_ram.py --sortir --optimiser --periode-optim 1800`) relancées le 14/12 sont des tâches de la session : elles s'arrêtent à la fermeture de la fenêtre. Restent actifs sans session : veille des fenêtres (pythonw, raccourci de démarrage), `D:\DcNo\quotas\releve.py --veille`, `export_tableau.py --veille`, `sentinelle.py --veille`, OrguIA, passerelle. Interface 5101 arrêtée depuis le redémarrage du 14/12.
 - Nettoyage du démarrage du PC fait le 13/12 (sauvegarde `D:\Sauvegardes\demarrage_20261213`) ; tâche SoftLanding du compte -1003 restée active (accès refusé).
 - `opencode.json` (permissions élargies : `D:\ServOMorph\*`, git add/commit, gh repo create) et `.claude/commands/relais_telephone.md` (modifiés) : origine inconnue, laissés hors commit.
+- `.claude/commands/test_alignement.md` est exclu de Git par `.git/info/exclude` : sa correction du 16/12 reste locale. `DEPLOYMENTS.md` est ignoré par Git.
 - `D:/essai_agy/` : livrables d'Antigravity non repris (revues, tests) ; son changement de `garde_vram.py` retire une exception, à ne pas reprendre sans décision.
 - Gestion_MS (ex `gestion_IA_TSA`) initialisé le 13/12 (commit 0e0a6cf) ; `cadrage.md` et `clip/` non commités dans ce projet.
 
 ## Dernière session
 
-# Session du 2026-12-15 / 2026-12-16
+# Session du 2026-12-16
 
 ## Décisions prises
-- Pause quota Claude maintenue (« rester en pause », 15/12) ; veilles quotas et boîte de consignes relancées au `/start`.
-- Kit : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office par `/create_projet` et, si absents, par `/update` (commits `7231d9a`, `2327d7d`, `158c213`).
-- Projets : BD_IA_V2 mis à jour (CLAUDE.md fusionné après trois validations), Anim3D et studio_jeux créés (GitHub publics, agent DESIGN dans studio_jeux), sans push.
-- `/lancement_fable` créé (consigne 0002) puis enrichi des points 1 à 7 du bilan de Studio Jeux (commits `15700c7`, `8ab83b5`, `8102082`, `5f114f8`) ; point 8 confié à la session Studio Jeux.
+- Veille des quotas : transfert à Tableau de bord, phase 0 décidée (politique chez Tableau de bord, `etat_rythme.json`, un seul module écrivain).
+- Documentation : `/close` la tient sans zone dédiée (un document après confirmation, `check_docs.py`) ; template `documentation` ; puis mise à jour urgente des projets (utilisateur).
+- Pas de `GEMINI.md` dans studio_jeux ; aucun push.
 
 ## Livrables produits ou modifiés
-- `.claude/commands/create_projet.md`, `.claude/commands/update.md`, `.claude/commands/lancement_fable.md` (nouveau) : commités en local.
-- `roadmap_dynamique.md` (deux demandes d'autres sessions), `DEPLOYMENTS.md` et `AGENTS_REGISTRY.md` (locaux), `base_connaissances/ameliorations_create_agent.md`.
-- Hors VibeObs, non commités : BD_IA_V2, Anim3D, studio_jeux.
+- Commandes `/audit_commandes`, `/echange_sessions`, `/transfert_competence` ; template `templates/documentation/` ; `close.md` étapes 7 et 9-ter.
+- Audit des 27 commandes (0 suppression), corrections commitées (`b8011b9`).
+- Roadmap dynamique installée chez Appli_TSA_SDI_TDAH ; documentation chez studio_jeux ; studio_jeux passé en v9.3.
 
 ## Hypothèses validées / invalidées
-- VALIDE : la mission Fable a livré un duel PvP 3D Godot 4.5, 59 tests de règles réussis (compte rendu de Studio Jeux, non relu par VibeObs).
-- INVALIDE : Unreal Engine comme moteur, remplacé par Godot par la mission Fable ; critère « duel entre deux joueurs distants » non constaté.
-- EN ATTENTE : piège Godot à noter dans studio_jeux ; demandes OrguIA et Studio Jeux à trancher par l'utilisateur.
+- VALIDE : installation du template documentation sur projets jetables, `check_docs.py` passant.
+- INVALIDE : notice à la racine d'un template, elle devenait le `README.md` du projet (déplacée dans `analysis/`).
+- EN ATTENTE : essai réel de `/close` sans zone ; `/update` des autres projets.
 
 ## Prochaine étape exacte
-Faire confirmer la restauration des fenêtres (14/12) ; relancer l'attente de la boîte de consignes ; trancher les deux demandes d'autres sessions de `roadmap_dynamique.md`.
+Lire la réponse de Tableau de bord à la consigne 0006 et constater le premier `/close` sans zone chez Studio Jeux, avant la mise à jour urgente des projets.
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?

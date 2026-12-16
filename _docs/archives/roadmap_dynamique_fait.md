@@ -24,3 +24,4 @@ Une ligne par tâche finie : `AAAA-MM-JJ · tâche · critère atteint · réf`.
 2026-12-15 · /create_projet Anim3D et studio_jeux (GitHub publics, agent DESIGN, delegation) · créés, non poussés · D:\ServOMorph\Anim3D, D:\ServOMorph\studio_jeux
 2026-12-15 · maintenance, roadmap_dynamique et delegation installés d'office (création et /update) · commits 7231d9a, 2327d7d, 158c213 · create_projet.md, update.md
 2026-12-16 · /lancement_fable : création (consigne 0002) et points 1 à 7 du bilan Studio Jeux · commits 15700c7, 8ab83b5, 8102082, 5f114f8 · .claude/commands/lancement_fable.md
+- 2026-12-16 · bilan de la mission Fable (Studio Jeux) : 8 améliorations · points 1 à 7 appliqués, piège Godot noté dans studio_jeux · commits 15700c7, 8ab83b5, 8102082, 5f114f8

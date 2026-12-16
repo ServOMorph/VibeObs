@@ -1,6 +1,9 @@
 # Signals — documentation   (MAJ 2026-11-22)
 
 ## Actions ouvertes
+- [P2|ouvert|source=kit] Documenter le template `documentation` et le mode de `/close` sans zone dédiée (16/12), et décider si le guide des sessions les cite
+  - fait quand: la base décrit ces deux points, ou décision explicite de ne pas documenter.
+  - réf: `templates/documentation/analysis/README.md` ; `.claude/commands/close.md` étape 7.
 - [P2|ouvert|source=kit] Constater le retrait du guide `20_guides/equipes_paralleles.md` et des mentions de `/create_parallel_team` et `/create_com_agents` (INDEX, `protocole_vibecoding.md`), fait par le kit le 2026-12-12 sur décision de l'utilisateur, et vérifier qu'aucun autre document ne les cite
   - fait quand: la zone documentation a relu INDEX et `10_concepts/` et clos ou corrigé
   - réf: `DOCUMENTATION/INDEX.md` ; `CHANGELOG.md` v9.0
