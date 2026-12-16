@@ -7,7 +7,7 @@ Fichiers :
 - `DOCUMENTATION/10_concepts/` : `glossaire.md` et `regles_ecriture.md`. `20_guides/`, `30_decisions/` (`journal.md`, append-only) et `40_specs/` complètent l'arborescence.
 - `scripts/check_docs.py` : contrôle de la base (index, liens morts, doublons, frontmatter, taille, journal append-only, secrets). Lecture seule.
 
-Installation, depuis le kit : `/insert_template <chemin_projet> documentation .` (destination `.` : la racine du projet, pas `VibeObs/`). Placeholders : `{{NOM_PROJET}}`, `{{DATE}}`.
+Installation, depuis le kit : `/insert_template <chemin_projet> documentation .` (destination `.` : la racine du projet, pas `VibeObs/`). Placeholders : `{{NOM_PROJET}}`, `{{DATE}}`. Cette notice (dossier `analysis/`) reste dans le kit et n'est pas copiée.
 
 Fonctionnement :
 - `/start` et les agents consultent `DOCUMENTATION/INDEX.md` avant d'affirmer un fait métier (règle « Base de connaissances » de `.claude/CLAUDE.md`).
