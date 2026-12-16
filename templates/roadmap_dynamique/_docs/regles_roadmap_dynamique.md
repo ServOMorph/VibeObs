@@ -3,6 +3,12 @@
 Ces textes ne sont appliqués nulle part automatiquement. Tout ajout dans `CLAUDE.md`, `AGENTS.md` ou
 `GEMINI.md` exige les trois validations de l'utilisateur ; les autres fichiers se modifient sur son accord.
 
+## 0. À l'installation : reprendre les roadmaps en cours
+Si la zone a des `roadmap*.md` (hors `roadmap_dynamique.md` et hors sous-zones qui ont leur propre roadmap) :
+lire leurs statuts, reporter chaque action restante en « À faire » (avec renvoi à la phase d'origine) ou en
+« En attente de moi » (décisions, validations), puis proposer à l'utilisateur d'archiver les roadmaps reprises
+ou terminées. Jamais d'archivage sans son accord explicite.
+
 ## 1. `.claude/CLAUDE.md`, section « Spécificités projet »
 - Section Roadmap : `roadmap_dynamique.md` (seule liste des tâches) fait exception à « statuts mis à
   jour par `/close` seul » ; ses statuts (« En cours », « Terminé ») sont tenus en séance par la
