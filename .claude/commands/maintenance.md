@@ -224,6 +224,6 @@ Projet : kit VibeObs (`D:\ServOMorph\VibeObs`).
   motifs.
 - Étape 9 : quarantaine sur le lecteur D: (`D:\_quarantaine\`).
 - Étape 11 : une amélioration retenue est appliquée à `maintenance.md` du kit, puis généralisée dans le
-  template « maintenance » (en cours de conception, voir `MAINTENANCE/`).
+  template « maintenance » (`templates/maintenance/`, installé d'office par `/create_projet` et `/update`).
 
 <!-- SPECIFICITES PROJET : FIN -->

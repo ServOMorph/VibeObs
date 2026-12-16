@@ -38,7 +38,7 @@ dire « vérifiez le tunnel », rien de plus.
 ## Procédure
 
 1. Argument `stop` : lire le verrou, `TaskStop` sur son `task_id` (échec silencieux accepté),
-   supprimer le verrou, confirmer et s'arrêter. La file est conservée.
+   supprimer le verrou, retirer la session du pont (`python "D:\ServOMorph\Roberto\com_telephone\_commands\connecter.py" vibeobs off`), confirmer et s'arrêter. La file est conservée.
 
 2. État du pont : `py -3.11 "<gestionnaire>" status`.
    Un processus `[KO]` : `netstat -ano | findstr :5000` ; un PID `LISTENING` n'est arrêté
@@ -55,6 +55,8 @@ dire « vérifiez le tunnel », rien de plus.
       `timeout_ms: 1800000`. L'écoute expire au bout de 30 minutes au plus : la relancer à chaque
       expiration (retour à l'étape 4) tant que le relais est actif.
    3. Écrire le `task_id` retourné dans le verrou (en écrasant le contenu).
+   4. Déclarer la session connectée au pont (l'appli n'affiche que les sessions connectées ; la déclaration expire après 35 minutes, à renouveler à chaque relance de l'écoute) :
+      `python "D:\ServOMorph\Roberto\com_telephone\_commands\connecter.py" vibeobs`
 
 5. File non vide (questions d'avant un arrêt) : l'annoncer. Envoyer au téléphone « VibeObs à
    l'écoute » et confirmer dans le terminal.
@@ -62,8 +64,9 @@ dire « vérifiez le tunnel », rien de plus.
 ## Relais
 
 Deux canaux distincts : toute réponse à un message venu du log part aussi par `POST /send`, même
-déjà écrite dans le terminal. Une ligne `[DEBUG]` est ignorée, de même qu'une phrase parasite de la
-reconnaissance vocale (« Sous-titres réalisés par… », « wap ») : ni réponse ni envoi.
+déjà écrite dans le terminal. Une ligne `[DEBUG]` est ignorée : ni réponse ni envoi. Une phrase
+parasite de la reconnaissance vocale (« Sous-titres réalisés par… », « wap ») reçoit seulement
+l'accusé « phrase non comprise » (voir « Jamais de silence »).
 
 **Jamais de silence.** L'utilisateur conduit et ne voit pas le terminal : il prend un silence pour
 une panne. Chaque message `[canal:vocal]` ou `[canal:texte]` reçoit une réponse au téléphone dans la

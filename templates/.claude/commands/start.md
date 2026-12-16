@@ -94,7 +94,8 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
     `/close` (étape 3-bis) sur décision de l'utilisateur. Aucun candidat ni élément marqué : ne
     pas afficher le bloc.
 
-5. Afficher en fin de réponse : 🎉🎉🎉
+5. Afficher à la fin de la synthèse, avant l'exécution du hook de l'étape 5-bis (dont les sorties
+   peuvent suivre) : 🎉🎉🎉
 
 5-bis. **Hook de zone — Post-synthèse.** Si `<dossier>/_contexte/on_start.md` existe et contient une
    section « Post-synthèse » : l'exécuter maintenant, juste après l'affichage de l'étape 5. Rien à
