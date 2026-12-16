@@ -78,8 +78,9 @@ Chaque ligne : tâche · critère de fin · tests. Réf. = ancienne roadmap arch
 
 19. **Transfert de la veille des quotas à Tableau de bord** (16/12, utilisateur ; commande
     `/transfert_competence`). Décisions de phase 0 prises (suivi : `_contexte/transferts/quotas.md`) ;
-    consigne 0005 envoyée à Tableau de bord (phase 1 : clones C:/D: et `QUOTAS_SCRIPT`). Reste :
-    réponse de Tableau de bord, phases 2 à 7 du plan, un accord de l'utilisateur par phase. Critère :
+    Tableau de bord a livré ses phases 1 et 2 et gère les
+    quotas (textes du kit alignés le 16/12). Reste :
+    repointer les lecteurs des anciens relevés, phases 3 à 7 du plan, un accord de l'utilisateur par phase. Critère :
     consommateurs repointés, retrait dans VibeObs commité, `/update` des templates diffusé.
 20. **Template `roadmap_dynamique` : 8 limites de TableauDeBord** (consigne 0004 du 16/12, validée par
     l'utilisateur le 16/12, à traiter après la tâche 19) : contrôle des statuts périmés, relecture après

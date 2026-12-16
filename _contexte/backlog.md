@@ -45,3 +45,27 @@
 - [finding] `check_docs.py` : sortie avec accent cassé dans la console Windows (signalé par Studio Jeux le 16/12).
   - fait quand: la sortie s'affiche correctement, ou le défaut est accepté.
   - réf: `scripts/check_docs.py` ; `templates/documentation/scripts/check_docs.py`.
+- [piste] Travaux n°2 (modèle d'organisation réutilisable) et n°4 (onglet Sessions) : sans décision ; n°3 (suivi des agents) abandonné le 12/12. N°1 (quota OpenCode) fait le 01/12 (`scripts/veille_opencode.py`).
+  - fait quand: les travaux 2, 3 et 4 sont faits ou écartés.
+  - réf: `pilotage.md` ; `_docs/archives/roadmap_gestion_limites.md` phases 2, 4 et 5.
+- [amélioration] Exercer `/delegation` sur un second lot et mesurer l'économie de tokens Claude (usage des sous-agents disponible, Codex et OpenCode non mesurés). 2026-11-15 : second lot tracé avec son bilan dans `_codex/journal_delegation.md` (correctif délai/rapport validé par essai réel, retex `/maintenance`, exercice `/create_agent`) ; 2026-11-17 : règle de routage écrite dans `delegation.md` § Règles (essai réel exigé pour tout outil externe) ; lot du 2026-11-17 (5 tâches H à L, OpenCode et Codex en parallèle, aucune relance) tracé avec son bilan ; économie de tokens toujours non mesurée (relever `/cost` avant et après le prochain lot). 2026-12-11 : `scripts/boucle_delegation.py` (file `_codex/file/`, worktrees `auto/<nom>`) a passé 4 lots puis 3 tâches sans tokens Claude ; économie non chiffrée.
+  - fait quand: l'économie de tokens Claude est mesurée sur au moins un lot.
+  - réf: `.claude/commands/delegation.md` ; `_codex/journal_delegation.md`.
+- [piste] Mesurer le gain de RAM et de VRAM d'un passage des sessions de VS Code en CLI, quand plus aucune session ne tourne (décision de l'utilisateur du 2026-11-16 : pas maintenant). Relevé du 2026-11-15 : VS Code 69 processus pour environ 17,8 Go de RAM, 9 processus `claude` pour environ 2,6 Go, GPU RTX 4060 à 7485 sur 8188 Mio ; la part de VRAM de VS Code n'est pas mesurable par `nvidia-smi` seul. Méthode : relever `nvidia-smi` et la RAM avant et après la fermeture de VS Code.
+  - fait quand: les relevés avant et après fermeture de VS Code sont consignés avec le gain mesuré, et une décision de passage en CLI est prise.
+  - réf: `.claude/commands/telephone.md` ; `ListAgents` ; `.claude/commands/telephone.md` (lancement en CLI).
+- [piste] IA gratuite pour la délégation : Antigravity installé le 08/12 et limité à la revue hebdomadaire (pas de délégation) ; le reste de l'étude sans décision.
+  - fait quand: un autre service est choisi et essayé, ou la phase 7 est abandonnée.
+  - réf: `DOCUMENTATION/40_specs/delegation_ia_gratuites.md` ; `_docs/archives/roadmap_gestion_limites.md` phase 7.
+- [amélioration] Proposer la règle d'orchestration (orchestrateur et agents) pour `CLAUDE.md`, avec les trois validations.
+  - fait quand: règle écrite après les trois validations, ou proposition écartée.
+  - réf: `pilotage.md` § Règles.
+- [finding] Registre des prises de contrôle : les titres des six cas ne portent pas sur le pilotage des quotas (consignes, arrêts et reprises, lancement de sessions) ; trancher aussi la lecture, le 28/11, des historiques de trois sessions sans nouvel accord.
+  - fait quand: un cas est ajouté ou refusé par l'utilisateur et la lecture des historiques est tranchée.
+  - réf: `DOCUMENTATION/30_decisions/prises_de_controle.md`.
+- [dette] Terminer la délégation à Codex (2026-11-19 à 2026-11-21). Fait : politique centrale `~/.codex/politique_delegation.json` (modèle `gpt-6.2-sol`, seuils 50 % sur 5 h et 60 % sur 7 jours, verrou exclusif), `run_codex.ps1` corrigé, consigne « Modèle Codex » dans les `AGENTS.md` de `D:\ServOMorph` et de `SérénIATech_dev`, flag levé le 2026-11-20 (interrupteur d'urgence : lui seul le repose ou le retire), section ajoutée à `VibeObs/AGENTS.md` (`28bd2a1`). 2026-11-21 : `.gitattributes` `* text=auto eol=lf` créé dans `creation_llm` (non commité, sa session informée par message) ; `AGENTS.md` de `Moulin du Sud` commité dans `Lieux_Hybrides` (`3b41aac`), non poussé sur décision de l'utilisateur (le dépôt distant n'a pas de branche `main`, le push publierait tout l'historique) ; `Nettoyage_PC` sans dépôt git, rien à commiter. Reste : `creation_llm` commite son `.gitattributes` et clôt son action P2 sur le binaire 0.154 (probablement obsolète).
+  - fait quand: `creation_llm` a commité son `.gitattributes`, ou l'utilisateur écarte ce commit.
+  - réf: `.claude/commands/delegation.md` ; `D:\ServOMorph\creation_llm\.gitattributes` ; `.claude/commands/delegation.md` ; `_codex/run_codex.ps1` ; `~/.codex/politique_delegation.json`.
+- [amélioration] Protocole RAM ComfyUI (12/12) : message envoyé à VertIA_v3 (arrêt, note de la génération, relance à la demande de VibeObs sous 10 % de RAM libre) et tâche de recherche « éviter la saturation RAM par ComfyUI » à inscrire dans sa roadmap ; validation par l'utilisateur dans sa session. VibeObs n'arrête jamais ComfyUI lui-même.
+  - fait quand: VertIA_v3 confirme les deux points, et un premier arrêt-relance a eu lieu ou la tâche de recherche est close.
+  - réf: `scripts/veille_ram.py` ; `scripts/optimiser_ram.py` ; `_contexte/on_start.md` étape 9.

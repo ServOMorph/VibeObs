@@ -2,7 +2,7 @@
 
 > Kit de protocole Claude Code pour le vibecoding long : commandes /start, /close, /init_projet, /update, /create_memory qui persistent le contexte entre sessions. Zéro infrastructure, multi-zones, délégation locale Ollama optionnelle.
 
-Version : v9.4 (2026-12-16).
+Version : v9.5 (2026-12-16).
 
 ## Quoi
 
@@ -34,9 +34,10 @@ Protocole destiné aux projets développés avec Claude Code sur de longues pér
 - `/maintenance` : maintenance d'un projet (contrôles, nettoyage, quarantaine, analyse de refacto, dérives de documentation, rapport, lots validés un par un, amélioration de la commande).
 - `/telephone` : mode téléphone (réponses très courtes, un choix à la fois en un clic, chaque demande rangée dans le planning) ; copiée par défaut dans les projets par `/init_projet` et `/update`.
 - `/delegation [chemin]` : active la délégation à Codex, OpenCode et Ollama comme sous-agents pour économiser les tokens de Claude, avec journal de chaque délégation.
-- `/nuit` : ordre de nuit entre sessions, arbitrage des refus, surveillance des quotas, rapport du matin (kit uniquement)
-- `/battement` : relevé des quotas et ralentir, pause ou reprise des sessions (kit uniquement)
+- `/nuit` : ordre de nuit entre sessions, arbitrage des refus, lecture des quotas de Tableau de bord, rapport du matin (kit uniquement)
+- `/battement` : lecture de l'état des quotas de Tableau de bord et ralentir, pause ou reprise des sessions (kit uniquement)
 - `/delegue_agents` : lancement, registre et suivi des agents, organigramme dans l'interface (kit uniquement)
+- `/poser_commande` : copie une commande du kit dans un projet, avec l'accord de sa session (kit uniquement)
 - `/stop` : verrous Codex et veille des quotas (état, poser, lever sur demande écrite de l'utilisateur) (kit uniquement)
 - `scripts/boucle_delegation.py` : distribue les briefs de `_codex/file/` à Codex et OpenCode (worktrees `auto/<nom>`, quotas, verrous), sans tokens Claude (kit uniquement)
 - `/relais_telephone` : relais téléphone des sessions via le pont de Roberto, réponses de l'utilisateur transmises mot pour mot (lancement manuel).

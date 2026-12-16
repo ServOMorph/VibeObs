@@ -561,3 +561,6 @@ Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack
 
 ## 2026-12-11 — agent design_ui (OrguIA)
 Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack non analysée (projet vide, héritage du parent).
+
+## 2026-12-16 — agent documentation (SérénIATech_dev)
+Créé après insertion du template documentation ; pas de zone racine dans zones.md, ligne « Zone parente » omise.

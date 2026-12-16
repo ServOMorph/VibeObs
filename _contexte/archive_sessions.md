@@ -2321,3 +2321,28 @@ Relancer l'attente de la boîte de consignes ; rester en pause jusqu'à l'ordre 
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?
+
+---
+
+# Session du 2026-12-16
+
+## Décisions prises
+- Veille des quotas : transfert à Tableau de bord, phase 0 décidée (politique chez Tableau de bord, `etat_rythme.json`, un seul module écrivain).
+- Documentation : `/close` la tient sans zone dédiée (un document après confirmation, `check_docs.py`) ; template `documentation` ; puis mise à jour urgente des projets (utilisateur).
+- Pas de `GEMINI.md` dans studio_jeux ; aucun push.
+
+## Livrables produits ou modifiés
+- Commandes `/audit_commandes`, `/echange_sessions`, `/transfert_competence` ; template `templates/documentation/` ; `close.md` étapes 7 et 9-ter.
+- Audit des 27 commandes (0 suppression), corrections commitées (`b8011b9`).
+- Roadmap dynamique installée chez Appli_TSA_SDI_TDAH ; documentation chez studio_jeux ; studio_jeux passé en v9.3.
+
+## Hypothèses validées / invalidées
+- VALIDE : installation du template documentation sur projets jetables, `check_docs.py` passant.
+- INVALIDE : notice à la racine d'un template, elle devenait le `README.md` du projet (déplacée dans `analysis/`).
+- EN ATTENTE : essai réel de `/close` sans zone ; `/update` des autres projets.
+
+## Prochaine étape exacte
+Lire la réponse de Tableau de bord à la consigne 0006 et constater le premier `/close` sans zone chez Studio Jeux, avant la mise à jour urgente des projets.
+
+## Question bloquante pour la session suivante
+L'ordre écrit de reprise des sessions Claude est-il donné ?

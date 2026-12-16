@@ -3,6 +3,16 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.5 — 2026-12-16
+
+### Ajouté
+- `/poser_commande` : copie d'une commande du kit dans un projet, avec l'accord de sa session.
+
+### Modifié
+- `/lancement_fable` : l'utilisateur lance lui-même la requête de démarrage du suivi, aucune session ne lit le jeton.
+- `/insert_template` : propose la zone `documentation` après le template `documentation`.
+- Quotas gérés par Tableau de bord : `/lancement_fable`, `/battement` et `/nuit` lisent ses états ; le kit ne lance plus de veille. Les scripts de relevé restent jusqu'au retrait (phase 6 du transfert).
+
 ## v9.4 — 2026-12-16
 
 ### Ajouté

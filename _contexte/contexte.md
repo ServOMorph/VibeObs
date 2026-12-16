@@ -17,16 +17,15 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-12-16 : kit v9.4 ; template `documentation` et `/close` qui tient la base sans zone ; commandes `/audit_commandes`, `/echange_sessions`, `/transfert_competence`.
-- studio_jeux en v9.3 avec sa base `DOCUMENTATION/` ; roadmap dynamique installée chez Appli_TSA_SDI_TDAH.
-- En attente : mise à jour urgente de la documentation des projets ; transfert de la veille des quotas à Tableau de bord.
+- 2026-12-16 : kit v9.5 ; quotas gérés par Tableau de bord (textes alignés, code du kit à repointer).
+- SérénIATech_dev en v9.4 avec base `DOCUMENTATION/` et zone dédiée ; studio_jeux en v9.3 avec base et `/lancement_fable`.
+- En attente : mise à jour urgente de la documentation ; fin du transfert des quotas.
 - Pause quota Claude maintenue (reprise sur ordre écrit) ; boîte de consignes `D:\Consignes\vibeobs`.
-- Restauration des fenêtres au démarrage : confirmation de l'utilisateur toujours attendue.
+- Modifications d'origine inconnue hors commit (`close.md`, `telephone.md`, `opencode.json`, `centre_alertes`).
 
 ## Décisions structurantes
 _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisions.md`._
 
-- 2026-12-11 : tableau de bord gardé par VibeObs ; départ de nuit chez Atlas = `NUIT DEPART` ; une exception aux limites ne vaut que écrite par l'utilisateur dans la session.
 - 2026-12-11 : Jeux_Claude (test de l'abonnement) : session dédiée, OpenCode en parallèle, Codex sérialisé par le verrou global, pause à 60 % du 5 h, livraison avant samedi 12/12 17h.
 - 2026-12-11 : maintenance multi-projets : tourne session ouverte, par clone hors projet et lots transmis à la session propriétaire ; pilote Orga ; amendement de la règle « sessions ouvertes » à valider par l'utilisateur ; favoris classés par OrguIA.
 - 2026-12-11 (nuit) : jusqu'au 12/12 17h, semaine Claude non freinée, VibeObs gère seul les sessions (ralentir à 80 %, pause à 90 % du 5 h) ; rétablissement planifié à 17:05.
@@ -36,3 +35,4 @@ _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisi
 - 2026-12-13 / 14 : `discord_com` retiré (v9.1) ; pause quota Claude sur ordre écrit, reprise sur ordre écrit seulement ; boîte de consignes par fichiers (canal non authentifié, jamais d'accord pour push, suppression, réglages, secrets).
 - 2026-12-15 / 16 : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office par `/create_projet` et `/update` (sans installation immédiate dans les projets existants) ; `/lancement_fable` : réserve de quota fixée par l'utilisateur, clôture de Fable comprise dans la réserve ; Anim3D et studio_jeux jamais poussés sans ordre.
 - 2026-12-16 : base `DOCUMENTATION/` tenue par `/close` sans zone dédiée (un document par clôture, après confirmation, `check_docs.py`) ; veille des quotas à transférer à Tableau de bord, un accord par phase.
+- 2026-12-16 : Tableau de bord gère les quotas ; le kit lit `etat_rythme.json` et ne lance plus de veille.

@@ -128,6 +128,14 @@ templates), pas seulement à un template particulier.
      avec substitution appliquée.
    - Fichier binaire ou sans placeholder : copie brute (octet à octet).
 
+## [ZONE] — seulement pour le template `documentation`
+
+8bis. Si `<projet_cible>/.claude/zones.md` n'a pas de ligne `documentation`, poser une question :
+   « Créer aussi la zone `documentation` (seule à écrire dans la base) ? Sans zone, `/close` tient la base. »
+   Oui : après le récapitulatif de l'insertion, enchaîner `.claude/commands/create_agent.md` sur le
+   même projet avec le dossier `DOCUMENTATION`, et dans `30_decisions/journal.md` remplacer « tenue par
+   `/close` » par « tenue par la zone `documentation` » sur l'entrée d'installation créée. Non : rien de plus.
+
 ## [SORTIE]
 
 9. Mettre à jour le registre « Templates installés » de `<racine du kit>/DEPLOYMENTS.md`,

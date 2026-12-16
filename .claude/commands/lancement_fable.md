@@ -54,16 +54,20 @@ Exiger de Fable, en fin de travail, qu'il analyse `.claude/commands/lancement_fa
 
 ### 4. Surveillance des quotas
 
-Mécanisme de la mission « Fable sous quota » du 14/12, repris tel quel (calcul : fonction `quotaRythme` de `D:\ServOMorph\TableauDeBord\src\components\dashboard\quotas-rythme.js`, lecture seule) :
+Les quotas sont gérés par **Tableau de bord** (décision de l'utilisateur du 2026-12-16). La session qui lance Fable ne relève aucun quota elle-même : ni `releve_quotas.py`, ni `claude /usage`, ni veille locale.
 
-- Jauge : consommation Fable de la semaine (%), lue par `python scripts/releve_quotas.py` (ligne `claude`, champ `fable` et sa remise à zéro).
-- Repère : `prévu = (7 - (remise - maintenant) / 1 jour) × 100 / 7`, part de la semaine écoulée.
-- Écart = repère - jauge, en points. La session qui a lancé Fable relève et calcule toutes les 3 minutes (cadence des mesures du 14/12), du lancement à la fin.
+- Démarrage du suivi, avant de lancer Fable : **l'utilisateur lance lui-même la requête**. La session ne lit jamais le jeton (`jeton.txt`), ne le demande pas et n'appelle aucune route non-GET du tableau de bord. Lui donner la commande PowerShell ci-dessous ; il confirme ensuite à l'écran (120 s au plus, donc devant le PC).
+
+  ```powershell
+  Invoke-RestMethod -Method Post -Uri http://127.0.0.1:4000/api/pilotage/mission/demarrer -ContentType 'application/json' -Body '{}' -Headers @{'X-TableauDeBord'=(Get-Content "$env:LOCALAPPDATA\TableauDeBord\jeton.txt" -Raw).Trim()}
+  ```
+
+  Constater ensuite par `GET http://127.0.0.1:4000/api/pilotage/mission` que `enCours` vaut `true`. Sinon (refus, serveur injoignable) : ne pas lancer Fable. Mission déjà en cours avant la commande : le dire à l'utilisateur, qui tranche. Arrêt à la fin : donner à l'utilisateur la même commande avec `/mission/arreter`.
+- Mesures : lire `GET http://127.0.0.1:4000/api/pilotage/etat` (ou `D:\Consignes\tableaudebord\pilotage\etat.json`), champ `mesures` : `releve`, `fable` (jauge), `blanc` (repère), `ecart` (repère - jauge, en points). Lecture toutes les 3 minutes ; ne rien écrire dans ce fichier.
 - Avant le lancement : faire fixer par l'utilisateur la réserve, en points, qui correspond à un lot utile ; ne jamais la deviner. L'écrire dans le prompt validé.
 - Arrêt propre : dès que l'écart est inférieur ou égal à la réserve, demander à Fable de finir l'étape en cours sans en commencer une autre, puis de rendre le compte rendu (point 2).
-- Relevés transmis : à chaque relevé, la session envoie à Fable, par message inter-sessions, une ligne « relevé HH:MM (heure de la mesure), jauge X %, repère Y %, écart Z points » et constate que l'envoi a abouti ; un échec d'envoi est signalé à l'utilisateur. Fable ne lit aucun fichier de relevé. Un relevé de plus de 10 minutes est périmé : Fable n'en tient pas compte, ne commence aucune nouvelle étape et attend un relevé frais. S'il ne reçoit aucun relevé pendant la mission, il l'écrit dans le compte rendu.
-- Autres quotas : si le point 8 fixe un plafond pour un autre service, le prompt donne le plafond et la mesure à consulter avant chaque appel à ce service.
-- Affichage : la page Pilotage du tableau de bord lit `D:\Consignes\tableaudebord\pilotage\etat.json` (champs `fable` et `mesures` : `releve`, `fable`, `blanc`, `ecart`). Cette commande n'écrit ni dans le tableau de bord ni dans ce fichier.
+- Relevés transmis : à chaque mesure nouvelle, la session envoie à Fable, par message inter-sessions, une ligne « relevé HH:MM (heure de la mesure), jauge X %, repère Y %, écart Z points » et constate que l'envoi a abouti ; un échec d'envoi est signalé à l'utilisateur. Fable ne lit aucun fichier de relevé. Un relevé de plus de 10 minutes est périmé : Fable n'en tient pas compte, ne commence aucune nouvelle étape et attend un relevé frais. S'il ne reçoit aucun relevé pendant la mission, il l'écrit dans le compte rendu.
+- Autres quotas : niveau par service dans `~/.codex/etat_rythme.json` (écrit par Tableau de bord, valable 20 minutes ; périmé = `RESERVE`). Si le point 8 fixe un plafond pour un autre service, le prompt donne le plafond et ce fichier comme mesure à consulter avant chaque appel.
 
 ### 5. Arrêt
 

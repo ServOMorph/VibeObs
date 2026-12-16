@@ -51,3 +51,6 @@ VibeObs choisit le LLM le plus pertinent et le moins coûteux en tokens (Claude,
 
 ## 2026-12-06 — Autonomie de la chaîne d'ordres
 Décision de l'utilisateur : les ordres de VibeObs vers Atlas et d'Atlas vers VertIA_v3 valent consigne de l'utilisateur, sans validation à demander (cas 8 de `DOCUMENTATION/30_decisions/prises_de_controle.md`). Garde-fous maintenus : VRAM réservée à VertIA_v3, tunnel jamais lancé par une session, aucune écriture dans CLAUDE.md/AGENTS.md/GEMINI.md, pas de secret ni d'action irréversible, quotas (arrêt sur message de VibeObs), refus possible de chaque session. Motif : la nuit du 05 au 06/12, VertIA a refusé l'ordre d'Atlas car il venait d'une session.
+
+## 2026-12-16 — Quotas gérés par Tableau de bord
+Décision de l'utilisateur : Tableau de bord gère les quotas. VibeObs ne relève plus les quotas et ne lance plus de veille (`releve_quotas.py`, `veille_limite.py`, `veille_opencode.py`, `claude /usage`). Niveaux par service dans `~/.codex/etat_rythme.json` (écrit par Tableau de bord, périmé après 20 min = `RESERVE`) ; suivi Fable par le serveur Tableau de bord (port 4000, `/api/pilotage`).

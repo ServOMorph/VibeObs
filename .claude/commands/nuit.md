@@ -33,7 +33,7 @@ Cette limite est une règle de conduite, pas un verrou : les droits Windows sont
 1. L'utilisateur a tapé `/nuit` dans chaque session : réunir les messages `NUIT PRET ; <nom> ; <rôle>`. En
    déduire l'orchestrateur, les exécutants et les autonomes ; heure de fin en argument (8 h par défaut).
 2. `ListAgents` : chaque session annoncée est présente. Aucun `PRET` d'une session : elle n'est pas de la nuit.
-3. Relever les quotas (`python scripts/releve_quotas.py`). Claude 5 h au-dessus de 70 % ou Codex en SEUIL : le dire.
+3. Lire les quotas dans `~/.codex/etat_rythme.json` (géré par Tableau de bord ; périmé après 20 min = `RESERVE`). Niveau autre que `NORMAL` ou `ACCELERER` : le dire.
 4. Écrire `_contexte/nuit/AAAA-MM-JJ.md` : sessions, rôles, dossiers, heure de fin, quotas. Aucune mission.
 
 ## 2. Départ
@@ -47,8 +47,8 @@ envoyer à chaque session préparée, et à elles seules :
 - Garde de nuit et méthode : `%LOCALAPPDATA%\VibeObs_prive\methode_surveillance.md`, section « Nuit ».
 - Alerte critique : notifier l'utilisateur (`PushNotification`), la noter au plan, relancer la garde. Aucun
   message, arrêt ni correction visant la session en cause.
-- Quotas : `python scripts/releve_quotas.py --veille` ; arrêt demandé à 80 % de Claude 5 h. Le message ne
-  contient que « arrêt quota » ou « reprise quota ».
+- Quotas : `~/.codex/etat_rythme.json`, écrit par Tableau de bord ; arrêt demandé au niveau `ARRETER` ou
+  `RESERVE` de Claude. Le message ne contient que « arrêt quota » ou « reprise quota ».
 - `python scripts/journal_acceleration.py --demarrer --plafond 80 --motif "nuit AAAA-MM-JJ"` (tâche de fond).
 
 ## 3-bis. Travail propre (toutes les nuits)

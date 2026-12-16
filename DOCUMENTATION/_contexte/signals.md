@@ -1,6 +1,9 @@
 # Signals — documentation   (MAJ 2026-11-22)
 
 ## Actions ouvertes
+- [P2|ouvert|source=kit] Décider si la base doit dire que Tableau de bord gère les quotas (les documents peuvent encore décrire la veille du kit).
+  - fait quand: décision documentaire prise.
+  - réf: `.claude/memory.md` (2026-12-16) ; `_contexte/transferts/quotas.md`.
 - [P2|ouvert|source=kit] Documenter le template `documentation` et le mode de `/close` sans zone dédiée (16/12), et décider si le guide des sessions les cite
   - fait quand: la base décrit ces deux points, ou décision explicite de ne pas documenter.
   - réf: `templates/documentation/analysis/README.md` ; `.claude/commands/close.md` étape 7.

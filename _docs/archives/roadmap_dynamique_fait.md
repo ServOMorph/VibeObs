@@ -25,3 +25,5 @@ Une ligne par tâche finie : `AAAA-MM-JJ · tâche · critère atteint · réf`.
 2026-12-15 · maintenance, roadmap_dynamique et delegation installés d'office (création et /update) · commits 7231d9a, 2327d7d, 158c213 · create_projet.md, update.md
 2026-12-16 · /lancement_fable : création (consigne 0002) et points 1 à 7 du bilan Studio Jeux · commits 15700c7, 8ab83b5, 8102082, 5f114f8 · .claude/commands/lancement_fable.md
 - 2026-12-16 · bilan de la mission Fable (Studio Jeux) : 8 améliorations · points 1 à 7 appliqués, piège Godot noté dans studio_jeux · commits 15700c7, 8ab83b5, 8102082, 5f114f8
+2026-12-16 · /update v9.4 de SérénIATech_dev · commit local 83fc7aa · DEPLOYMENTS.md
+2026-12-16 · documentation et zone documentation dans SérénIATech_dev · check_docs passant, non commité là-bas · DEPLOYMENTS.md

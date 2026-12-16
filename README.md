@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v8.12. Agents lancés et suivis par `/delegue_agents`, maintenance continue des favoris OrguIA (`scripts/maintenance_continue.py`), veille RAM (`scripts/veille_ram.py`). Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Suivi des quotas Claude, Codex, OpenCode et Antigravity (`scripts/releve_quotas.py`), interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
+État actuel : v9.5. Agents lancés et suivis par `/delegue_agents`, maintenance continue des favoris OrguIA (`scripts/maintenance_continue.py`), veille RAM (`scripts/veille_ram.py`). Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Quotas gérés par Tableau de bord, interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -28,11 +28,12 @@ Résout le problème structurel du vibecoding : **le contexte est perdu à chaqu
 - `/cherche_fonction <description>` — recherche une fonctionnalité déjà codée dans d'anciens projets à partir d'une description ; les dossiers cibles sont toujours redemandés à chaque appel (kit uniquement)
 - `/delegation [projet]` — active la délégation à Codex, OpenCode et Ollama comme sous-agents (template `delegation`), avec routage par type de tâche et journal `_codex/journal_delegation.md` pour mesurer l'économie de tokens Claude ; OpenCode ignoré tant que son drapeau de blocage existe (kit uniquement)
 - `/nuit [directives|rapport|stop]` — nuit, rôle contrôleur : départ donné aux sessions préparées, conformité des actions contrôlée sans lire les données, quotas et rapport du matin ; modèle par rôle dans `templates/nuit/` (kit uniquement)
-- `/battement` — relève les quotas Claude, Codex et OpenCode et demande aux sessions de ralentir, de faire une pause ou de reprendre ; kit uniquement, jamais copiée dans les projets cibles
+- `/battement` — lit l'état des quotas écrit par Tableau de bord (qui les gère) et demande aux sessions de ralentir, de faire une pause ou de reprendre ; kit uniquement, jamais copiée dans les projets cibles
 - `/delegue_agents [lancer|suivi|clore]` — lance des agents (sessions, sous-agents, Codex, OpenCode, Ollama), les inscrit au registre et les relance jusqu'au bilan ; organigramme dans l'interface (kit uniquement)
 - `/stop [codex|veille|lever codex|lever veille]` — affiche, pose ou lève les verrous Codex et veille ; kit uniquement, jamais copiée dans les projets cibles
 - `/relais_telephone [stop]` — relais téléphone : démarre si besoin le pont `com_telephone` de Roberto, met VibeObs à l'écoute de son onglet et transmet mot pour mot aux sessions les réponses dictées par l'utilisateur (kit uniquement, lancement manuel)
 - `/lancement_fable [sujet]` — formule le prompt d'une mission Fable avec l'utilisateur (onze questions, essai réel des outils, réserve de quota), puis cadre la surveillance du quota, le compte rendu et l'auto-amélioration de la commande (kit uniquement)
+- `/poser_commande <commande> <projet>` — copie une commande du kit dans un projet, avec l'accord de sa session (kit uniquement)
 - `/audit_commandes [tout|recoupe]` — audit en lecture seule des commandes du kit par lots délégués à Codex, constats recoupés avant présentation (kit uniquement)
 - `/echange_sessions <session> <objet>` — échange cadré avec une autre session, puis analyse automatique et règles apprises (kit uniquement)
 - `/transfert_competence` — transfère une compétence de VibeObs vers un autre projet, sans coupure de service, un accord par phase (kit uniquement)
@@ -162,7 +163,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v9.4** (2026-12-16) : template `documentation` et `/close` qui tient la base sans zone dédiée ; commandes `/audit_commandes`, `/echange_sessions` et `/transfert_competence` ; corrections de l'audit des commandes. Avant (v9.3) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
+Kit **v9.5** (2026-12-16) : quotas gérés par Tableau de bord (`/lancement_fable`, `/battement`, `/nuit` lisent ses états ; les scripts du kit restent à repointer). Avant (v9.4) : template `documentation` et `/close` qui tient la base sans zone dédiée ; commandes `/audit_commandes`, `/echange_sessions` et `/transfert_competence` ; corrections de l'audit des commandes. Avant (v9.3) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 
