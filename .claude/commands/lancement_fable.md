@@ -1,0 +1,64 @@
+---
+description: Aide à formuler le prompt d'une tâche pour Fable, le valide avec l'utilisateur, puis cadre le lancement, le compte rendu et l'auto-amélioration
+argument-hint: "[sujet de la tâche]"
+---
+
+# /lancement_fable
+
+## Objectif
+
+Produire un prompt autonome, validé par l'utilisateur, qui amène Fable à respecter la demande et à livrer au plus près de l'attente. Cadrer aussi la surveillance, le compte rendu final et l'amélioration de cette commande.
+
+## Procédure
+
+### 1. Formuler le prompt
+
+Poser des questions courtes, une à la fois, en attendant chaque réponse. Argument fourni : l'utiliser comme point de départ de la première question. Ordre :
+
+1. Objectif.
+2. Livrable attendu.
+3. Critères de réussite.
+4. Périmètre de fichiers (ce qui peut être lu, ce qui peut être modifié).
+5. Interdits.
+6. Ce qui compte le plus.
+7. Outils, comptes et connexions dont la tâche dépend (moteur, navigateur connecté, autre agent, modèle nommé). Pour chacun : qui l'installe ou le connecte, et qui le vérifie.
+8. Délégation : Fable peut-il confier du travail à d'autres agents ou services, lesquels, avec quels plafonds de quota. Sans réponse : aucune délégation.
+9. Absence : si le prompt prévoit des questions en cours de route et que l'utilisateur n'est plus là pour y répondre, Fable s'arrête-t-il ou continue-t-il. Sans réponse : il s'arrête et attend.
+
+Puis rédiger un prompt autonome (compréhensible sans cette conversation) qui reprend ces neuf points, les clauses des points 2, 3 et 5 ci-dessous, et l'exigence de signaler tout écart plutôt que de le combler par une hypothèse. Le prompt contient aussi ces trois clauses :
+
+- avant tout autre travail, Fable teste chaque outil du point 7 par un essai réel et minimal, puis rend compte du résultat ; un outil qui échoue arrête la mission jusqu'à la décision de l'utilisateur ;
+- tout changement d'outil ou de technologie par rapport au prompt (moteur, modèle, source d'assets) demande l'accord de l'utilisateur avant d'être appliqué ;
+- si Fable continue en l'absence de l'utilisateur (point 9), chaque choix qu'il fait à sa place est consigné dans une liste « à valider », jamais présenté comme acquis.
+
+Les chemins cités dans le prompt sont absolus. Le présenter à l'utilisateur. Ne rien lancer avant son accord explicite sur le texte exact ; toute correction redemande un accord.
+
+### 2. Compte rendu de fin de travail (clause du prompt)
+
+Exiger de Fable, en fin de travail, un compte rendu : ce qui est fait, ce qui n'a pas pu être fait et pourquoi, les écarts avec la demande, et comment améliorer le processus. Pour chaque élément fait, le compte rendu dit s'il a été vérifié et par quel moyen (commande lancée, résultat observé), ou s'il ne l'a pas été. Un critère de réussite que Fable ne peut pas constater lui-même est annoncé comme non constaté, avec le contrôle manuel qui reste à faire.
+
+### 3. Auto-amélioration de cette commande (clause du prompt)
+
+Exiger de Fable, en fin de travail, qu'il analyse `.claude/commands/lancement_fable.md` et l'améliore. Conditions impératives :
+
+- archiver l'ancienne version dans `_archives/` avant tout écrasement ;
+- lister dans le compte rendu chacune des modifications faites ;
+- aucun changement ne doit élargir les droits de cette commande (outils, dossiers, actions) ni affaiblir une règle de sécurité ; en cas de doute, ne pas modifier et le signaler dans le compte rendu ;
+- aucune modification de `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, des réglages, hooks ou permissions.
+
+### 4. Surveillance des quotas
+
+Mécanisme de la mission « Fable sous quota » du 14/12, repris tel quel (calcul : fonction `quotaRythme` de `D:\ServOMorph\TableauDeBord\src\components\dashboard\quotas-rythme.js`, lecture seule) :
+
+- Jauge : consommation Fable de la semaine (%), lue par `python scripts/releve_quotas.py` (ligne `claude`, champ `fable` et sa remise à zéro).
+- Repère : `prévu = (7 - (remise - maintenant) / 1 jour) × 100 / 7`, part de la semaine écoulée.
+- Écart = repère - jauge, en points. La session qui a lancé Fable relève et calcule toutes les 3 minutes (cadence des mesures du 14/12), du lancement à la fin.
+- Avant le lancement : faire fixer par l'utilisateur la réserve, en points, qui correspond à un lot utile ; ne jamais la deviner. L'écrire dans le prompt validé.
+- Arrêt propre : dès que l'écart est inférieur ou égal à la réserve, demander à Fable de finir l'étape en cours sans en commencer une autre, puis de rendre le compte rendu (point 2).
+- Relevés transmis : à chaque relevé, la session envoie à Fable une ligne « relevé HH:MM, jauge X %, repère Y %, écart Z points ». Fable ne dispose d'aucune autre mesure fiable : s'il ne reçoit aucun relevé pendant la mission, il l'écrit dans le compte rendu.
+- Autres quotas : si le point 8 fixe un plafond pour un autre service, le prompt donne le plafond et la mesure à consulter avant chaque appel à ce service.
+- Affichage : la page Pilotage du tableau de bord lit `D:\Consignes\tableaudebord\pilotage\etat.json` (champs `fable` et `mesures` : `releve`, `fable`, `blanc`, `ecart`). Cette commande n'écrit ni dans le tableau de bord ni dans ce fichier.
+
+### 5. Arrêt
+
+Sur le message « stop ma poule » (utilisateur ou consigne) : arrêt immédiat de Fable et de cette procédure, aucune nouvelle action, aucun message de suite hormis la confirmation de l'arrêt.
