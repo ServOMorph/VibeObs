@@ -172,9 +172,9 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
    - Sinon : évaluer si la session a produit une information utile aux autres zones du projet
      (décision transversale, référence externe stable, donnée métier durable) — pas une info propre
      à cette seule zone.
-   - Si oui : proposer à l'utilisateur l'entrée à ajouter/mettre à jour dans `DOCUMENTATION/`
-     (fichier concerné + ligne d'`INDEX.md`) et attendre confirmation avant d'écrire — cette zone
-     n'a pas la main sur le dossier d'une autre zone.
+   - Si oui : préparer la proposition d'entrée à ajouter/mettre à jour dans `DOCUMENTATION/`
+     (fichier concerné + ligne d'`INDEX.md`) pour l'étape 9-ter ; attendre confirmation avant
+     d'écrire — cette zone n'a pas la main sur le dossier d'une autre zone.
    - Si oui : ajouter aussi une action de triage dans `DOCUMENTATION/_contexte/signals.md`, sans
      modifier les documents de connaissance. Utiliser le format `[P2|ouvert|source=<alias>]`, avec
      `fait quand:` (décision documentaire prise) et `réf:` (fichier ou décision source). Ne pas
@@ -190,7 +190,7 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
 9. Bumper la version dans `CHANGELOG.md` :
    - Lire la dernière entrée de `CHANGELOG.md` pour extraire la version actuelle (ex: `v2.2`).
    - Si `CHANGELOG.md` n'existe pas : le créer avec l'en-tête `# Changelog` et une première entrée
-     `## v0.1 — AAAA-MM-JJ` (pas de calcul de bump), puis passer à l'étape 10.
+     `## v0.1 — AAAA-MM-JJ` (pas de calcul de bump), puis passer à l'étape 9-ter.
    - Si la session n'a modifié ni créé aucun fichier hors `_contexte/`, `README.md`,
      `CHANGELOG.md`, `tests_manuels.md` et `roadmap*.md` (fichiers de suivi ; hors fichiers
      régénérés par les commandes de l'étape 12) : ne pas bumper la version et n'ajouter aucune
@@ -207,6 +207,31 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
      - [reprendre les livrables produits ou décisions actées de l'étape 3]
      ```
    - Ne pas modifier les entrées existantes.
+
+9-ter. **Améliorations proposées — avant le commit.** Rassembler les propositions issues des
+   étapes 4 et 7 : actions obsolètes, promotions et tri du backlog, références à préciser et
+   entrées documentaires. Ajouter celles prévues par les spécificités du projet, le cas échéant.
+   S'il y a des propositions, les présenter puis poser une seule question : « Travailler maintenant
+   sur les améliorations proposées ? » Attendre la réponse.
+   - Non : conserver les propositions et leur inscription dans les signals ou le backlog selon les
+     étapes précédentes ; les reprendre dans le bilan de l'étape 15.
+   - Oui : demander à l'utilisateur lesquelles traiter, une question à la fois, puis traiter chaque
+     choix successivement. Consigner chaque traitement et son résultat dans le journal de session.
+     Une commande ne peut être créée ou modifiée qu'après accord explicite pour cette commande ;
+     une entrée documentaire exige aussi la confirmation et les droits prévus à l'étape 7.
+   - Ne jamais traiter ici une amélioration touchant `CLAUDE.md`, `AGENTS.md` ou `GEMINI.md` :
+     elle reste proposée pour la procédure de validation applicable. Une amélioration refusée ou
+     échouée reste à signaler et n'interrompt pas la clôture. Si le travail paraît long, proposer
+     son report au backlog, dans le respect des règles de l'étape 4.
+   - Une seule boucle par `/close` : ne pas relancer cette étape. Toute amélioration découverte
+     pendant le traitement est inscrite au backlog selon l'étape 4, ou dans les signals si sa
+     référence manque ; elle n'est pas traitée dans cette boucle.
+   - Après les traitements, relire le journal, actualiser la synthèse et les signals, le backlog et
+     le contexte concernés selon les étapes 3 à 5 ; revoir aussi les étapes 6 à 9 si leur contenu
+     est affecté, notamment README et CHANGELOG. Adapter l'entrée de version déjà créée sans
+     ajouter un second bump ; si aucun bump n'avait été nécessaire, appliquer la règle de l'étape 9.
+     Reprendre ensuite la clôture à l'étape 10, y compris les contrôles et l'étape 12. Le bilan de
+     l'étape 15 distingue les propositions traitées de celles encore ouvertes.
 
 10. Avant de committer, si `scripts/check_kit.py` existe à la racine du projet, exécuter le
    contrôle d'intégrité mécanique (sinon passer directement à l'étape 12) :
@@ -306,9 +331,9 @@ documentation du kit avant le commit.
     - Le fichier sera uploadé vers `vibeobs_drive:BackUps/VibeObs/` avec horodatage.
     - Si le kit n'est pas fermé, ou si rclone échoue : afficher l'erreur telle quelle, ne pas bloquer la clôture.
 
-Étape 15bis (entre l'étape 15 et l'étape 16, une fois la clôture faite) : analyse des commandes à créer pour faciliter la prochaine session :
+Étape 15bis (analyse à effectuer à l'étape 9-ter avant le choix ; résultat à reprendre au bilan de l'étape 15) : analyse des commandes à créer pour faciliter la prochaine session :
     - À partir de la session close (synthèse de l'étape 3 et conversation), repérer ce qui a été répété ou refait à la main : suites de commandes, scripts temporaires, procédures réexpliquées, consignes redonnées.
     - Lister les fichiers de `.claude/commands/` pour écarter ce qu'une commande existante couvre déjà ; préférer alors proposer son complément.
     - Proposer au plus 3 commandes, une ligne chacune : nom, effet, répétition constatée dans la session. Aucune candidate : le dire en une ligne.
-    - Aucune création ni modification de commande sans accord explicite de l'utilisateur ; une commande acceptée est écrite après la clôture, son commit se fait sur demande.
+    - Aucune création ni modification de commande sans accord explicite de l'utilisateur ; une commande acceptée peut être écrite à l'étape 9-ter et incluse au commit de l'étape 13.
 <!-- SPECIFICITES PROJET : FIN -->
