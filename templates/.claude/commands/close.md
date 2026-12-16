@@ -167,19 +167,29 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
    sinon signalée dans le bilan de l'étape 15. Le fichier est commité avec `_contexte/` à l'étape 13.
 
 7. Base de connaissances (`DOCUMENTATION/`), si la zone fermée n'est pas `documentation` elle-même :
-   - Si `<racine du projet>/DOCUMENTATION/INDEX.md` n'existe pas (pas d'agent documentaire sur ce
+   - Si `<racine du projet>/DOCUMENTATION/INDEX.md` n'existe pas (pas de base de connaissances sur ce
      projet) : ignorer cette étape.
    - Sinon : évaluer si la session a produit une information utile aux autres zones du projet
      (décision transversale, référence externe stable, donnée métier durable) — pas une info propre
      à cette seule zone.
    - Si oui : préparer la proposition d'entrée à ajouter/mettre à jour dans `DOCUMENTATION/`
      (fichier concerné + ligne d'`INDEX.md`) pour l'étape 9-ter ; attendre confirmation avant
-     d'écrire — cette zone n'a pas la main sur le dossier d'une autre zone.
-   - Si oui : ajouter aussi une action de triage dans `DOCUMENTATION/_contexte/signals.md`, sans
-     modifier les documents de connaissance. Utiliser le format `[P2|ouvert|source=<alias>]`, avec
-     `fait quand:` (décision documentaire prise) et `réf:` (fichier ou décision source). Ne pas
-     créer de doublon si une action portant la même référence est déjà ouverte.
-   - Si `DOCUMENTATION/_contexte/signals.md` a été modifié : l'inclure au commit de l'étape 13.
+     d'écrire.
+   - Le projet a une zone `documentation` (ligne `documentation` dans `.claude/zones.md`) : cette zone
+     garde la main sur son dossier. Si les droits d'écriture de l'étape 3-bis le permettent (sinon :
+     élément conservé dans le `signals.md` de la zone fermée sous la mention
+     `[à transférer vers <alias>]`), ajouter une action de triage dans
+     `DOCUMENTATION/_contexte/signals.md`, sans modifier les documents de connaissance. Format
+     `[P2|ouvert|source=<alias>]`, avec `fait quand:` (décision documentaire prise) et `réf:`
+     (fichier ou décision source). Ne pas créer de doublon si une action portant la même référence
+     est déjà ouverte.
+   - Aucune zone `documentation` : `/close` tient la documentation, à l'étape 9-ter et après la
+     confirmation de l'utilisateur. Écrire ou mettre à jour un seul document de `DOCUMENTATION/` et sa
+     ligne d'`INDEX.md` (frontmatter `type`, `description`, `tags`, `maj` ; 200 lignes au plus ; sources
+     citées ; jamais de donnée sensible) ; aucune action de triage. Toute autre information durable de la
+     session va au backlog (étape 4). Lancer ensuite `python scripts/check_docs.py` s'il existe : un écart
+     bloque l'ajout tant que l'utilisateur ne l'a pas corrigé ou écarté.
+   - Si un fichier de `DOCUMENTATION/` a été modifié : l'inclure au commit de l'étape 13.
    - Si non : ne rien faire, ne pas le mentionner dans le bilan.
 
 8. Mettre à jour `README.md` à la racine du projet :
