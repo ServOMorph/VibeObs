@@ -49,6 +49,10 @@ session. Trois modes :
    phase en cours, phase ultérieure, ou nouvelle phase. Ranger = annoncer l'emplacement dans la
    réponse ; la roadmap n'est modifiée en session que pour ajouter une demande validée, ses statuts
    restent à la charge de `/close`.
+   Si `roadmap_dynamique.md` existe à la racine de la zone, elle remplace ce planning : inscrire la
+   demande dans sa « Boîte d'entrée » (datée, avec son origine), l'annoncer en une ligne, puis la trier
+   entre deux tâches ; ses statuts sont tenus en séance par la session (règle « Roadmap dynamique » de
+   `.claude/CLAUDE.md`).
 2. Placement évident : l'annoncer en une ligne et poursuivre.
 3. Placement incertain, ou demande qui change l'ordre des phases : demander, au format ci-dessus.
 4. Aucun planning actif : proposer d'en créer un avant de ranger la demande.

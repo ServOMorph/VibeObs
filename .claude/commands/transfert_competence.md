@@ -30,4 +30,4 @@ Depuis le kit uniquement. Une compétence = tout ce qui la produit, la diffuse o
 5. `etat` : afficher la phase atteinte, les consommateurs encore non repointés et ce qui bloque, depuis le dossier de suivi.
 
 ## Clôture
-Le dossier de suivi reçoit : date de fin, version du kit, commit de retrait, conditions de retour arrière. Une ligne dans `_contexte/signals.md` (action close) et dans `_contexte/journal_session.md` à chaque phase.
+Le dossier de suivi reçoit : date de fin, version du kit, commit de retrait, conditions de retour arrière. Une ligne dans `_contexte/journal_session.md` à chaque phase ; `/close` intègre ensuite le transfert dans `_contexte/signals.md` (seul écrivain de ce fichier).

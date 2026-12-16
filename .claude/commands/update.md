@@ -86,7 +86,7 @@ Vérifier que `<cible>/.claude/commands/start.md` et `<cible>/.claude/commands/c
      - Si absent : copier depuis le kit.
      - Si présent : merger — identifier les sections du kit absentes du fichier existant et les ajouter en fin de fichier. Ne jamais supprimer ni modifier les sections existantes.
   7. Ne jamais toucher à `<cible>/_contexte/` ni à aucun fichier de contexte existant.
-  8. Passer directement à l'étape 7 (DEPLOYMENTS.md) puis 8 (commit) et 9 (confirmer).
+  8. Passer directement à l'étape 8 (DEPLOYMENTS.md) puis 9 (commit) et 11 (confirmer).
   **Ne pas exécuter les étapes 3 à 6.**
 
 ### 3. Commit de sauvegarde

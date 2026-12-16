@@ -85,7 +85,7 @@ Pour chaque paire :
 - Pour `start.md` et `close.md`, comparer uniquement le contenu situé hors des marqueurs
   `SPECIFICITES PROJET`. Le contenu de ce bloc est propre à chaque instance et peut donc différer
   légitimement ; ne jamais le recopier dans le miroir.
-- Si les deux fichiers existent et diffèrent : celui modifié dans le diff de l'étape 1 est la source ;
+- Si les deux fichiers existent et diffèrent : celui modifié dans le diff de l'étape 2 est la source ;
   répercuter son contenu intégral sur l'autre.
 - Si les deux ont changé de façon divergente (rare) : signaler le conflit à l'utilisateur et demander
   lequel fait autorité plutôt que de trancher seul.
@@ -100,14 +100,14 @@ Pour chaque paire :
 
 ### 6. Vérifier `CHANGELOG.md`
 
-- Comparer la dernière entrée à la nature du changement détecté à l'étape 1.
+- Comparer la dernière entrée à la nature du changement détecté à l'étape 2.
 - Si le changement n'est pas encore documenté (aucune entrée ne le mentionne) : ajouter une nouvelle
   entrée en tête, au format existant :
   ```
   ## vX.Y — AAAA-MM-JJ
 
   ### [Ajouté / Modifié / Corrigé]
-  - [description du changement identifié à l'étape 1]
+  - [description du changement identifié à l'étape 2]
   ```
   - **major** si : structure de `_contexte/` modifiée, placeholder renommé/supprimé, commande supprimée
   - **minor** dans tous les autres cas
@@ -126,5 +126,5 @@ Lister, en une ligne par fichier, ce qui a été modifié à cette étape :
 Doc synchronisée :
 - <fichier> : <ce qui a changé>
 ```
-Si un conflit ou une asymétrie a été signalé sans être corrigé (étape 2), le rappeler explicitement ici.
+Si un conflit ou une asymétrie a été signalé sans être corrigé (étape 4), le rappeler explicitement ici.
 Ne pas committer — laisser l'utilisateur relire et committer via `/close` ou manuellement.

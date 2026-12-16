@@ -171,7 +171,7 @@ elle s'exécute toujours depuis le kit, projet cible en premier argument.
    - `_contexte/contexte.md` présent : ne pas réécrire. Si section stack
      vide/générique, proposer d'y insérer le bloc produit en [COLLECTE] et
      attendre l'accord.
-   - `_contexte/signals.md` présent : ne jamais le toucher.
+   - `_contexte/signals.md` présent : ne jamais le toucher, sauf pour y ajouter les actions migrées acceptées en [COLLECTE] (migration ci-dessus), sans modifier les lignes existantes.
    - `zones.md` : jamais modifié, sauf renommage du dossier (casse) — dans ce
      cas, mettre à jour uniquement le chemin de la ligne existante, l'alias
      ne change pas.
