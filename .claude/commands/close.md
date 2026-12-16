@@ -230,7 +230,8 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
      le contexte concernés selon les étapes 3 à 5 ; revoir aussi les étapes 6 à 9 si leur contenu
      est affecté, notamment README et CHANGELOG. Adapter l'entrée de version déjà créée sans
      ajouter un second bump ; si aucun bump n'avait été nécessaire, appliquer la règle de l'étape 9.
-     Reprendre ensuite la clôture à l'étape 10, y compris les contrôles et l'étape 12. Le bilan de
+     Reprendre ensuite la clôture à l'étape 9bis (kit : `/doc_sync` voit ainsi les modifications des
+     améliorations), puis à l'étape 10, y compris les contrôles et l'étape 12. Le bilan de
      l'étape 15 distingue les propositions traitées de celles encore ouvertes.
 
 10. Avant de committer, si `scripts/check_kit.py` existe à la racine du projet, exécuter le
@@ -317,7 +318,7 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
      référencer explicitement par son numéro (ex: "Étape 6 : ..."), plutôt que compter sur la
      position physique de cette zone (toujours en fin de fichier). -->
 
-Étape 9bis (entre l'étape 9 et l'étape 10) : lancer la commande `/doc_sync` pour synchroniser la
+Étape 9bis (entre l'étape 9-ter et l'étape 10) : lancer la commande `/doc_sync` pour synchroniser la
 documentation du kit avant le commit.
 
 Étape 14bis (entre l'étape 14 et l'étape 15, kit uniquement) : Sauvegarde du fichier `DEPLOYMENTS.md` vers Google Drive :
