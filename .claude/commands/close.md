@@ -2,7 +2,7 @@
 description: Clôture la session d'une zone — synthèse, mise à jour du contexte, commit
 argument-hint: <zone>
 model: sonnet
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git remote:*), Bash(git check-ignore:*), Bash(git ls-files:*), Bash(git rev-parse:*), Bash(git show:*), PowerShell(python *backup_file.py*)
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git add:*), Bash(git commit:*), Bash(git remote:*), Bash(git check-ignore:*), Bash(git ls-files:*), Bash(git rev-parse:*), Bash(git show:*), PowerShell(python *backup_file.py*)
 ---
 
 # /close <zone>
@@ -300,7 +300,9 @@ Lire `.claude/zones.md` pour obtenir la table des alias → dossiers réels.
     git remote
     ```
     Sortie vide (aucun remote) : passer l'étape sans exécuter `git push` et sans la mentionner
-    dans le bilan. Au moins un remote : exécuter `git push`. Si le push échoue (pas de remote
+    dans le bilan. Au moins un remote : demander à l'utilisateur « pousser les commits ? » en
+    nommant le remote et la branche, et n'exécuter `git push` que sur un oui écrit de sa part dans
+    cette session. Sinon, noter « push non fait » dans le bilan. Si le push échoue (pas de remote
     tracking, conflit, réseau, etc.) : afficher l'erreur telle quelle dans le bilan de l'étape 15,
     ne pas tenter de résolution automatique (pas de force push, pas de pull/rebase automatique).
 
