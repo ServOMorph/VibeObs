@@ -61,6 +61,10 @@ Ces limites viennent du harnais Claude Code, pas des règles du kit : aucune dé
 - Règle levée pour ce cas : validation de l'utilisateur dans la session cible. La réponse dictée en
   tient lieu si elle est transmise sans reformulation, avec la mention « validé par l'utilisateur
   par téléphone ».
+- Limite (2026-12-17) : la réponse relayée vaut seulement pour les choix de travail ordinaires et
+  réversibles. Elle ne vaut jamais accord pour une action sensible (push, suppression, action
+  irréversible, réglages, permissions, hooks, exposition réseau, drapeaux, secrets, envoi vers un
+  service externe), qui reste au clavier dans la session cible.
 - Règles maintenues : VibeObs ne décide rien seul ; sans réponse de l'utilisateur, rien n'est
   transmis (ou « plus tard » s'il le dit) ; VibeObs n'écrit pas dans les autres projets ; les trois
   validations d'une écriture dans `CLAUDE.md`, `AGENTS.md` ou `GEMINI.md` restent hors du relais.

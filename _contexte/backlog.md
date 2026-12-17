@@ -69,3 +69,12 @@
 - [amélioration] Protocole RAM ComfyUI (12/12) : message envoyé à VertIA_v3 (arrêt, note de la génération, relance à la demande de VibeObs sous 10 % de RAM libre) et tâche de recherche « éviter la saturation RAM par ComfyUI » à inscrire dans sa roadmap ; validation par l'utilisateur dans sa session. VibeObs n'arrête jamais ComfyUI lui-même.
   - fait quand: VertIA_v3 confirme les deux points, et un premier arrêt-relance a eu lieu ou la tâche de recherche est close.
   - réf: `scripts/veille_ram.py` ; `scripts/optimiser_ram.py` ; `_contexte/on_start.md` étape 9.
+- [piste] Permissions élargies d'OpenCode, d'origine inconnue, mises de côté le 17/12 (`git stash`) : supprimer la remise ou reprendre une partie.
+  - fait quand: la remise est supprimée ou appliquée sur décision de l'utilisateur.
+  - réf: `opencode.json`.
+- [amélioration] Centre d'alertes : première collecte sur les données réelles, puis choix de la routine qui l'appelle ; repointer la source quotas sur les états de Tableau de bord.
+  - fait quand: une collecte réelle est relue et l'activation est décidée.
+  - réf: `scripts/centre_alertes.py` ; `MAINTENANCE/centre_alertes.md`.
+- [amélioration] Guide du mode téléphone en retard sur `/telephone` (relais limité aux choix ordinaires).
+  - fait quand: le guide est relu et aligné, `check_docs.py` sans avertissement pour lui.
+  - réf: `DOCUMENTATION/20_guides/mode_telephone.md`.

@@ -576,3 +576,6 @@ Créé en lot à la demande de l'utilisateur, relayée par la session du projet.
 
 ## 2026-12-17 — agent documentation (studio_jeux)
 Créé en lot à la demande de l'utilisateur, relayée par la session du projet. Friction : le template suppose des livrables dans le dossier de l'agent et aucun champ de modèle (ajouté au rôle ; invariant adapté pour codeur).
+
+## 2026-12-17 — agent recherche (studio_jeux)
+Demande relayée par la session du projet puis approuvée par l'utilisateur dans VibeObs ; rôle fourni complet, aucune clarification. Invariants de contrôle (rien d'installé, rien envoyé) ajoutés à la main dans la charte.

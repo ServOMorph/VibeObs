@@ -27,3 +27,4 @@ Une ligne par tâche finie : `AAAA-MM-JJ · tâche · critère atteint · réf`.
 - 2026-12-16 · bilan de la mission Fable (Studio Jeux) : 8 améliorations · points 1 à 7 appliqués, piège Godot noté dans studio_jeux · commits 15700c7, 8ab83b5, 8102082, 5f114f8
 2026-12-16 · /update v9.4 de SérénIATech_dev · commit local 83fc7aa · DEPLOYMENTS.md
 2026-12-16 · documentation et zone documentation dans SérénIATech_dev · check_docs passant, non commité là-bas · DEPLOYMENTS.md
+2026-12-17 · zone-agent recherche dans studio_jeux · charte et zone créées, non commitées là-bas · studio_jeux/RECHERCHE/agent_role.md

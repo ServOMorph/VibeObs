@@ -27,7 +27,7 @@
 - Diffuser par `/update` aux projets déployés (dont `run_codex.ps1` modifié les 05 et 06/12, et vérifier la ligne 48 du README de `templates/delegation` sur `-m`) : le template `init_projet` modifié (question 9 limitée à `/create_agent`, étape 6 réécrite ; `/create_team` n'était pas déployée, seul `init_projet` l'est) et la section `## IA locale et GPU` ajoutée le 2026-11-23, après les trois validations, aux `CLAUDE.md` du kit et du template. Réserves de la règle : le portail refuse les sessions non déclarées dans `vram_lock.py`, seuil de 20 appels non mesuré, chemins propres à cette machine, fonctionnement de `vertia_gen.py` non relu.
   - fait quand: les projets de `DEPLOYMENTS.md` reçoivent `init_projet` et la section `IA locale et GPU` à jour par `/update` (sessions ouvertes proposées une par une), ou le report à la prochaine diffusion est décidé par l'utilisateur. 2026-11-24 : `/update` v8.1 diffusé à 23 projets sans session (actions classées « Plus tard ») ; VertIA_v3 refuse provisoirement (à reproposer après son `/close`), Creation llm sans réponse ; restent les projets à session ouverte et Nettoyage_PC (sans git). 2026-11-25 : les fichiers diffusés n'ont pas changé entre v8.1 et v8.3 hors en-tête de version du protocole. 2026-11-30 : v8.5 ajoute à `telephone.md` la règle « commande à taper en bloc de code », non diffusée.
   - réf: `templates/.claude/commands/init_projet.md` ; `templates/.claude/CLAUDE.md` ; `DEPLOYMENTS.md` ; `CHANGELOG.md` v8.0 et v8.1 ; `D:\ServOMorph\VertIA_v3\_docs\benchmark_texte_methodes.md`.
-- Pause quota Claude (ordre de l'utilisateur du 13/12 18:00, redonné le 14/12 20:15) : toutes les sessions Claude, leurs sous-agents, boucles et réveils en pause ; Codex et OpenCode délégués continuent sans surveillance Claude. 14/12 : confirmée par Tableau de bord, Atlas et VertIA_v3 (369M arrêté au pas 102180/113000 par le redémarrage, non relancé) ; Roberto sans réponse ; Notes refuse les messages (consigne à taper par l'utilisateur). Seules les veilles ont été relancées sur ordre écrit le 14/12. Consigne 0001 (canal fichiers) : la gestion des quotas n'est plus à la charge de VibeObs. 15/12 : l'utilisateur a répondu « rester en pause » à la question de la reprise ; mission Fable studio_jeux lancée par l'utilisateur le 16/12.
+- Pause quota Claude (ordre de l'utilisateur du 13/12 18:00, redonné le 14/12 20:15) : toutes les sessions Claude, leurs sous-agents, boucles et réveils en pause ; Codex et OpenCode délégués continuent sans surveillance Claude. 14/12 : confirmée par Tableau de bord, Atlas et VertIA_v3 (369M arrêté au pas 102180/113000 par le redémarrage, non relancé) ; Roberto sans réponse ; Notes refuse les messages (consigne à taper par l'utilisateur). Seules les veilles ont été relancées sur ordre écrit le 14/12. Consigne 0001 (canal fichiers) : la gestion des quotas n'est plus à la charge de VibeObs. 15/12 : l'utilisateur a répondu « rester en pause » à la question de la reprise ; mission Fable studio_jeux lancée par l'utilisateur le 16/12. 17/12 : à la question de l'ordre de reprise, réponse « no j'ai fait tout manuellement », comprise comme une relance faite à la main (interprétation non confirmée).
   - fait quand: l'utilisateur donne l'ordre écrit de reprise ; alors : annoncer la reprise aux sessions, mettre Codex à jour (npm 0.154.0 vers 0.177.4, approuvé le 13/12), essayer `gpt-6.1-terra` (sinon faire choisir un modèle à l'utilisateur) et répondre à Jeux_Claude.
   - réf: `_contexte/journal_session.md` (vidé, reporté ici) ; `~/.codex/politique_delegation.json`.
 - Restauration des fenêtres après redémarrage : premier redémarrage réel le 14/12 vers 19:09, restauration lancée par le raccourci de démarrage (pythonw `environnement_fenetres.py demarrage`) ; résultat à confirmer par l'utilisateur.
@@ -58,14 +58,10 @@
 - [P2] Trancher les 4 correctifs proposés par la revue Antigravity (`scripts/boucle_delegation.py`, `scripts/optimiser_ram.py`, `run_ui.py`, `ui/index.html`) : appliquer ou mettre au backlog.
   - fait quand: décision de l'utilisateur, appliquée ou tracée.
   - réf: `_contexte/revues_agy/`.
-- [P2] Modifications non commitées d'origine inconnue : `close.md` et `telephone.md` (kit et template : accord écrit avant push, mode roberto durci, déjà diffusées dans SérénIATech_dev), `opencode.json` (permissions élargies), `centre_alertes` (3 fichiers).
-  Le 17/12 : guidage commencé, lot 1 (`close.md`, `telephone.md`, recommandation : garder) sans réponse ; s'il est gardé, aligner le cas 3 de `prises_de_controle.md`. `opencode.json` : permissions larges à examiner (commit, `gh repo`, tout `D:\ServOMorph`, Atlas compris).
-  - fait quand: chaque lot est commité ou écarté par l'utilisateur.
-  - réf: `git status` ; `.claude/commands/close.md` ; `.claude/commands/telephone.md` ; `opencode.json` ; `scripts/centre_alertes.py`.
-- [P2] `/maquette_codex` (demande de la session DESIGN Studio Jeux, dite à la demande de l'utilisateur, à confirmer) : éprouver, intégrer au kit, essayer sur le design de Tableau de bord.
-  - fait quand: l'utilisateur confirme ou écarte la demande.
-  - réf: `roadmap_dynamique.md` § Boîte d'entrée ; `C:\Users\raph6\.claude\commands\maquette_codex.md`.
-Backlog : 23 entrées (amélioration 10, piste 7, finding 4, telephone 1, dette 1) — `_contexte/backlog.md`
+- [P2] Demandes de la session DESIGN Studio Jeux (dites à la demande de l'utilisateur, à confirmer) : `/maquette_codex` (éprouver, intégrer au kit, essayer sur Tableau de bord), `/auto_amelioration` (éprouver, templater), `/creer_et_templater` (analyser, tester, templater). Aucune pré-approbation de ces demandes (décision du 17/12).
+  - fait quand: l'utilisateur confirme ou écarte chaque demande.
+  - réf: `roadmap_dynamique.md` § Boîte d'entrée ; `C:\Users\raph6\.claude\commands\`.
+Backlog : 26 entrées (amélioration 12, piste 8, finding 4, telephone 1, dette 1) — `_contexte/backlog.md`
 
 ### Backlog P2
 Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validations secondaires, décisions de conception, maintenance et contexte historique.
@@ -80,8 +76,8 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
-- studio_jeux (17/12) : agents codeur, testeur, documentation créés, non commités ; modèle à choisir à l'ouverture de chaque session.
-- Écarts `check_kit.py` acceptés au second `/close` du 16/12 : divergence `close.md` kit/template (étape 9bis propre au kit, plus des modifications d'origine inconnue) ; 7 « fichiers introuvables » (exemples ou fichiers hors dépôt).
+- studio_jeux (17/12) : agents codeur, testeur, documentation et recherche créés, non commités ; modèle à choisir à l'ouverture de chaque session.
+- Écarts `check_kit.py` acceptés au second `/close` du 16/12 : divergence `close.md` kit/template (étape 9bis propre au kit) ; 7 « fichiers introuvables » (exemples ou fichiers hors dépôt).
 - Quotas : lus chez Tableau de bord (`~/.codex/etat_rythme.json`) ; à 16:12 le 16/12 (daté) sa veille était active, claude NORMAL, codex ACCELERER. Veille `releve_quotas` du kit arrêtée.
 - Veille RAM (`veille_ram.py --sortir --optimiser --periode-optim 1800`) arrêtée le 16/12 à 21:38 (code 2 après une alerte : 9 483 Mo disponibles sur 49 077, `python.exe` x24 à 19 242 Mo), non relancée. Restent actifs sans session : veille des fenêtres (pythonw, raccourci de démarrage), `D:\DcNo\quotas\releve.py --veille`, `export_tableau.py --veille`, `sentinelle.py --veille`, OrguIA, passerelle. Interface 5101 arrêtée depuis le redémarrage du 14/12.
 - Nettoyage du démarrage du PC fait le 13/12 (sauvegarde `D:\Sauvegardes\demarrage_20261213`) ; tâche SoftLanding du compte -1003 restée active (accès refusé).
@@ -94,18 +90,21 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 # Session du 2026-12-17
 
 ## Décisions prises
-- Agents CODEUR, TESTEUR et DOCUMENTATION de studio_jeux créés en zones à session permanente (autorisation de l'utilisateur).
+- Lot 1 gardé : `/close` demande un accord avant push ; en mode roberto, une réponse relayée ne vaut pas accord pour une action sensible.
+- `opencode.json` élargi mis de côté (`git stash`) ; centre d'alertes commité sans activation.
+- Pas de pré-approbation des demandes issues de `/creer_et_templater`.
 
 ## Livrables produits ou modifiés
-- studio_jeux : trois `agent_role.md` et `_contexte/`, trois lignes dans `.claude/zones.md` ; non commités.
-- `base_connaissances/ameliorations_create_agent.md` : trois retex ; `AGENTS_REGISTRY.md` (ignoré par Git) : trois lignes.
+- Commits `ddf26a0` (close, telephone) et `199322d` (centre d'alertes) ; cas 3 de `prises_de_controle.md` aligné.
+- studio_jeux : zone-agent `RECHERCHE` créée, non commitée ; `AGENTS_REGISTRY.md` et retex.
+- Boîte d'entrée : trois demandes DESIGN Studio Jeux à valider.
 
 ## Hypothèses validées / invalidées
-- INVALIDE : un accord relayé par une autre session suffit -> l'auto mode a bloqué l'écriture ; accord redonné dans la session VibeObs.
-- EN ATTENTE : lots non commités (close/telephone, opencode.json, centre d'alertes) ; reprise des sessions Claude ; `/maquette_codex`.
+- VALIDE : les 5 tests du centre d'alertes passent ; jamais lancé sur les données réelles.
+- EN ATTENTE : demandes DESIGN Studio Jeux ; reprise des sessions Claude (non confirmée).
 
 ## Prochaine étape exacte
-Trancher le lot 1 (`close.md`, `telephone.md` : garder ou annuler), puis `opencode.json` et le centre d'alertes ; ensuite le transfert des quotas.
+Transfert des quotas : repointer les lecteurs des anciens relevés ; puis trancher les demandes DESIGN Studio Jeux.
 
 ## Question bloquante pour la session suivante
-L'ordre écrit de reprise des sessions Claude est-il donné ?
+La relance manuelle des sessions Claude vaut-elle levée de la pause quota ?

@@ -3,6 +3,15 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.7 — 2026-12-17
+
+### Ajouté
+- Centre d'alertes (`scripts/centre_alertes.py`, `MAINTENANCE/centre_alertes.md`) : registre unique des incidents, non activé.
+
+### Modifié
+- `/close` (kit et template) : accord écrit avant `git push`.
+- `/telephone` (kit et template) : en mode roberto, une réponse relayée ne vaut jamais accord pour une action sensible ; cas 3 de `prises_de_controle.md` aligné.
+
 ## v9.6 — 2026-12-17
 
 ### Modifié

@@ -2392,3 +2392,24 @@ Reconnaître ou écarter les modifications d'origine inconnue, puis poursuivre l
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?
+
+---
+
+# Session du 2026-12-17
+
+## Décisions prises
+- Agents CODEUR, TESTEUR et DOCUMENTATION de studio_jeux créés en zones à session permanente (autorisation de l'utilisateur).
+
+## Livrables produits ou modifiés
+- studio_jeux : trois `agent_role.md` et `_contexte/`, trois lignes dans `.claude/zones.md` ; non commités.
+- `base_connaissances/ameliorations_create_agent.md` : trois retex ; `AGENTS_REGISTRY.md` (ignoré par Git) : trois lignes.
+
+## Hypothèses validées / invalidées
+- INVALIDE : un accord relayé par une autre session suffit -> l'auto mode a bloqué l'écriture ; accord redonné dans la session VibeObs.
+- EN ATTENTE : lots non commités (close/telephone, opencode.json, centre d'alertes) ; reprise des sessions Claude ; `/maquette_codex`.
+
+## Prochaine étape exacte
+Trancher le lot 1 (`close.md`, `telephone.md` : garder ou annuler), puis `opencode.json` et le centre d'alertes ; ensuite le transfert des quotas.
+
+## Question bloquante pour la session suivante
+L'ordre écrit de reprise des sessions Claude est-il donné ?

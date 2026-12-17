@@ -17,16 +17,15 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-12-17 : kit v9.6 ; studio_jeux a trois agents de plus (codeur, testeur, documentation) ; quotas gérés par Tableau de bord (textes alignés, code du kit à repointer).
-- SérénIATech_dev en v9.4 avec base `DOCUMENTATION/` et zone dédiée ; studio_jeux en v9.3 avec base et `/lancement_fable`.
-- En attente : mise à jour urgente de la documentation ; fin du transfert des quotas.
-- Pause quota Claude maintenue (reprise sur ordre écrit) ; boîte de consignes `D:\Consignes\vibeobs`.
-- Modifications d'origine inconnue hors commit (`close.md`, `telephone.md`, `opencode.json`, `centre_alertes`).
+- 2026-12-17 : kit v9.7 (accord avant push au `/close`, relais téléphone limité, centre d'alertes non activé).
+- studio_jeux : agents codeur, testeur, documentation et recherche (non commités).
+- Quotas gérés par Tableau de bord ; code du kit à repointer.
+- En attente : mise à jour urgente de la documentation ; demandes DESIGN Studio Jeux à valider.
+- Pause quota Claude : reprise non confirmée par écrit ; boîte de consignes `D:\Consignes\vibeobs`.
 
 ## Décisions structurantes
 _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisions.md`._
 
-- 2026-12-11 : Jeux_Claude (test de l'abonnement) : session dédiée, OpenCode en parallèle, Codex sérialisé par le verrou global, pause à 60 % du 5 h, livraison avant samedi 12/12 17h.
 - 2026-12-11 : maintenance multi-projets : tourne session ouverte, par clone hors projet et lots transmis à la session propriétaire ; pilote Orga ; amendement de la règle « sessions ouvertes » à valider par l'utilisateur ; favoris classés par OrguIA.
 - 2026-12-11 (nuit) : jusqu'au 12/12 17h, semaine Claude non freinée, VibeObs gère seul les sessions (ralentir à 80 %, pause à 90 % du 5 h) ; rétablissement planifié à 17:05.
 - 2026-12-12 : agents lancés et suivis par `/delegue_agents` ; maintenance continue par scripts puis `claude -p` en lecture seule, un tour par jour des favoris OrguIA, `/close` et fermeture de la session du projet avant, pause à 70 % ; veille RAM à 20 %.
@@ -36,3 +35,4 @@ _Décisions antérieures au 2026-10-10 archivées dans `_contexte/archive_decisi
 - 2026-12-15 / 16 : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office par `/create_projet` et `/update` (sans installation immédiate dans les projets existants) ; `/lancement_fable` : réserve de quota fixée par l'utilisateur, clôture de Fable comprise dans la réserve ; Anim3D et studio_jeux jamais poussés sans ordre.
 - 2026-12-16 : base `DOCUMENTATION/` tenue par `/close` sans zone dédiée (un document par clôture, après confirmation, `check_docs.py`) ; veille des quotas à transférer à Tableau de bord, un accord par phase.
 - 2026-12-16 : Tableau de bord gère les quotas ; le kit lit `etat_rythme.json` et ne lance plus de veille.
+- 2026-12-17 : push au `/close` seulement sur oui écrit ; une réponse relayée par téléphone ne vaut jamais accord pour une action sensible ; aucune pré-approbation de demandes d'une autre session.
