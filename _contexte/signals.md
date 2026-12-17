@@ -1,4 +1,4 @@
-# Signals — VibeObs (MAJ 2026-12-16)
+# Signals — VibeObs (MAJ 2026-12-17)
 
 ## Actions ouvertes — pilotage
 
@@ -78,7 +78,7 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 ## Contexte chaud
 - Écarts `check_kit.py` acceptés au second `/close` du 16/12 : divergence `close.md` kit/template (étape 9bis propre au kit, plus des modifications d'origine inconnue) ; 7 « fichiers introuvables » (exemples ou fichiers hors dépôt).
 - Quotas : lus chez Tableau de bord (`~/.codex/etat_rythme.json`) ; à 16:12 le 16/12 (daté) sa veille était active, claude NORMAL, codex ACCELERER. Veille `releve_quotas` du kit arrêtée.
-- La veille RAM (`veille_ram.py --sortir --optimiser --periode-optim 1800`) est une tâche de la session : elle s'arrête à la fermeture de la fenêtre. Restent actifs sans session : veille des fenêtres (pythonw, raccourci de démarrage), `D:\DcNo\quotas\releve.py --veille`, `export_tableau.py --veille`, `sentinelle.py --veille`, OrguIA, passerelle. Interface 5101 arrêtée depuis le redémarrage du 14/12.
+- Veille RAM (`veille_ram.py --sortir --optimiser --periode-optim 1800`) arrêtée le 16/12 à 21:38 (code 2 après une alerte : 9 483 Mo disponibles sur 49 077, `python.exe` x24 à 19 242 Mo), non relancée. Restent actifs sans session : veille des fenêtres (pythonw, raccourci de démarrage), `D:\DcNo\quotas\releve.py --veille`, `export_tableau.py --veille`, `sentinelle.py --veille`, OrguIA, passerelle. Interface 5101 arrêtée depuis le redémarrage du 14/12.
 - Nettoyage du démarrage du PC fait le 13/12 (sauvegarde `D:\Sauvegardes\demarrage_20261213`) ; tâche SoftLanding du compte -1003 restée active (accès refusé).
 - `.claude/commands/test_alignement.md` est exclu de Git par `.git/info/exclude` : sa correction du 16/12 reste locale. `DEPLOYMENTS.md` est ignoré par Git.
 - `D:/essai_agy/` : livrables d'Antigravity non repris (revues, tests) ; son changement de `garde_vram.py` retire une exception, à ne pas reprendre sans décision.
@@ -86,23 +86,15 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 
 ## Dernière session
 
-# Session du 2026-12-16
+# Session du 2026-12-17
 
 ## Décisions prises
-- Quotas gérés par Tableau de bord : le kit ne relève plus et ne lance plus de veille (mémoire projet).
-- `/update` v9.4 puis documentation avec zone `documentation` dans SérénIATech_dev ; aucun push.
+- Aucune.
 
 ## Livrables produits ou modifiés
-- `lancement_fable.md`, `battement.md`, `nuit.md`, `on_start.md`, README, `llms.txt` : quotas lus chez Tableau de bord.
-- `/lancement_fable` : démarrage du suivi lancé par l'utilisateur, jeton jamais lu par une session.
-- `/poser_commande` créée ; `/insert_template` propose la zone documentation ; 8 actions passées au backlog, 2 retirées.
-- studio_jeux : `/lancement_fable` posée (non commitée).
-- SérénIATech_dev : commit local `83fc7aa` ; `DOCUMENTATION/`, `check_docs.py`, zone ajoutée (non commités).
+- Commit `0be86cb` poussé sur `origin/main` ; `DEPLOYMENTS.md` sauvegardé sur `vibeobs_drive` (16/12).
 
 ## Hypothèses validées / invalidées
-- VALIDE : veille de Tableau de bord active à 16:12 ; `check_docs.py` passant chez SérénIATech_dev.
-- INVALIDE : relevé des quotas par la session de lancement -> Tableau de bord.
-- INVALIDE : une session peut démarrer la mission Fable -> 401 puis blocage du mode automatique.
 - EN ATTENTE : mission Fable studio_jeux à démarrer par l'utilisateur ; code du kit lisant encore les anciens relevés ; premier `/close` sans zone chez Studio Jeux.
 
 ## Prochaine étape exacte

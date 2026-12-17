@@ -2346,3 +2346,30 @@ Lire la réponse de Tableau de bord à la consigne 0006 et constater le premier 
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?
+
+---
+
+# Session du 2026-12-16
+
+## Décisions prises
+- Quotas gérés par Tableau de bord : le kit ne relève plus et ne lance plus de veille (mémoire projet).
+- `/update` v9.4 puis documentation avec zone `documentation` dans SérénIATech_dev ; aucun push.
+
+## Livrables produits ou modifiés
+- `lancement_fable.md`, `battement.md`, `nuit.md`, `on_start.md`, README, `llms.txt` : quotas lus chez Tableau de bord.
+- `/lancement_fable` : démarrage du suivi lancé par l'utilisateur, jeton jamais lu par une session.
+- `/poser_commande` créée ; `/insert_template` propose la zone documentation ; 8 actions passées au backlog, 2 retirées.
+- studio_jeux : `/lancement_fable` posée (non commitée).
+- SérénIATech_dev : commit local `83fc7aa` ; `DOCUMENTATION/`, `check_docs.py`, zone ajoutée (non commités).
+
+## Hypothèses validées / invalidées
+- VALIDE : veille de Tableau de bord active à 16:12 ; `check_docs.py` passant chez SérénIATech_dev.
+- INVALIDE : relevé des quotas par la session de lancement -> Tableau de bord.
+- INVALIDE : une session peut démarrer la mission Fable -> 401 puis blocage du mode automatique.
+- EN ATTENTE : mission Fable studio_jeux à démarrer par l'utilisateur ; code du kit lisant encore les anciens relevés ; premier `/close` sans zone chez Studio Jeux.
+
+## Prochaine étape exacte
+Reconnaître ou écarter les modifications d'origine inconnue, puis poursuivre le transfert des quotas (repointer `run_codex.ps1`, `maintenance_continue.py`, interface 5101).
+
+## Question bloquante pour la session suivante
+L'ordre écrit de reprise des sessions Claude est-il donné ?
