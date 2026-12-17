@@ -17,7 +17,7 @@ Fournir un kit reproductible pour gérer le vibecoding sur des projets multi-ses
 - **Déploiement** : copie template vers projets via `/init`, tracking dans DEPLOYMENTS.md
 
 ## État actuel
-- 2026-12-16 : kit v9.5 ; quotas gérés par Tableau de bord (textes alignés, code du kit à repointer).
+- 2026-12-17 : kit v9.6 ; studio_jeux a trois agents de plus (codeur, testeur, documentation) ; quotas gérés par Tableau de bord (textes alignés, code du kit à repointer).
 - SérénIATech_dev en v9.4 avec base `DOCUMENTATION/` et zone dédiée ; studio_jeux en v9.3 avec base et `/lancement_fable`.
 - En attente : mise à jour urgente de la documentation ; fin du transfert des quotas.
 - Pause quota Claude maintenue (reprise sur ordre écrit) ; boîte de consignes `D:\Consignes\vibeobs`.

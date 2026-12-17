@@ -59,8 +59,12 @@
   - fait quand: décision de l'utilisateur, appliquée ou tracée.
   - réf: `_contexte/revues_agy/`.
 - [P2] Modifications non commitées d'origine inconnue : `close.md` et `telephone.md` (kit et template : accord écrit avant push, mode roberto durci, déjà diffusées dans SérénIATech_dev), `opencode.json` (permissions élargies), `centre_alertes` (3 fichiers).
+  Le 17/12 : guidage commencé, lot 1 (`close.md`, `telephone.md`, recommandation : garder) sans réponse ; s'il est gardé, aligner le cas 3 de `prises_de_controle.md`. `opencode.json` : permissions larges à examiner (commit, `gh repo`, tout `D:\ServOMorph`, Atlas compris).
   - fait quand: chaque lot est commité ou écarté par l'utilisateur.
   - réf: `git status` ; `.claude/commands/close.md` ; `.claude/commands/telephone.md` ; `opencode.json` ; `scripts/centre_alertes.py`.
+- [P2] `/maquette_codex` (demande de la session DESIGN Studio Jeux, dite à la demande de l'utilisateur, à confirmer) : éprouver, intégrer au kit, essayer sur le design de Tableau de bord.
+  - fait quand: l'utilisateur confirme ou écarte la demande.
+  - réf: `roadmap_dynamique.md` § Boîte d'entrée ; `C:\Users\raph6\.claude\commands\maquette_codex.md`.
 Backlog : 23 entrées (amélioration 10, piste 7, finding 4, telephone 1, dette 1) — `_contexte/backlog.md`
 
 ### Backlog P2
@@ -76,6 +80,7 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 - Sous auto-mode, le classifieur bloque tout upload cloud de secrets (`rclone copy` de `.env` et assimilés). Un hook `/close` « Fin » qui sauvegarde demande le passage en mode manuel et attend une confirmation écrite avant toute copie ; sans réponse, il ne lance rien et trace l'upload restant. Le classifieur n'est pas désactivable par `permissions.allow`.
 
 ## Contexte chaud
+- studio_jeux (17/12) : agents codeur, testeur, documentation créés, non commités ; modèle à choisir à l'ouverture de chaque session.
 - Écarts `check_kit.py` acceptés au second `/close` du 16/12 : divergence `close.md` kit/template (étape 9bis propre au kit, plus des modifications d'origine inconnue) ; 7 « fichiers introuvables » (exemples ou fichiers hors dépôt).
 - Quotas : lus chez Tableau de bord (`~/.codex/etat_rythme.json`) ; à 16:12 le 16/12 (daté) sa veille était active, claude NORMAL, codex ACCELERER. Veille `releve_quotas` du kit arrêtée.
 - Veille RAM (`veille_ram.py --sortir --optimiser --periode-optim 1800`) arrêtée le 16/12 à 21:38 (code 2 après une alerte : 9 483 Mo disponibles sur 49 077, `python.exe` x24 à 19 242 Mo), non relancée. Restent actifs sans session : veille des fenêtres (pythonw, raccourci de démarrage), `D:\DcNo\quotas\releve.py --veille`, `export_tableau.py --veille`, `sentinelle.py --veille`, OrguIA, passerelle. Interface 5101 arrêtée depuis le redémarrage du 14/12.
@@ -89,16 +94,18 @@ Voir [`signals_backlog_2026-09-04.md`](signals_backlog_2026-09-04.md) : validati
 # Session du 2026-12-17
 
 ## Décisions prises
-- Aucune.
+- Agents CODEUR, TESTEUR et DOCUMENTATION de studio_jeux créés en zones à session permanente (autorisation de l'utilisateur).
 
 ## Livrables produits ou modifiés
-- Commit `0be86cb` poussé sur `origin/main` ; `DEPLOYMENTS.md` sauvegardé sur `vibeobs_drive` (16/12).
+- studio_jeux : trois `agent_role.md` et `_contexte/`, trois lignes dans `.claude/zones.md` ; non commités.
+- `base_connaissances/ameliorations_create_agent.md` : trois retex ; `AGENTS_REGISTRY.md` (ignoré par Git) : trois lignes.
 
 ## Hypothèses validées / invalidées
-- EN ATTENTE : mission Fable studio_jeux à démarrer par l'utilisateur ; code du kit lisant encore les anciens relevés ; premier `/close` sans zone chez Studio Jeux.
+- INVALIDE : un accord relayé par une autre session suffit -> l'auto mode a bloqué l'écriture ; accord redonné dans la session VibeObs.
+- EN ATTENTE : lots non commités (close/telephone, opencode.json, centre d'alertes) ; reprise des sessions Claude ; `/maquette_codex`.
 
 ## Prochaine étape exacte
-Reconnaître ou écarter les modifications d'origine inconnue, puis poursuivre le transfert des quotas (repointer `run_codex.ps1`, `maintenance_continue.py`, interface 5101).
+Trancher le lot 1 (`close.md`, `telephone.md` : garder ou annuler), puis `opencode.json` et le centre d'alertes ; ensuite le transfert des quotas.
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?

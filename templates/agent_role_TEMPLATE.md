@@ -2,6 +2,7 @@
 
 ## Rôle
 {{ROLE}}
+{{MODELE}}
 
 ## Périmètre
 - Dossier de sortie : {{DOSSIER_AGENT}}/
@@ -12,7 +13,7 @@
 
 ## Invariants
 - Ne jamais committer hors de {{DOSSIER_AGENT}}/{{ECRITURE_ETENDUE}}
-- Les livrables de cet agent restent stockés dans {{DOSSIER_AGENT}}/
+{{LIVRABLES}}
 {{DONNEES_SENSIBLES}}
 
 ## Méta

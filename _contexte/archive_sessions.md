@@ -2373,3 +2373,22 @@ Reconnaître ou écarter les modifications d'origine inconnue, puis poursuivre l
 
 ## Question bloquante pour la session suivante
 L'ordre écrit de reprise des sessions Claude est-il donné ?
+
+---
+
+# Session du 2026-12-17
+
+## Décisions prises
+- Aucune.
+
+## Livrables produits ou modifiés
+- Commit `0be86cb` poussé sur `origin/main` ; `DEPLOYMENTS.md` sauvegardé sur `vibeobs_drive` (16/12).
+
+## Hypothèses validées / invalidées
+- EN ATTENTE : mission Fable studio_jeux à démarrer par l'utilisateur ; code du kit lisant encore les anciens relevés ; premier `/close` sans zone chez Studio Jeux.
+
+## Prochaine étape exacte
+Reconnaître ou écarter les modifications d'origine inconnue, puis poursuivre le transfert des quotas (repointer `run_codex.ps1`, `maintenance_continue.py`, interface 5101).
+
+## Question bloquante pour la session suivante
+L'ordre écrit de reprise des sessions Claude est-il donné ?

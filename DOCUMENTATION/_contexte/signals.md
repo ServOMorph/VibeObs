@@ -1,6 +1,12 @@
 # Signals — documentation   (MAJ 2026-11-22)
 
 ## Actions ouvertes
+- [P2|ouvert|source=kit] Relire les quatre guides signalés en retard par `check_docs.py` (initialiser un projet, maintenance du kit, mise à jour d'un projet, mode téléphone) et le guide de création d'agent (modèle et livrables, v9.6)
+  - fait quand: chaque guide est à jour ou laissé tel quel par décision.
+  - réf: `DOCUMENTATION/20_guides/` ; `CHANGELOG.md` v9.6.
+- [P2|ouvert|source=kit] Décider si la base doit dire qu'un accord relayé par une autre session ne suffit pas pour écrire dans son projet en auto mode (constaté le 17/12) et comment l'obtenir
+  - fait quand: décision documentaire prise.
+  - réf: `_contexte/signals.md` § Dernière session ; `DOCUMENTATION/20_guides/creer_un_agent.md`.
 - [P2|ouvert|source=kit] Décider si la base doit dire que Tableau de bord gère les quotas (les documents peuvent encore décrire la veille du kit).
   - fait quand: décision documentaire prise.
   - réf: `.claude/memory.md` (2026-12-16) ; `_contexte/transferts/quotas.md`.

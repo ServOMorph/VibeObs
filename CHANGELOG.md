@@ -3,6 +3,12 @@
 Toutes les modifications notables du kit sont consignées ici.
 Le détail complet par version reste documenté dans `CHANGELOG.md` (ce fichier).
 
+## v9.6 — 2026-12-17
+
+### Modifié
+- `/create_agent` et `templates/agent_role_TEMPLATE.md` : modèle conseillé (optionnel) et livrables hors du dossier de l'agent.
+- `base_connaissances/ameliorations_create_agent.md` : retex de la création des agents `codeur`, `testeur` et `documentation` de studio_jeux.
+
 ## v9.5 — 2026-12-16
 
 ### Ajouté

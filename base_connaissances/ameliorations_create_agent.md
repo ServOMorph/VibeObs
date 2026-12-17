@@ -564,3 +564,15 @@ Créé en lot (5 agents) à partir des rôles validés par l'utilisateur ; stack
 
 ## 2026-12-16 — agent documentation (SérénIATech_dev)
 Créé après insertion du template documentation ; pas de zone racine dans zones.md, ligne « Zone parente » omise.
+
+## 2026-12-17 — modèle et livrables [Implémentée le 2026-12-17]
+Placeholders `{{MODELE}}` et `{{LIVRABLES}}` ajoutés au template et à la commande, après la friction du lot studio_jeux.
+
+## 2026-12-17 — agent codeur (studio_jeux)
+Créé en lot à la demande de l'utilisateur, relayée par la session du projet. Friction : le template suppose des livrables dans le dossier de l'agent et aucun champ de modèle (ajouté au rôle ; invariant adapté pour codeur).
+
+## 2026-12-17 — agent testeur (studio_jeux)
+Créé en lot à la demande de l'utilisateur, relayée par la session du projet. Friction : le template suppose des livrables dans le dossier de l'agent et aucun champ de modèle (ajouté au rôle ; invariant adapté pour codeur).
+
+## 2026-12-17 — agent documentation (studio_jeux)
+Créé en lot à la demande de l'utilisateur, relayée par la session du projet. Friction : le template suppose des livrables dans le dossier de l'agent et aucun champ de modèle (ajouté au rôle ; invariant adapté pour codeur).

@@ -6,7 +6,7 @@ Stack : **Claude Code** (agent IA), **Markdown** (fichiers de contexte), **Pytho
 
 Résout le problème structurel du vibecoding : **le contexte est perdu à chaque nouvelle conversation**. Sans protocole, chaque session repart de zéro, les décisions prises ne sont pas tracées, et l'IA ne sait pas où en est le projet.
 
-État actuel : v9.5. Agents lancés et suivis par `/delegue_agents`, maintenance continue des favoris OrguIA (`scripts/maintenance_continue.py`), veille RAM (`scripts/veille_ram.py`). Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Quotas gérés par Tableau de bord, interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
+État actuel : v9.6. Agents lancés et suivis par `/delegue_agents`, maintenance continue des favoris OrguIA (`scripts/maintenance_continue.py`), veille RAM (`scripts/veille_ram.py`). Sous-agents Codex et OpenCode en boucle (`scripts/boucle_delegation.py`, `/stop`), détecteur de sécurité planifié. Quotas gérés par Tableau de bord, interface locale derrière la passerelle (`run_ui.py`), nuit contrôlée entre sessions (`/nuit`), revue de code hebdomadaire par Antigravity (`scripts/revue_agy.py`).
 
 ## Ce que ça fait
 
@@ -163,7 +163,7 @@ L'historique des versions est consigné dans `CHANGELOG.md`.
 
 ## État actuel
 
-Kit **v9.5** (2026-12-16) : quotas gérés par Tableau de bord (`/lancement_fable`, `/battement`, `/nuit` lisent ses états ; les scripts du kit restent à repointer). Avant (v9.4) : template `documentation` et `/close` qui tient la base sans zone dédiée ; commandes `/audit_commandes`, `/echange_sessions` et `/transfert_competence` ; corrections de l'audit des commandes. Avant (v9.3) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
+Kit **v9.6** (2026-12-17) : retex de `/create_agent`. Avant (v9.5) : quotas gérés par Tableau de bord (`/lancement_fable`, `/battement`, `/nuit` lisent ses états ; les scripts du kit restent à repointer). Avant (v9.4) : template `documentation` et `/close` qui tient la base sans zone dédiée ; commandes `/audit_commandes`, `/echange_sessions` et `/transfert_competence` ; corrections de l'audit des commandes. Avant (v9.3) : `maintenance`, `roadmap_dynamique` et `delegation` installés d'office à la création de projet et par `/update` ; nouvelle commande `/lancement_fable`. Avant (v9.2, 2026-12-14) : restauration des fenêtres après redémarrage (`scripts/environnement_fenetres.py`), quota Fable lu par la veille. Avant : template `discord_com` et `/init_discord_mode` retirés (v9.1) ; `/create_com_agents` et `/create_parallel_team` retirés, optimisation RAM au lancement de la veille (v9.0) ; `/delegue_agents`, maintenance continue, veille RAM, interface Suivi et Nuit (v8.12).
 
 ## Vérifier le lanceur Ollama
 

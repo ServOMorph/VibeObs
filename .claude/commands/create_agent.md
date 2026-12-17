@@ -97,6 +97,10 @@ elle s'exécute toujours depuis le kit, projet cible en premier argument.
      dossier ; lister les chemins si extension nécessaire → `{{ECRITURE_ETENDUE}}`.
    - Périmètre de lecture : par défaut son dossier et la racine du projet ;
      extension éventuelle (ex. dépôt entier en lecture seule) → `{{LECTURE_ETENDUE}}`.
+   - **Modèle** conseillé (optionnel), seulement s'il a été cité ou demandé : il n'est pas appliqué
+     automatiquement, l'utilisateur le choisit à l'ouverture de la session.
+   - **Livrables** : si le rôle produit des fichiers hors du dossier de l'agent (code, tests),
+     lister les chemins ; ils entrent aussi dans `{{ECRITURE_ETENDUE}}`.
    - En mode conversion : confirmation explicite du mode.
    - Projet cible déduit par remontée ([PREFLIGHT]) : confirmation.
    - Actions du parent citant le dossier ([PREFLIGHT] 4b) : migrer vers l'agent (o/n).
@@ -132,6 +136,8 @@ elle s'exécute toujours depuis le kit, projet cible en premier argument.
      |-------------|--------------|
      | `{{DOSSIER_AGENT}}` | Nom du dossier cible |
      | `{{ROLE}}` | Rôle collecté en [COLLECTE] |
+     | `{{MODELE}}` | `\nModèle conseillé : <modèle> (à choisir à l'ouverture de la session).`, ou ligne supprimée |
+     | `{{LIVRABLES}}` | `- Les livrables de cet agent restent stockés dans <dossier>/`, ou `- Les livrables vont dans <chemins> ; les notes de l'agent restent dans <dossier>/` |
 | `{{ALIAS_PARENT}}` | Alias de la zone parente résolue (racine ou équipe) |
      | `{{ALIAS_AGENT}}` | Alias résolu en [PREFLIGHT] |
      | `{{DATE}}` | Date du jour (AAAA-MM-JJ) |

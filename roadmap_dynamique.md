@@ -22,6 +22,8 @@ deux tâches), puis retirées d'ici.
 - 2026-12-14 · moi · boîte de consignes D:\Consignes\vibeobs : attente relancée à chaque /start · règle permanente (signals.md § Garde-fous)
 - 2026-12-16 · moi · URGENT une fois tout au point (template documentation) : mettre à jour la documentation dans tous les projets qui en ont une. Session ouverte : la prévenir, elle fait la mise à jour elle-même. Session fermée : VibeObs fait les modifications (autorisation donnée pour cette opération). Projets sans documentation : en dresser la liste pour que je choisisse à qui la donner, aucune installation sans ce choix · à trier
 
+- 2026-12-17 · DESIGN Studio Jeux (dit à la demande de l'utilisateur, à confirmer) · éprouver et améliorer `/maquette_codex` (`~/.claude/commands/maquette_codex.md`, `~/.claude/maquette_codex/`), l'intégrer au kit, l'essayer sur le design de Tableau de bord (image de référence à demander, coordination avec sa session, affichage sur l'écran 3) · à valider
+
 ## En cours
 2. **`/nuit` par rôle.** Validation de la commande dans Atlas, Orga, Roberto, VertIA_v3, puis essai
    d'une nuit ; départ chez Atlas = `NUIT DEPART` (décidé le 11/12, proposé à Atlas) ; préciser dans le
